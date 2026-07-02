@@ -13,7 +13,7 @@ roman_group = {
 		female_names = {
 			Julia Livia Cornelia Claudia Aurelia Valeria Antonia Flavia Helena Aelia
 			Faustina Agrippina Octavia Fulvia Drusilla Lucilla Placidia Serena
-			Galla Aelia Domitia Vibia
+			Galla Domitia Vibia
 		}
 		dynasty_names = {
 			"Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Antonia"
