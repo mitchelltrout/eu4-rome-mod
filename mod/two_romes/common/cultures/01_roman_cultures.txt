@@ -1,0 +1,24 @@
+roman_group = {
+	graphical_culture = westerngfx
+
+	roman = {
+		primary = MAX
+		male_names = {
+			Marcus Gaius Lucius Titus Publius Quintus Gnaeus Aulus Servius Tiberius
+			Sextus Decimus Numerius Appius Manius Flavius Valerius Aurelius Claudius
+			Julius Antonius Aemilius Fabius Cornelius Constantinus Maximus Magnus
+			Honorius Valentinianus Theodosius Gratianus Aetius Belisarius Traianus
+			Hadrianus Severus Aurelianus Diocletianus
+		}
+		female_names = {
+			Julia Livia Cornelia Claudia Aurelia Valeria Antonia Flavia Helena Aelia
+			Faustina Agrippina Octavia Fulvia Drusilla Lucilla Placidia Serena
+			Galla Aelia Domitia Vibia
+		}
+		dynasty_names = {
+			"Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Antonia"
+			"Fabia" "Aemilia" "Domitia" "Ulpia" "Aelia" "Septimia" "Constantina"
+			"Theodosia" "Valentiniana"
+		}
+	}
+}
