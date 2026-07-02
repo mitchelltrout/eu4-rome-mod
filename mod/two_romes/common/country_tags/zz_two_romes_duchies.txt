@@ -1,0 +1,6 @@
+YRK = "countries/York.txt"
+NBR = "countries/Northumbria.txt"
+LNC = "countries/Lancaster.txt"
+MRC = "countries/Mercia.txt"
+WSX = "countries/Wessex.txt"
+ANG = "countries/EastAnglia.txt"
