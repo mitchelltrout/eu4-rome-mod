@@ -1,4 +1,4 @@
-# The two Romes — allied from the start, never subordinate
+# The two Romes - allied from the start, never subordinate
 alliance = {
 	first = MAX
 	second = BAT
