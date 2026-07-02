@@ -1,0 +1,66 @@
+graphical_culture = westerngfx
+
+color = { 158 42 34 }
+
+revolutionary_colors = { 6 1 1 }
+
+historical_idea_groups = {
+	quality_ideas
+	offensive_ideas
+	administrative_ideas
+	quantity_ideas
+	economic_ideas
+	defensive_ideas
+	influence_ideas
+	aristocracy_ideas
+}
+
+historical_units = {
+	western_medieval_infantry
+	chevauchee
+	western_longbow
+	anglofrench_line
+	french_dragoon
+	british_redcoat
+	british_hussar
+	british_square
+	mixed_order_infantry
+	open_order_cavalry
+	napoleonic_square
+	napoleonic_lancers
+}
+
+monarch_names = {
+	"Iulius #3" = 100
+	"Claudius #4" = 80
+	"Valentinianus #3" = 60
+	"Maximus #2" = 40
+	"Aurelius #3" = 40
+	"Gratianus #1" = 20
+	"Diocletianus #1" = 20
+	"Aurelianus #1" = 20
+	"Severus #2" = 10
+	"Antonius #2" = 10
+	"Faustina #0" = -10
+	"Galla #0" = -10
+}
+
+leader_names = {
+	Civilis Iulius Claudius Valerius Maximus Aurelius Aurelianus
+	Severus Gratianus Diocletianus Constantius
+}
+
+ship_names = {
+	Rhenus Aquila Batavia Germania Victoria Imperator Fortuna Triumphus
+	Mosa Vahalis Ventus Fulmen Tridens Leo Corvus
+}
+
+army_names = {
+	"Legio I" "Legio X Gemina" "Legio XXX Ulpia" "Exercitus Germaniae"
+}
+
+fleet_names = {
+	"Classis Germanica" "Classis Rheni"
+}
+
+historical_friends = { MAX }

@@ -1,0 +1,66 @@
+graphical_culture = westerngfx
+
+color = { 96 40 128 }
+
+revolutionary_colors = { 4 1 6 }
+
+historical_idea_groups = {
+	exploration_ideas
+	maritime_ideas
+	trade_ideas
+	naval_ideas
+	economic_ideas
+	expansion_ideas
+	administrative_ideas
+	quality_ideas
+}
+
+historical_units = {
+	western_medieval_infantry
+	chevauchee
+	western_longbow
+	anglofrench_line
+	french_dragoon
+	british_redcoat
+	british_hussar
+	british_square
+	mixed_order_infantry
+	open_order_cavalry
+	napoleonic_square
+	napoleonic_lancers
+}
+
+monarch_names = {
+	"Constantinus #4" = 100
+	"Marcus #6" = 80
+	"Flavius #3" = 60
+	"Valerius #2" = 40
+	"Aurelius #3" = 40
+	"Honorius #1" = 20
+	"Theodosius #2" = 20
+	"Magnus #1" = 20
+	"Traianus #1" = 10
+	"Hadrianus #1" = 10
+	"Helena #0" = -10
+	"Placidia #0" = -10
+}
+
+leader_names = {
+	Aurelius Valerius Flavius Cornelius Fabius Aemilius Claudius Julius
+	Severus Aetius Belisarius Traianus Constantius
+}
+
+ship_names = {
+	Aquila Victoria Britannia Neptunus Oceanus Fortuna Triumphus Imperator
+	Aurora Fulmen Tridens Leviathan Argonauta Ventus Tempestas
+}
+
+army_names = {
+	"Legio I" "Legio II Augusta" "Legio VI Victrix" "Exercitus Britanniae"
+}
+
+fleet_names = {
+	"Classis Britannica" "Classis Occidentis"
+}
+
+historical_friends = { BAT }
