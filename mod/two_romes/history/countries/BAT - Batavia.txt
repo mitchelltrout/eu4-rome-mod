@@ -1,0 +1,30 @@
+government = monarchy
+add_government_reform = autocracy_reform
+government_rank = 1
+mercantilism = 25
+technology_group = western
+primary_culture = roman
+religion = catholic
+capital = 97 # Holland (province ownership assigned in Phase 2)
+national_focus = MIL
+
+1444.1.1 = {
+	monarch = {
+		name = "Iulius"
+		dynasty = "Claudia"
+		adm = 4
+		dip = 3
+		mil = 5
+	}
+	heir = {
+		name = "Claudius"
+		monarch_name = "Claudius IV"
+		dynasty = "Claudia"
+		birth_date = 1431.1.1
+		death_date = 1500.1.1
+		claim = 95
+		adm = 3
+		dip = 3
+		mil = 4
+	}
+}
