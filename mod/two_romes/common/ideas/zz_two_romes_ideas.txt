@@ -1,0 +1,76 @@
+# Britannia (Maxima Caesariensis) — maritime / colonial / trade
+MAX_ideas = {
+	start = {
+		naval_morale = 0.15
+		global_colonial_growth = 25
+	}
+	bonus = {
+		global_trade_power = 0.15
+	}
+	trigger = {
+		has_country_flag = britannic_rome
+	}
+	free = yes
+
+	classis_britannica = {
+		naval_morale = 0.10
+		ship_durability = 0.05
+	}
+	coloniae = {
+		colonists = 1
+	}
+	mare_nostrum = {
+		trade_efficiency = 0.10
+	}
+	romanitas = {
+		num_accepted_cultures = 1
+		culture_conversion_cost = -0.15
+	}
+	restored_eagles = {
+		land_morale = 0.10
+	}
+	via_maritima = {
+		trade_range_modifier = 0.25
+		may_explore = yes
+	}
+	britannic_dominion = {
+		production_efficiency = 0.10
+	}
+}
+
+# Germania (Batavia) — military / conquest
+BAT_ideas = {
+	start = {
+		infantry_power = 0.15
+		land_morale = 0.10
+	}
+	bonus = {
+		discipline = 0.05
+	}
+	trigger = {
+		has_country_flag = germanic_rome
+	}
+	free = yes
+
+	legio = {
+		land_forcelimit_modifier = 0.20
+	}
+	aquila = {
+		manpower_recovery_speed = 0.15
+	}
+	romanization = {
+		core_creation = -0.20
+	}
+	castra = {
+		siege_ability = 0.10
+	}
+	imperial_roads = {
+		movement_speed = 0.15
+	}
+	rhenish_trade = {
+		production_efficiency = 0.10
+	}
+	germanic_legions = {
+		global_manpower_modifier = 0.20
+	}
+}
