@@ -1,0 +1,4 @@
+BTA = "countries/Britannia.txt"
+GEA = "countries/Germania.txt"
+RMW = "countries/RomanEmpireWest.txt"
+RME = "countries/RomanEmpireEast.txt"

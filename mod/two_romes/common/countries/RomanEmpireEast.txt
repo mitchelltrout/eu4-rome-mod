@@ -1,0 +1,23 @@
+graphical_culture = westerngfx
+
+color = { 150 35 30 }
+
+historical_idea_groups = {
+	offensive_ideas
+	quality_ideas
+	quantity_ideas
+	administrative_ideas
+	economic_ideas
+	defensive_ideas
+	aristocracy_ideas
+	influence_ideas
+}
+
+historical_units = {
+	western_medieval_infantry
+	western_longbow
+	anglofrench_line
+	british_redcoat
+	mixed_order_infantry
+	napoleonic_square
+}
