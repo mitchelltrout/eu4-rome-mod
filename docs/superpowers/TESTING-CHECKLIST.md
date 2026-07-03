@@ -38,5 +38,11 @@ Start a **new 1444 game** as each nation and open the Missions tab (the shield i
 - [ ] error.log clean of PROV/localisation references.
 - [ ] Names read correctly in-context (spot-check a few for the right place - e.g. Amiens = **Samarobriva**, Exeter/Devon = **Isca Dumnoniorum**). Most are attested Roman names; a handful (Oxonia, Bruxella, Antverpia, Cadomus, Valesia) are medieval-Latin forms where no Roman town existed - flag any you'd rename.
 
+## Multiplayer packaging (needs both clients)
+
+- [ ] Run `./scripts/package-mod.sh`; both you and Steve install from the **same** `dist/two_romes-v*.zip`.
+- [ ] After extracting into `.../Europa Universalis IV/mod/`, both launchers show "Two Romes" and the **same checksum**. If they differ, someone has stale/extra files - re-extract the identical zip.
+- [ ] A multiplayer game starts and stays in sync (no out-of-sync popups) through the first several years.
+
 <!-- new phases appended below as they are built -->
 
