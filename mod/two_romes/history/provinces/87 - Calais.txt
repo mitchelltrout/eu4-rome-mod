@@ -1,7 +1,7 @@
 # 87 Calais - Principal cities: Calais
 
 owner = ANG
-controller = ENG 
+controller = ANG
 capital = "Calais"
 culture = wallonian
 religion = catholic
