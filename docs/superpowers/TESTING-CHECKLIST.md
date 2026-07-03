@@ -22,5 +22,15 @@ Wales independent, historical friend working). Everything below is new.
 - [ ] Both nations can independently become "Roman Empire" (no shared-tag/shared-province conflict).
 - [ ] error.log clean of formation/tag references. (Quick way to test without conquering: use console `own <provid>` + `add_dev`/`tag` as needed, or just confirm the decisions show up with correct requirements text.)
 
+## Phase 3c - Mission trees
+
+Start a **new 1444 game** as each nation and open the Missions tab (the shield icon).
+- [ ] As **Maxima Caesariensis**: the Missions tab shows **three Britannia columns** - "The British Isles" (Secure Londinium -> Home Counties -> Reclaim the North -> Subjugate Wales -> Britannia Reborn), "Mare Nostrum" (Classis Britannica -> Command the Channel -> North Sea Supremacy -> Atlantic Reach -> Roman Thalassocracy), and "Nova Roma" (Seek New Lands -> Found Nova Roma -> Colonial Empire -> Wealth of the Provinces -> Restore the Roman Empire). All titles/descriptions render (not raw keys). "Secure Londinium" should already be completable (you own London).
+- [ ] As **Batavia**: shows the **three Germania columns** - "The Low Countries", "The Legions March" (Muster the Legions -> Into Gaul -> Cross the Alps -> the Eternal City -> Master of the Continent), and "Imperium" ending in "Restore the Roman Empire". "Secure the Rhine Delta" already completable.
+- [ ] Both nations also show the **Pax Romana** column (slot 4): Brothers of Rome -> Joint Campaign -> Shared Prosperity -> Concordia -> Two Empires, One Legacy. "Brothers of Rome" completes once the two Romes are allied (they start allied), verifying the symmetric other-Rome trigger works for BOTH sides.
+- [ ] The tree **survives forming**: console `tag MAX`, grant the isles + dev, take *Proclaim the Kingdom of Britannia* -> the same three columns remain and "Britannia Reborn" (tag = BTA) completes; then *Restore the Roman Empire* -> columns remain and "Restore the Roman Empire" (tag = RMW) completes. Same for Batavia -> Germania -> Roman Empire (RME).
+- [ ] Base **generic missions still fill slot 5** (mod mission files are additive, not a full replace).
+- [ ] error.log clean of mission references (no "unknown mission", missing icon, unresolved required_missions, or missing localisation for brit_/germ_/pax_ keys).
+
 <!-- new phases appended below as they are built -->
 
