@@ -19,7 +19,7 @@ MAX_ideas = {
 	coloniae = {
 		colonists = 1
 	}
-	mare_nostrum = {
+	mare_nostrum_britannica = {
 		trade_efficiency = 0.10
 	}
 	romanitas = {
