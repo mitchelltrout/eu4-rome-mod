@@ -1,0 +1,152 @@
+# Two Romes - Germania (continental Rome) mission tree
+# Gated by the germanic_rome flag so it follows BAT -> GEA -> RME.
+
+germania_lowlands_missions = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { has_country_flag = germanic_rome }
+
+	germ_secure_the_delta = {
+		icon = mission_monarch_in_throne_room
+		position = 1
+		required_missions = { }
+		provinces_to_highlight = { OR = { province_id = 97  province_id = 96 } }
+		trigger = { owns = 97  owns = 96  development = 15 }
+		effect = {
+			add_prestige = 10
+			capital_scope = { add_base_tax = 1  add_base_production = 1 }
+		}
+	}
+	germ_unite_the_provinces = {
+		icon = mission_unite_home_region
+		position = 2
+		required_missions = { germ_secure_the_delta }
+		provinces_to_highlight = {
+			OR = { province_id = 92  province_id = 98  province_id = 99  province_id = 100 }
+		}
+		trigger = { owns = 92  owns = 98  owns = 99  owns = 100 }
+		effect = { add_adm_power = 50  add_manpower = 2 }
+	}
+	germ_the_flemish_cities = {
+		icon = mission_hanseatic_city
+		position = 3
+		required_missions = { germ_unite_the_provinces }
+		provinces_to_highlight = {
+			OR = { province_id = 88  province_id = 89  province_id = 1744  province_id = 1865  province_id = 93 }
+		}
+		trigger = { owns = 88  owns = 89  owns = 1744  owns = 1865  owns = 93 }
+		effect = { add_dip_power = 50  add_treasury = 100 }
+	}
+	germ_the_rhine_delta = {
+		icon = mission_dominate_home_trade_node
+		position = 4
+		required_missions = { germ_the_flemish_cities }
+		provinces_to_highlight = {
+			OR = { province_id = 85  province_id = 80  province_id = 78  province_id = 94  province_id = 1878 }
+		}
+		trigger = { owns = 85  owns = 80  owns = 78  owns = 94  owns = 1878 }
+		effect = { add_manpower = 3  add_army_tradition = 10 }
+	}
+	germ_proclaim_germania = {
+		icon = mission_empire
+		position = 5
+		required_missions = { germ_the_rhine_delta }
+		trigger = { tag = GEA }
+		effect = { add_prestige = 15  add_splendor = 100 }
+	}
+}
+
+germania_legions_missions = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { has_country_flag = germanic_rome }
+
+	germ_muster_the_legions = {
+		icon = mission_assemble_an_army
+		position = 1
+		required_missions = { }
+		trigger = { army_size_percentage = 1 }
+		effect = { add_army_tradition = 10  add_manpower = 3 }
+	}
+	germ_into_gaul = {
+		icon = mission_cannons_firing
+		position = 2
+		required_missions = { germ_muster_the_legions }
+		provinces_to_highlight = {
+			OR = { province_id = 183  province_id = 186  province_id = 168  province_id = 88  province_id = 89 }
+		}
+		trigger = { owns = 183  owns = 186  owns = 168 }
+		effect = { add_prestige = 10  add_manpower = 3 }
+	}
+	germ_cross_the_alps = {
+		icon = mission_conquer_5_states
+		position = 3
+		required_missions = { germ_into_gaul }
+		provinces_to_highlight = { OR = { province_id = 104  province_id = 112 } }
+		trigger = { owns = 104  owns = 112 }
+		effect = { add_adm_power = 50  add_prestige = 10 }
+	}
+	germ_the_eternal_city = {
+		icon = mission_empire
+		position = 4
+		required_missions = { germ_cross_the_alps }
+		provinces_to_highlight = { province_id = 118 }
+		trigger = { owns = 118 }
+		effect = { add_prestige = 25  add_army_tradition = 10  add_splendor = 100 }
+	}
+	germ_master_of_the_continent = {
+		icon = mission_conquer_50_development
+		position = 5
+		required_missions = { germ_the_eternal_city }
+		trigger = { num_of_cities = 40  total_development = 600 }
+		effect = { add_adm_power = 50  add_mil_power = 50  add_prestige = 10 }
+	}
+}
+
+germania_imperium_missions = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { has_country_flag = germanic_rome }
+
+	germ_pax_by_the_sword = {
+		icon = mission_war_chest
+		position = 1
+		required_missions = { }
+		trigger = { is_at_war = no  prestige = 50 }
+		effect = { add_stability = 1  add_adm_power = 50 }
+	}
+	germ_romanize_the_conquered = {
+		icon = mission_european_church
+		position = 2
+		required_missions = { germ_pax_by_the_sword }
+		trigger = { num_of_cities = 45 }
+		effect = { add_adm_power = 50  add_prestige = 5 }
+	}
+	germ_imperial_roads = {
+		icon = mission_early_game_buildings
+		position = 3
+		required_missions = { germ_romanize_the_conquered }
+		trigger = { adm_tech = 14 }
+		effect = { add_adm_power = 25  add_dip_power = 25  add_mil_power = 25 }
+	}
+	germ_the_new_rome = {
+		icon = mission_have_manufactories
+		position = 4
+		required_missions = { germ_imperial_roads }
+		trigger = { capital_scope = { development = 30 } }
+		effect = { add_prestige = 15  add_splendor = 100 }
+	}
+	germ_restore_the_empire_east = {
+		icon = mission_empire
+		position = 5
+		required_missions = { germ_proclaim_germania  germ_master_of_the_continent  germ_the_new_rome }
+		trigger = { tag = RME }
+		effect = { add_prestige = 25  add_splendor = 200  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
+	}
+}
