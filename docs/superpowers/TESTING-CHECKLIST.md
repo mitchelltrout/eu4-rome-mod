@@ -32,5 +32,11 @@ Start a **new 1444 game** as each nation and open the Missions tab (the shield i
 - [ ] Base **generic missions still fill slot 5** (mod mission files are additive, not a full replace).
 - [ ] error.log clean of mission references (no "unknown mission", missing icon, unresolved required_missions, or missing localisation for brit_/germ_/pax_ keys).
 
+## Province romanization (theater core)
+
+- [ ] On the map (and in province tooltips), the campaign-theater provinces show **romanized names**: London -> **Londinium**, York -> **Eboracum**, Paris -> **Lutetia**, Cologne -> **Colonia Agrippina**, Trier -> **Augusta Treverorum**, Milan -> **Mediolanum**, etc. (57 provinces across the British Isles, Low Countries, Gaul, Rhineland, and N. Italy).
+- [ ] error.log clean of PROV/localisation references.
+- [ ] Names read correctly in-context (spot-check a few for the right place - e.g. Amiens = **Samarobriva**, Exeter/Devon = **Isca Dumnoniorum**). Most are attested Roman names; a handful (Oxonia, Bruxella, Antverpia, Cadomus, Valesia) are medieval-Latin forms where no Roman town existed - flag any you'd rename.
+
 <!-- new phases appended below as they are built -->
 
