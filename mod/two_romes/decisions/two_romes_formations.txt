@@ -1,0 +1,92 @@
+country_decisions = {
+
+	form_britannia = {
+		major = yes
+		potential = {
+			tag = MAX
+			NOT = { exists = BTA }
+		}
+		allow = {
+			is_at_war = no
+			total_development = 120
+			owns = 236  # Londinium
+			owns = 245  # Eboracum
+			owns = 234  # Wessex core
+			owns = 244  # the North
+			owns = 241  # Wales
+		}
+		effect = {
+			change_tag = BTA
+			on_change_tag_effect = yes
+			set_government_rank = 2
+			add_prestige = 15
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	form_germania = {
+		major = yes
+		potential = {
+			tag = BAT
+			NOT = { exists = GEA }
+		}
+		allow = {
+			is_at_war = no
+			total_development = 120
+			owns = 97  # Holland (Batavia)
+			owns = 92  # Brabant
+			owns = 99  # Gelre
+			owns = 100 # Friesland
+		}
+		effect = {
+			change_tag = GEA
+			on_change_tag_effect = yes
+			set_government_rank = 2
+			add_prestige = 15
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	restore_roman_empire_west = {
+		major = yes
+		potential = {
+			tag = BTA
+			NOT = { exists = RMW }
+		}
+		allow = {
+			is_at_war = no
+			total_development = 400
+			num_of_cities = 30
+			adm_tech = 15
+		}
+		effect = {
+			change_tag = RMW
+			on_change_tag_effect = yes
+			set_government_rank = 3
+			add_prestige = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	restore_roman_empire_east = {
+		major = yes
+		potential = {
+			tag = GEA
+			NOT = { exists = RME }
+		}
+		allow = {
+			is_at_war = no
+			total_development = 400
+			num_of_cities = 30
+			adm_tech = 15
+		}
+		effect = {
+			change_tag = RME
+			on_change_tag_effect = yes
+			set_government_rank = 3
+			add_prestige = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+}
