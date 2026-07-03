@@ -8,6 +8,8 @@ religion = catholic
 capital = 97 # Holland (province ownership assigned in Phase 2)
 national_focus = MIL
 
+historical_friend = MAX
+
 1444.1.1 = {
 	monarch = {
 		name = "Iulius"

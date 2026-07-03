@@ -8,6 +8,8 @@ religion = catholic
 capital = 236 # Londinium (province ownership assigned in Phase 2)
 national_focus = DIP
 
+historical_friend = BAT
+
 1444.1.1 = {
 	monarch = {
 		name = "Constantinus"

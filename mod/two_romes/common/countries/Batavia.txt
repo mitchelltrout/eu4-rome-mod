@@ -62,5 +62,3 @@ army_names = {
 fleet_names = {
 	"Classis Germanica" "Classis Rheni"
 }
-
-historical_friends = { MAX }

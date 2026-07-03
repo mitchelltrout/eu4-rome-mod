@@ -62,5 +62,3 @@ army_names = {
 fleet_names = {
 	"Classis Britannica" "Classis Occidentis"
 }
-
-historical_friends = { BAT }
