@@ -14,4 +14,13 @@ Wales independent, historical friend working). Everything below is new.
 - [ ] Start as **Batavia**: shows **"Germanic Legions"** — military traditions + 7 ideas (Legio, Aquila, Romanization, Castra, Imperial Roads, Rhenish Trade, Germanic Legions), ambition "Roman Discipline".
 - [ ] No idea-related errors in error.log.
 
+## Phase 3b — Formation decisions (Duchy -> Kingdom -> Empire)
+- [ ] As **Maxima Caesariensis**, the decision **"Proclaim the Kingdom of Britannia"** appears (greyed until you own London 236 + York 245 + Hampshire 234 + Lancashire 244 + Glamorgan 241 and total dev >= 120, not at war).
+- [ ] Meeting it and taking the decision: nation becomes **Britannia**, government rank rises to **Kingdom**, and the **Britannic Legacy** national ideas are still present (they must survive the tag change).
+- [ ] As Britannia, **"Restore the Roman Empire"** appears (needs total dev >= 400, 30+ cities, adm tech 15). Taking it: nation renamed **Roman Empire**, rank **Empire**, ideas still present.
+- [ ] Same chain for **Batavia -> Germania -> Roman Empire** (Germania needs Holland 97 + Brabant 92 + Gelre 99 + Friesland 100).
+- [ ] Both nations can independently become "Roman Empire" (no shared-tag/shared-province conflict).
+- [ ] error.log clean of formation/tag references. (Quick way to test without conquering: use console `own <provid>` + `add_dev`/`tag` as needed, or just confirm the decisions show up with correct requirements text.)
+
 <!-- new phases appended below as they are built -->
+
