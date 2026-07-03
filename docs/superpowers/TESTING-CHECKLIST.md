@@ -44,5 +44,13 @@ Start a **new 1444 game** as each nation and open the Missions tab (the shield i
 - [ ] After extracting into `.../Europa Universalis IV/mod/`, both launchers show "Two Romes" and the **same checksum**. If they differ, someone has stale/extra files - re-extract the identical zip.
 - [ ] A multiplayer game starts and stays in sync (no out-of-sync popups) through the first several years.
 
+## Flags + player colours
+
+Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then in-game:
+- [ ] Each of the 12 new tags shows its unique flag (no black/checkerboard "missing texture") on the map, country selection, and diplomacy view. Roman tags (MAX/BTA/RMW, BAT/GEA/RME) carry the gold aquila; duchies (YRK/LNC/MRC/NBR/WSX/ANG) show their heraldry.
+- [ ] Player colours read correctly: **Mitchell's line red** (deepening MAX->BTA->RMW), **Steve's line purple** (deepening BAT->GEA->RME).
+- [ ] error.log clean of flag/texture references.
+- (If a Roman flag is missing-texture in-game, the 24-bit TGA path was rejected -> change the `tga()` export in build-flags.sh to 32-bit or match base 16-bit RLE, and rerun.)
+
 <!-- new phases appended below as they are built -->
 

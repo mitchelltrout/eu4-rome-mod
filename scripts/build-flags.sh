@@ -34,35 +34,46 @@ tga() {
 
 # roman <TAG> <r,g,b> <duchy|kingdom|empire>
 roman() {
-	local tag="$1" rgb="$2" tier="$3" f="$TMP/$tag.png"
+	local tag="$1" rgb="$2" tier="$3"
+	local f="$TMP/$tag.png"
 	convert -size ${S}x${S} "xc:rgb($rgb)" "$f"
-	if [ -f "$EMBLEM" ]; then
-		convert "$f" \( "$EMBLEM" -trim +repage -resize 150x150 \) \
-			-gravity center -compose Lighten -composite "$f"
+	if [ -f "$TMP/emblem_rgba.png" ]; then
+		convert "$f" "$TMP/emblem_rgba.png" -gravity center -compose over -composite "$f"
 	fi
 	local a=( -compose over -fill none -stroke "$GOLD" )
 	case "$tier" in
 		duchy)
 			a+=( -strokewidth 5 -draw "roundrectangle 10,10 245,245 8,8" ) ;;
 		kingdom)
-			a+=( -strokewidth 6 -draw "roundrectangle 9,9 246,246 8,8"
-			     -strokewidth 4 -draw "path 'M 128,232 C 44,214 30,110 104,52'"
-			     -strokewidth 4 -draw "path 'M 128,232 C 212,214 226,110 152,52'" ) ;;
+			a+=( -strokewidth 7 -draw "roundrectangle 9,9 246,246 9,9"
+			     -strokewidth 3 -draw "roundrectangle 20,20 235,235 6,6" ) ;;
 		empire)
-			a+=( -strokewidth 9 -draw "roundrectangle 8,8 247,247 10,10"
+			a+=( -strokewidth 10 -draw "roundrectangle 8,8 247,247 10,10"
 			     -strokewidth 3 -draw "roundrectangle 20,20 235,235 6,6"
-			     -strokewidth 4 -draw "path 'M 128,236 C 40,216 26,104 104,46'"
-			     -strokewidth 4 -draw "path 'M 128,236 C 216,216 230,104 152,46'"
 			     -stroke none -fill "$GOLD"
-			     -draw "polygon 108,44 148,44 142,22 128,36 114,22"
-			     -draw "rectangle 108,44 148,52" ) ;;
+			     -draw "polygon 108,40 148,40 142,18 128,32 114,18"
+			     -draw "rectangle 108,40 148,48" ) ;;
 	esac
 	convert "$f" "${a[@]}" "$TMP/${tag}_f.png"
 	tga "$TMP/${tag}_f.png" "$tag"
 }
 
 echo "== Roman line (red = Mitchell, purple = Steve) =="
-[ -f "$EMBLEM" ] || echo "  (art/aquila_emblem.png missing - building fields+ornaments only; re-run after adding it)"
+if [ -f "$EMBLEM" ]; then
+	# prepare the gold aquila with a luminance alpha mask (once). Gold-tint gives
+	# the metal colour; the mask (bright=eagle, dark=drop out) keeps the field
+	# fully saturated and the eagle crisp instead of washed out.
+	convert "$EMBLEM" -trim +repage -resize 160x160 -colorspace Gray "$TMP/e_gray.png"
+	# gold-tint = grayscale multiplied by solid gold (dark stays dark, bright -> gold)
+	convert "$TMP/e_gray.png" \( -clone 0 -fill "$GOLD" -colorize 100 \) \
+		-compose multiply -composite "$TMP/e_gold.png"
+	# alpha from luminance (bright eagle = opaque, black bg = transparent)
+	convert "$TMP/e_gray.png" -level 16%,92% "$TMP/e_mask.png"
+	convert "$TMP/e_gold.png" "$TMP/e_mask.png" -alpha off \
+		-compose CopyOpacity -composite "$TMP/emblem_rgba.png"
+else
+	echo "  (art/aquila_emblem.png missing - building fields+ornaments only; re-run after adding it)"
+fi
 roman MAX "176,48,42"  duchy
 roman BTA "150,34,34"  kingdom
 roman RMW "122,26,30"  empire
