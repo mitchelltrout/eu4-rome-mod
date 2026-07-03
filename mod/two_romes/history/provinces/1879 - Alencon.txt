@@ -1,7 +1,7 @@
 # 1879 - Alençon
 
-owner = LNC
-controller = LNC
+owner = NRM
+controller = NRM
 capital = "Alençon"
 is_city = yes
 culture = cosmopolitan_french
@@ -12,8 +12,7 @@ base_production = 4
 trade_goods = livestock
 base_manpower = 3
 add_core = ALE
-add_core = LNC
-add_core = FRA
+add_core = NRM
 add_local_autonomy = 80
 discovered_by = eastern
 discovered_by = western

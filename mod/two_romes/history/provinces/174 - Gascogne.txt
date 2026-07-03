@@ -1,7 +1,7 @@
 # 174 Gascogne - Principal cities: Bordeaux
 
-owner = WSX
-controller = WSX
+owner = GUY
+controller = GUY
 capital = "Bordeaux"
 is_city = yes
 culture = gascon
@@ -11,8 +11,7 @@ base_tax = 8
 base_production = 8
 trade_goods = wine
 base_manpower = 5
-add_core = WSX
-add_core = FRA
+add_core = GUY
 add_core = GUY
 discovered_by = eastern
 discovered_by = western
