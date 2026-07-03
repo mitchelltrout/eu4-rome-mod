@@ -1,6 +1,6 @@
 graphical_culture = westerngfx
 
-color = { 96 40 128 }
+color = { 176 48 42 }
 
 revolutionary_colors = { 4 1 6 }
 
