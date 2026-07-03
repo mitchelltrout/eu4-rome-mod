@@ -11,6 +11,7 @@ national_focus = DIP
 historical_friend = BAT
 
 1444.1.1 = {
+	set_country_flag = britannic_rome
 	monarch = {
 		name = "Constantinus"
 		dynasty = "Flavia"
