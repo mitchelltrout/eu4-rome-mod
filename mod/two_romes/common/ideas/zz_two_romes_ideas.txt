@@ -1,4 +1,4 @@
-# Britannia (Maxima Caesariensis) — maritime / colonial / trade
+# Britannia (Maxima Caesariensis) - maritime / colonial / trade
 MAX_ideas = {
 	start = {
 		naval_morale = 0.15
@@ -38,7 +38,7 @@ MAX_ideas = {
 	}
 }
 
-# Germania (Batavia) — military / conquest
+# Germania (Batavia) - military / conquest
 BAT_ideas = {
 	start = {
 		infantry_power = 0.15
