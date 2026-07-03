@@ -1,0 +1,151 @@
+# Two Romes - Britannia (maritime Rome) mission tree
+# Gated by the britannic_rome flag so it follows MAX -> BTA -> RMW.
+
+britannia_isles_missions = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { has_country_flag = britannic_rome }
+
+	brit_secure_londinium = {
+		icon = mission_monarch_in_throne_room
+		position = 1
+		required_missions = { }
+		provinces_to_highlight = { province_id = 236 }
+		trigger = { owns = 236  development = 15 }
+		effect = {
+			add_prestige = 10
+			capital_scope = { add_base_tax = 1  add_base_production = 1 }
+		}
+	}
+	brit_home_counties = {
+		icon = mission_unite_home_region
+		position = 2
+		required_missions = { brit_secure_londinium }
+		provinces_to_highlight = {
+			OR = { province_id = 234  province_id = 235  province_id = 237  province_id = 238  province_id = 4371 }
+		}
+		trigger = { owns = 234  owns = 235  owns = 237  owns = 238  owns = 4371 }
+		effect = { add_adm_power = 50  add_prestige = 5 }
+	}
+	brit_reclaim_the_north = {
+		icon = mission_conquer_5_states
+		position = 3
+		required_missions = { brit_home_counties }
+		provinces_to_highlight = {
+			OR = { province_id = 243  province_id = 244  province_id = 245  province_id = 246  province_id = 247 }
+		}
+		trigger = { owns = 243  owns = 244  owns = 245  owns = 246  owns = 247 }
+		effect = { add_manpower = 3  add_army_tradition = 10 }
+	}
+	brit_subjugate_wales = {
+		icon = mission_invade_island
+		position = 4
+		required_missions = { brit_reclaim_the_north }
+		provinces_to_highlight = {
+			OR = { province_id = 241  province_id = 242  province_id = 4366  province_id = 4369 }
+		}
+		trigger = { owns = 241  owns = 242  owns = 4366  owns = 4369 }
+		effect = { add_mil_power = 50  add_prestige = 5 }
+	}
+	brit_unite_the_isles = {
+		icon = mission_empire
+		position = 5
+		required_missions = { brit_subjugate_wales }
+		trigger = { tag = BTA }
+		effect = { add_prestige = 15  add_splendor = 100 }
+	}
+}
+
+britannia_seas_missions = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { has_country_flag = britannic_rome }
+
+	brit_classis_britannica = {
+		icon = mission_galleys_in_port
+		position = 1
+		required_missions = { }
+		trigger = { navy_size_percentage = 1 }
+		effect = { add_navy_tradition = 10  add_sailors = 2000 }
+	}
+	brit_command_the_channel = {
+		icon = mission_sea_battles
+		position = 2
+		required_missions = { brit_classis_britannica }
+		provinces_to_highlight = { province_id = 236 }
+		trigger = { 236 = { trade_share = { country = ROOT  share = 40 } } }
+		effect = { add_dip_power = 50  add_mercantilism = 5 }
+	}
+	brit_north_sea_supremacy = {
+		icon = mission_establish_high_seas_navy
+		position = 3
+		required_missions = { brit_command_the_channel }
+		provinces_to_highlight = { province_id = 246 }
+		trigger = { 246 = { trade_share = { country = ROOT  share = 30 } } }
+		effect = { add_navy_tradition = 10  add_sailors = 2000 }
+	}
+	brit_atlantic_reach = {
+		icon = mission_establish_high_seas_navy
+		position = 4
+		required_missions = { brit_north_sea_supremacy }
+		trigger = { num_of_colonists = 1 }
+		effect = { add_dip_power = 50 }
+	}
+	brit_roman_thalassocracy = {
+		icon = mission_sea_battles
+		position = 5
+		required_missions = { brit_atlantic_reach }
+		trigger = { navy_size_percentage = 1  has_idea_group = naval_ideas }
+		effect = { add_prestige = 15  add_navy_tradition = 15 }
+	}
+}
+
+britannia_empire_missions = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { has_country_flag = britannic_rome }
+
+	brit_seek_new_lands = {
+		icon = mission_settlers_north_america
+		position = 1
+		required_missions = { }
+		trigger = { has_idea_group = exploration_ideas }
+		effect = { add_adm_power = 25  add_dip_power = 25 }
+	}
+	brit_found_nova_roma = {
+		icon = mission_settlers_north_america
+		position = 2
+		required_missions = { brit_seek_new_lands }
+		trigger = {
+			any_owned_province = { OR = { continent = north_america  continent = south_america } }
+		}
+		effect = { add_prestige = 10  add_dip_power = 50 }
+	}
+	brit_colonial_empire = {
+		icon = mission_colonial
+		position = 3
+		required_missions = { brit_found_nova_roma }
+		trigger = { any_subject_country = { is_colonial_nation = yes } }
+		effect = { add_dip_power = 50  add_prestige = 5 }
+	}
+	brit_wealth_of_provinces = {
+		icon = mission_high_income
+		position = 4
+		required_missions = { brit_colonial_empire }
+		trigger = { total_development = 500 }
+		effect = { add_treasury = 200  add_adm_power = 50 }
+	}
+	brit_restore_the_empire_west = {
+		icon = mission_empire
+		position = 5
+		required_missions = { brit_unite_the_isles  brit_roman_thalassocracy  brit_wealth_of_provinces }
+		trigger = { tag = RMW }
+		effect = { add_prestige = 25  add_splendor = 200  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
+	}
+}
