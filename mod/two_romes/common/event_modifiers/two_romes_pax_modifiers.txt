@@ -1,0 +1,20 @@
+# Pax Romana tier country modifiers (reciprocal, country-wide). Applied by the
+# yearly tick via add_country_modifier = { name = X duration = -1 }. Values TUNABLE.
+
+pax_foederati = {
+	diplomatic_reputation = 1
+	global_trade_power = 0.05
+}
+
+pax_concordia = {
+	diplomatic_reputation = 2
+	global_trade_power = 0.10
+	core_creation = -0.10
+}
+
+pax_two_empires = {
+	diplomatic_reputation = 3
+	global_trade_power = 0.15
+	core_creation = -0.15
+	idea_cost = -0.10
+}

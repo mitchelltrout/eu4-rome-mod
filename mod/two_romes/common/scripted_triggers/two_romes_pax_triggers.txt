@@ -1,0 +1,34 @@
+# Reusable Pax Romana conditions. Evaluated from a Rome's country scope (ROOT).
+# The two Romes are the only holders of britannic_rome / germanic_rome; "the
+# other Rome" = the country with the opposite flag. Each trigger is symmetric so
+# it is correct whichever Rome is ROOT. (No royal-marriage trigger: EU4 1.37 has
+# no verified "royal_marriage = <target>" form, so that +1 delta was dropped.)
+
+is_a_rome = {
+	OR = {
+		has_country_flag = britannic_rome
+		has_country_flag = germanic_rome
+	}
+}
+
+allied_to_other_rome = {
+	OR = {
+		AND = { has_country_flag = britannic_rome  any_ally = { has_country_flag = germanic_rome } }
+		AND = { has_country_flag = germanic_rome  any_ally = { has_country_flag = britannic_rome } }
+	}
+}
+
+co_belligerent_with_other_rome = {
+	is_at_war = yes
+	OR = {
+		AND = { has_country_flag = britannic_rome  any_ally = { has_country_flag = germanic_rome  is_at_war = yes } }
+		AND = { has_country_flag = germanic_rome  any_ally = { has_country_flag = britannic_rome  is_at_war = yes } }
+	}
+}
+
+at_war_with_other_rome = {
+	OR = {
+		AND = { has_country_flag = britannic_rome  any_country = { has_country_flag = germanic_rome  war_with = ROOT } }
+		AND = { has_country_flag = germanic_rome  any_country = { has_country_flag = britannic_rome  war_with = ROOT } }
+	}
+}

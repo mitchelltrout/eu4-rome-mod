@@ -1,0 +1,47 @@
+namespace = two_romes_pax
+
+# Hidden yearly tick - deterministic, no RNG. Gated to the two Romes.
+country_event = {
+	id = two_romes_pax.1
+	title = two_romes_pax.1.t
+	desc = two_romes_pax.1.d
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { is_a_rome = yes }
+
+	immediate = {
+		pax_yearly_tick = yes
+	}
+	option = { name = two_romes_pax.1.a }
+}
+
+# Tier up -> Foederati
+country_event = {
+	id = two_romes_pax.2
+	title = two_romes_pax.2.t
+	desc = two_romes_pax.2.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = { name = two_romes_pax.2.a }
+}
+
+# Tier up -> Concordia
+country_event = {
+	id = two_romes_pax.3
+	title = two_romes_pax.3.t
+	desc = two_romes_pax.3.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = { name = two_romes_pax.3.a }
+}
+
+# Tier up -> Two Empires, One Legacy
+country_event = {
+	id = two_romes_pax.4
+	title = two_romes_pax.4.t
+	desc = two_romes_pax.4.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = { name = two_romes_pax.4.a }
+}

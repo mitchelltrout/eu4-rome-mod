@@ -1,0 +1,26 @@
+country_decisions = {
+
+	# Joint Triumph - unlocked at Concordia (tier >= 2) while allied to the other
+	# Rome. Rewards BOTH Romes (reciprocal, non-subordinating: no subject effects).
+	pax_joint_triumph = {
+		major = yes
+		potential = {
+			is_a_rome = yes
+			check_variable = { which = pax_tier value = 2 }
+		}
+		allow = {
+			is_at_war = no
+			allied_to_other_rome = yes
+		}
+		effect = {
+			add_prestige = 10
+			add_splendor = 50
+			# reward the other Rome too, without subordinating it
+			every_country = {
+				limit = { is_a_rome = yes  NOT = { tag = ROOT } }
+				add_prestige = 10
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

@@ -1,0 +1,10 @@
+# Hook the yearly pulse to the Pax Romana tick (fires for every country; the
+# event gates itself to the two Romes via its trigger). Mod on_action files are
+# additive-merged for the same key, so base on_yearly_pulse content (e.g.
+# flavor_mos.3) still fires. If a live test shows base yearly content broke,
+# move this to a free slot: on_yearly_pulse_2 = { events = { two_romes_pax.1 } }.
+on_yearly_pulse = {
+	events = {
+		two_romes_pax.1
+	}
+}
