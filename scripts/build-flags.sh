@@ -37,8 +37,8 @@ roman() {
 	local tag="$1" rgb="$2" tier="$3"
 	local f="$TMP/$tag.png"
 	convert -size ${S}x${S} "xc:rgb($rgb)" "$f"
-	# soft dark medallion behind the emblem so the gold reads against the field
-	convert "$f" \( -size ${S}x${S} radial-gradient:'#0000008c'-'#00000000' \) \
+	# dark medallion behind the emblem so the gold reads against the field
+	convert "$f" \( -size ${S}x${S} radial-gradient:'#000000bb'-'#00000000' \) \
 		-gravity center -compose over -composite "$f"
 	if [ -f "$TMP/emblem_rgba.png" ]; then
 		convert "$f" "$TMP/emblem_rgba.png" -gravity center -compose over -composite "$f"
