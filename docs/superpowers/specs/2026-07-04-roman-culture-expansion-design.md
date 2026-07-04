@@ -35,22 +35,24 @@ about the culture *group and its offshoots*, not their starting culture.
 | `afro_roman` | Afro-Roman | maghrebi | Africa |
 | `graeco_roman` | Graeco-Roman | byzantine/greek | the Hellenic East (Steve's Trebizond theme) |
 
-**New-World cultures — one per colonial region** (also the colony's default name):
+**New-World cultures — one per colonial region.** The **colonial nation** takes the
+place-name (toponym); the **culture** takes the demonym. The nation name is the
+default colony name in that region for a roman-group owner.
 
-| Colonial region | Culture | Name |
-|---|---|---|
-| colonial_eastern_america | `nova_roman` | **Nova Roma** |
-| colonial_canada | `caledonian_roman` | Nova Caledonia |
-| colonial_louisiana | `fluminian_roman` | Nova Flumina |
-| colonial_california | `hesperian_roman` | Nova Hesperia |
-| colonial_mexico | `aurelian_roman` | Nova Aurelia |
-| colonial_the_carribean | `insularian_roman` | Nova Insularia |
-| colonial_colombia | `granatan_roman` | Nova Granata |
-| colonial_peru | `andine_roman` | Nova Andia |
-| colonial_la_plata | `argentine_roman` | Nova Argentaria |
-| colonial_brazil | `lusitanian_roman` | Nova Lusitania |
-| colonial_australia | `australian_roman` | Terra Australis |
-| colonial_alaska | `thulean_roman` | Nova Thule |
+| Colonial region | Culture key | Culture name (demonym) | Colonial nation name (toponym) |
+|---|---|---|---|
+| colonial_eastern_america | `nova_roman` | Nova Roman | **Nova Roma** |
+| colonial_canada | `nova_caledonian` | Nova Caledonian | Nova Caledonia |
+| colonial_louisiana | `nova_fluminian` | Nova Fluminian | Nova Flumina |
+| colonial_california | `nova_hesperian` | Nova Hesperian | Nova Hesperia |
+| colonial_mexico | `nova_aurelian` | Nova Aurelian | Nova Aurelia |
+| colonial_the_carribean | `nova_insularian` | Nova Insularian | Nova Insularia |
+| colonial_colombia | `nova_granatan` | Nova Granatan | Nova Granata |
+| colonial_peru | `nova_andian` | Nova Andian | Nova Andia |
+| colonial_la_plata | `nova_argentine` | Nova Argentine | Nova Argentaria |
+| colonial_brazil | `nova_lusitanian` | Nova Lusitanian | Nova Lusitania |
+| colonial_australia | `nova_australian` | Nova Australian | Terra Australis |
+| colonial_alaska | `nova_thulean` | Nova Thulean | Nova Thule |
 
 Name lists: all 19 reuse the Latin `roman` male/female/dynasty name pools (kept in
 one place); provincial cultures may add a handful of local-flavour names later.
@@ -89,8 +91,9 @@ province only ever becomes the blend that fits it. Ties into the existing
 province-romanisation flavour and can be accelerated by missions.
 
 ### 3. New-World deviation + colony naming
-- **Naming:** each colonial region gets a `names = { trigger = { culture_group = roman_group } name = "<Nova key>" }` block, so a Rome's colony in that region is *named* the region's Nova culture (Nova Roma in Eastern America, etc.).
-- **Culture:** when a Roman colonial nation forms, its provinces adopt that region's Nova culture (via the colonial-nation on_action, or a fallback decision). So the colony both *is called* and *becomes* e.g. Nova Caledonia.
+- **Nation name (toponym):** each colonial region gets a `names = { trigger = { culture_group = roman_group } name = "<toponym key>" }` block, so a Rome's colony in that region is *named* the place — **Nova Roma** in Eastern America, **Nova Caledonia** in Canada, etc.
+- **Culture name (demonym):** the corresponding culture is the demonym — `nova_roman` displays "**Nova Roman**", `nova_caledonian` "**Nova Caledonian**", etc. Nation ≠ culture wording on purpose.
+- **Culture adoption:** when a Roman colonial nation forms, its provinces adopt that region's culture (via the colonial-nation on_action, or a fallback decision). So the colony is *called* Nova Caledonia and its people *become* Nova Caledonian.
 
 ### 4. Flavour events + mission tie-ins
 - One-shot notification event when a region first becomes majority a blend culture ("Britain is Roman again") and when a Nova culture is first founded.
