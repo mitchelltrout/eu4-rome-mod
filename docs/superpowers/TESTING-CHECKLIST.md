@@ -10,33 +10,33 @@ Phases 1 and 2 were already verified in-game (England dissolved, French statelet
 Wales independent, historical friend working). Everything below is new.
 
 ## Phase 3a — National ideas
-- [ ] Start as **Maxima Caesariensis**: National Ideas screen shows **"Britannic Legacy"** — 2 traditions (naval morale, colonial growth) active, then 7 ideas (Classis Britannica, Coloniae, Mare Nostrum, Romanitas, Restored Eagles, Via Maritima, Britannic Dominion), all with proper names + descriptions (not raw keys), ambition "Mare Nostrum".
-- [ ] Start as **Batavia**: shows **"Germanic Legions"** — military traditions + 7 ideas (Legio, Aquila, Romanization, Castra, Imperial Roads, Rhenish Trade, Germanic Legions), ambition "Roman Discipline".
+- [x] Start as **Maxima Caesariensis**: National Ideas screen shows **"Britannic Legacy"** — 2 traditions (naval morale, colonial growth) active, then 7 ideas (Classis Britannica, Coloniae, Mare Nostrum, Romanitas, Restored Eagles, Via Maritima, Britannic Dominion), all with proper names + descriptions (not raw keys), ambition "Mare Nostrum".
+- [x] Start as **Batavia**: shows **"Germanic Legions"** — military traditions + 7 ideas (Legio, Aquila, Romanization, Castra, Imperial Roads, Rhenish Trade, Germanic Legions), ambition "Roman Discipline".
 - [ ] No idea-related errors in error.log.
 
 ## Phase 3b — Formation decisions (Duchy -> Kingdom -> Empire)
-- [ ] As **Maxima Caesariensis**, the decision **"Proclaim the Kingdom of Britannia"** appears (greyed until you own London 236 + York 245 + Hampshire 234 + Lancashire 244 + Glamorgan 241 and total dev >= 120, not at war).
-- [ ] Meeting it and taking the decision: nation becomes **Britannia**, government rank rises to **Kingdom**, and the **Britannic Legacy** national ideas are still present (they must survive the tag change).
-- [ ] As Britannia, **"Restore the Roman Empire"** appears (needs total dev >= 400, 30+ cities, adm tech 15). Taking it: nation renamed **Roman Empire**, rank **Empire**, ideas still present.
-- [ ] Same chain for **Batavia -> Germania -> Roman Empire** (Germania needs Holland 97 + Brabant 92 + Gelre 99 + Friesland 100).
-- [ ] Both nations can independently become "Roman Empire" (no shared-tag/shared-province conflict).
+- [x] As **Maxima Caesariensis**, the decision **"Proclaim the Kingdom of Britannia"** appears (greyed until you own London 236 + York 245 + Hampshire 234 + Lancashire 244 + Glamorgan 241 and total dev >= 120, not at war).
+- [x] Meeting it and taking the decision: nation becomes **Britannia**, government rank rises to **Kingdom**, and the **Britannic Legacy** national ideas are still present (they must survive the tag change).
+- [x] As Britannia, **"Restore the Roman Empire"** appears (needs total dev >= 400, 30+ cities, adm tech 15). Taking it: nation renamed **Roman Empire**, rank **Empire**, ideas still present.
+- [x] Same chain for **Batavia -> Germania -> Roman Empire** (Germania needs Holland 97 + Brabant 92 + Gelre 99 + Friesland 100).
+- [x] Both nations can independently become "Roman Empire" (no shared-tag/shared-province conflict).
 - [ ] error.log clean of formation/tag references. (Quick way to test without conquering: use console `own <provid>` + `add_dev`/`tag` as needed, or just confirm the decisions show up with correct requirements text.)
 
 ## Phase 3c - Mission trees
 
 Start a **new 1444 game** as each nation and open the Missions tab (the shield icon).
-- [ ] As **Maxima Caesariensis**: the Missions tab shows **three Britannia columns** - "The British Isles" (Secure Londinium -> Home Counties -> Reclaim the North -> Subjugate Wales -> Britannia Reborn), "Mare Nostrum" (Classis Britannica -> Command the Channel -> North Sea Supremacy -> Atlantic Reach -> Roman Thalassocracy), and "Nova Roma" (Seek New Lands -> Found Nova Roma -> Colonial Empire -> Wealth of the Provinces -> Restore the Roman Empire). All titles/descriptions render (not raw keys). "Secure Londinium" should already be completable (you own London).
-- [ ] As **Batavia**: shows the **three Germania columns** - "The Low Countries", "The Legions March" (Muster the Legions -> Into Gaul -> Cross the Alps -> the Eternal City -> Master of the Continent), and "Imperium" ending in "Restore the Roman Empire". "Secure the Rhine Delta" already completable.
-- [ ] Both nations also show the **Pax Romana** column (slot 4): Brothers of Rome -> Joint Campaign -> Shared Prosperity -> Concordia -> Two Empires, One Legacy. "Brothers of Rome" completes once the two Romes are allied (they start allied), verifying the symmetric other-Rome trigger works for BOTH sides.
-- [ ] The tree **survives forming**: console `tag MAX`, grant the isles + dev, take *Proclaim the Kingdom of Britannia* -> the same three columns remain and "Britannia Reborn" (tag = BTA) completes; then *Restore the Roman Empire* -> columns remain and "Restore the Roman Empire" (tag = RMW) completes. Same for Batavia -> Germania -> Roman Empire (RME).
-- [ ] Base **generic missions still fill slot 5** (mod mission files are additive, not a full replace).
+- [x] As **Maxima Caesariensis**: the Missions tab shows **three Britannia columns** - "The British Isles" (Secure Londinium -> Home Counties -> Reclaim the North -> Subjugate Wales -> Britannia Reborn), "Mare Nostrum" (Classis Britannica -> Command the Channel -> North Sea Supremacy -> Atlantic Reach -> Roman Thalassocracy), and "Nova Roma" (Seek New Lands -> Found Nova Roma -> Colonial Empire -> Wealth of the Provinces -> Restore the Roman Empire). All titles/descriptions render (not raw keys). "Secure Londinium" should already be completable (you own London).
+- [x] As **Batavia**: shows the **three Germania columns** - "The Low Countries", "The Legions March" (Muster the Legions -> Into Gaul -> Cross the Alps -> the Eternal City -> Master of the Continent), and "Imperium" ending in "Restore the Roman Empire". "Secure the Rhine Delta" already completable.
+- [x] Both nations also show the **Pax Romana** column (slot 4): Brothers of Rome -> Joint Campaign -> Shared Prosperity -> Concordia -> Two Empires, One Legacy. "Brothers of Rome" completes once the two Romes are allied (they start allied), verifying the symmetric other-Rome trigger works for BOTH sides.
+- [x] The tree **survives forming**: console `tag MAX`, grant the isles + dev, take *Proclaim the Kingdom of Britannia* -> the same three columns remain and "Britannia Reborn" (tag = BTA) completes; then *Restore the Roman Empire* -> columns remain and "Restore the Roman Empire" (tag = RMW) completes. Same for Batavia -> Germania -> Roman Empire (RME).
+- [x] Base **generic missions still fill slot 5** (mod mission files are additive, not a full replace).
 - [ ] error.log clean of mission references (no "unknown mission", missing icon, unresolved required_missions, or missing localisation for brit_/germ_/pax_ keys).
 
 ## Province romanization (theater core)
 
-- [ ] On the map (and in province tooltips), the campaign-theater provinces show **romanized names**: London -> **Londinium**, York -> **Eboracum**, Paris -> **Lutetia**, Cologne -> **Colonia Agrippina**, Trier -> **Augusta Treverorum**, Milan -> **Mediolanum**, etc. (57 provinces across the British Isles, Low Countries, Gaul, Rhineland, and N. Italy).
+- [x] On the map (and in province tooltips), the campaign-theater provinces show **romanized names**: London -> **Londinium**, York -> **Eboracum**, Paris -> **Lutetia**, Cologne -> **Colonia Agrippina**, Trier -> **Augusta Treverorum**, Milan -> **Mediolanum**, etc. (57 provinces across the British Isles, Low Countries, Gaul, Rhineland, and N. Italy).
 - [ ] error.log clean of PROV/localisation references.
-- [ ] Names read correctly in-context (spot-check a few for the right place - e.g. Amiens = **Samarobriva**, Exeter/Devon = **Isca Dumnoniorum**). Most are attested Roman names; a handful (Oxonia, Bruxella, Antverpia, Cadomus, Valesia) are medieval-Latin forms where no Roman town existed - flag any you'd rename.
+- [x] Names read correctly in-context (spot-check a few for the right place - e.g. Amiens = **Samarobriva**, Exeter/Devon = **Isca Dumnoniorum**). Most are attested Roman names; a handful (Oxonia, Bruxella, Antverpia, Cadomus, Valesia) are medieval-Latin forms where no Roman town existed - flag any you'd rename.
 
 ## Multiplayer packaging (needs both clients)
 
@@ -47,10 +47,22 @@ Start a **new 1444 game** as each nation and open the Missions tab (the shield i
 ## Flags + player colours
 
 Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then in-game:
-- [ ] Each of the 12 new tags shows its unique flag (no black/checkerboard "missing texture") on the map, country selection, and diplomacy view. Roman tags (MAX/BTA/RMW, BAT/GEA/RME) carry the gold aquila; duchies (YRK/LNC/MRC/NBR/WSX/ANG) show their heraldry.
-- [ ] Player colours read correctly: **Mitchell's line red** (deepening MAX->BTA->RMW), **Steve's line purple** (deepening BAT->GEA->RME).
+- [x] Each of the 12 new tags shows its unique flag (no black/checkerboard "missing texture") on the map, country selection, and diplomacy view. Roman tags (MAX/BTA/RMW, BAT/GEA/RME) carry the gold aquila; duchies (YRK/LNC/MRC/NBR/WSX/ANG) show their heraldry.
+- [x] Player colours read correctly: **Mitchell's line red** (deepening MAX->BTA->RMW), **Steve's line purple** (deepening BAT->GEA->RME).
 - [ ] error.log clean of flag/texture references.
 - (If a Roman flag is missing-texture in-game, the 24-bit TGA path was rejected -> change the `tga()` export in build-flags.sh to 32-bit or match base 16-bit RLE, and rerun.)
+
+## Round 2 - retest (ideas/explorer, religion, flags, mission teeth)
+
+- [ ] **Log**: error.log clean of the earlier `brit_secure_londinium ... development ... wrong scope` spam (was fixed).
+- [ ] **Mitchell ideas**: `via_maritima` now shows **+20% naval force limit** (not "may recruit explorers"); exploration is available from the start (innate), and Maxima Caesariensis begins with a free **explorer (Gaius Maritimus)** in the leader pool.
+- [ ] **Religion**: taking **Embrace the Eastern Rite** flips the nation to Orthodox AND **all owned provinces convert immediately**; the Eastern Rite modifier shows **+3% missionary strength**. Uphold the Roman Church still works as the Catholic alternative.
+- [ ] **Flags**: the aquila now **fits inside the shield** (not overflowing) and reads clearly (less washed out). If still too light/large against the real shield, tell me and I'll adjust the medallion/size.
+- [ ] **Mission teeth - modifiers**: completing key/capstone missions grants **permanent country modifiers** (check the country modifier list): Classis Britannica, Nova Roma, Wealth of the Provinces, The Legions, The Eternal City, Imperial Roads, Romanitas, Roman Imperium, Pax Aeterna, Emporium Nostrum.
+- [ ] **Mission teeth - harder objectives**: e.g. "Britannia Reborn" now needs the WHOLE British Isles; "Into Gaul" needs 6 French provinces; "Master of the Continent" needs 55 cities / 1000 dev; "Romanize the Conquered" needs 25 Roman-culture provinces.
+- [ ] **Slot 5 trade columns**: Britannia "Emporium Britanniae" + Germania "Emporium Germaniae" both build toward dominating the **English Channel** node; both award **Emporium Nostrum**. (No base generic missions in slot 5 anymore.)
+- [ ] **Apex missions (multi-prereq)**: "A Thalassocratic Empire" (Britannia) and "Roman Hegemony" (Germania) at the bottom of the empire column each need **two** parent missions (the Empire capstone + Emporium Nostrum).
+- [ ] error.log clean of mission/modifier/decision references.
 
 <!-- new phases appended below as they are built -->
 
