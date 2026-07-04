@@ -1,0 +1,18 @@
+namespace = two_romes_culture
+
+# Hidden yearly tick - runs the deterministic Romanisation effect for each Rome.
+country_event = {
+	id = two_romes_culture.1
+	title = two_romes_culture.1.t
+	desc = two_romes_culture.1.d
+	picture = DIPLOMACY_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { is_a_rome = yes }
+
+	immediate = {
+		romanisation_yearly_tick = yes
+	}
+	option = { name = two_romes_culture.1.a }
+}

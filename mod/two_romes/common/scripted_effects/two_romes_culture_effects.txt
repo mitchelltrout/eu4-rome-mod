@@ -1,0 +1,38 @@
+# Runs per Rome once a year (deterministic, no RNG, writes only ROOT's own
+# provinces = MP-safe). Romanises the cored, non-Roman-group provinces a Rome
+# holds into the matching regional "melting-pot" culture. Region-based (not
+# culture-group) because EU4 puts English/Scots/Dutch all in `germanic`, so only
+# geography can separate Britain from the Low Countries/Germany. Gated by is_core
+# so conquest alone doesn't convert - the province must be integrated (cored) first.
+romanisation_yearly_tick = {
+	if = {
+		limit = { is_a_rome = yes }
+		every_owned_province = {
+			limit = { is_core = ROOT  NOT = { culture_group = roman_group }  region = british_isles_region }
+			change_culture = britto_roman
+		}
+		every_owned_province = {
+			limit = {
+				is_core = ROOT  NOT = { culture_group = roman_group }
+				OR = { region = low_countries_region  region = north_german_region  region = south_german_region }
+			}
+			change_culture = germano_roman
+		}
+		every_owned_province = {
+			limit = { is_core = ROOT  NOT = { culture_group = roman_group }  region = france_region }
+			change_culture = gallo_roman
+		}
+		every_owned_province = {
+			limit = { is_core = ROOT  NOT = { culture_group = roman_group }  region = iberia_region }
+			change_culture = hispano_roman
+		}
+		every_owned_province = {
+			limit = { is_core = ROOT  NOT = { culture_group = roman_group }  region = maghreb_region }
+			change_culture = afro_roman
+		}
+		every_owned_province = {
+			limit = { is_core = ROOT  NOT = { culture_group = roman_group }  region = balkan_region }
+			change_culture = graeco_roman
+		}
+	}
+}

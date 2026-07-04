@@ -6,5 +6,6 @@
 on_yearly_pulse = {
 	events = {
 		two_romes_pax.1
+		two_romes_culture.1
 	}
 }

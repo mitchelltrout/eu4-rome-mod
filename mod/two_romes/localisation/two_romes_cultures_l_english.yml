@@ -31,3 +31,6 @@
  two_romes_colony_nova_lusitania:0 "Nova Lusitania"
  two_romes_colony_terra_australis:0 "Terra Australis"
  two_romes_colony_nova_thule:0 "Nova Thule"
+ two_romes_culture.1.t:0 "Romanisation"
+ two_romes_culture.1.d:0 "The provinces take on the Roman way."
+ two_romes_culture.1.a:0 "OK"
