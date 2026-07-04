@@ -62,7 +62,9 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **Mission teeth - harder objectives**: e.g. "Britannia Reborn" now needs the WHOLE British Isles; "Into Gaul" needs 6 French provinces; "Master of the Continent" needs 55 cities / 1000 dev; "Romanize the Conquered" needs 25 Roman-culture provinces.
 - [ ] **Slot 5 trade columns**: Britannia "Emporium Britanniae" + Germania "Emporium Germaniae" both build toward dominating the **English Channel** node; both award **Emporium Nostrum**. (No base generic missions in slot 5 anymore.)
 - [ ] **Apex missions (multi-prereq)**: "A Thalassocratic Empire" (Britannia) and "Roman Hegemony" (Germania) at the bottom of the empire column each need **two** parent missions (the Empire capstone + Emporium Nostrum).
-- [ ] **Special units**: completing **A Roman Thalassocracy** (Britannia) gives a heavy-ship flagship "Aquila Maris" (or a free heavy ship in Londinium without Rule Britannia); completing **Muster the Legions** (Germania) spawns **5 free infantry** in the capital.
+- [ ] **Special unit (Britannia)**: completing **A Roman Thalassocracy** gives a heavy-ship flagship "Aquila Maris" (or a free heavy ship in Londinium without Rule Britannia).
+- [ ] **Legionary Castra (Germania)**: completing **Muster the Legions** grants the permanent **Legionary Castra** country modifier (**+1 fort level** to every fort — check that owned forts show one star higher).
+- [ ] **Unit models (sprite packs)**: **Mitch** (Maxima / Britannia / Roman Empire West) keeps the **Roman legionary** models (crested helmets, from the Imperator Unit Pack DLC via `primary_culture = roman`). **Steve** (Batavia / Germania / Roman Empire East) shows the **eastern / Byzantine (Trebizond)** unit sprites instead — while his **cities/ports stay western** (`graphical_culture` unchanged). Zoom in on armies to confirm Steve is NOT showing legionaries. If he still shows legionaries, the sprite-pack priority didn't win — see the fallback note in `gfx/sprite_packs/zz_two_romes_sprites.txt`.
 - [ ] error.log clean of mission/modifier/decision references.
 
 <!-- new phases appended below as they are built -->
