@@ -90,3 +90,7 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **error.log** clean of culture/colonial/on_action/event refs; base `on_yearly_pulse` (flavor_mos.3 + two_romes_pax.1) still fires; base colonial naming for non-Romes unaffected.
 - [ ] **2-client MP**: several years with colonisation + romanisation → **no out-of-sync**.
 
+### Mission tree changes (needs a LIVE game — arrows are visual)
+- [ ] **Arrows**: the apex missions (**Restore the Roman Empire** / **A Thalassocratic Empire** on Britannia, **Restore the Roman Empire (East)** / **Roman Hegemony** on Germania) now sit **below** their prerequisites (positions 6/7), so the convergence arrows point **down**, not sideways. Eyeball both trees; if an arrow still looks off, it's a one-number `position` tweak.
+- [ ] **Region claims**: completing the early missions grants **permanent claims on whole regions** — Britannia's *Secure Londinium* → all of the **British Isles**; Germania: *Secure the Delta* → **Low Countries**, *Flemish Cities* → **North German**, *Muster the Legions* → **France**, *Into Gaul* → **Italy**. Check the claims appear (map lens) so home areas can be conquered with a CB.
+
