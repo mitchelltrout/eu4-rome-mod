@@ -34,6 +34,15 @@ romanisation_yearly_tick = {
 			limit = { is_core = ROOT  NOT = { culture_group = roman_group }  region = balkan_region }
 			change_culture = graeco_roman
 		}
+		# One-time flavour notification the first time a province romanises.
+		if = {
+			limit = {
+				NOT = { has_country_flag = two_romes_romanised_once }
+				any_owned_province = { culture_group = roman_group  NOT = { culture = roman } }
+			}
+			set_country_flag = two_romes_romanised_once
+			country_event = { id = two_romes_culture.2 }
+		}
 	}
 }
 

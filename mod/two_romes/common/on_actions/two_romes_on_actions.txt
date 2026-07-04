@@ -17,5 +17,12 @@ on_colonial_nation_established = {
 	if = {
 		limit = { FROM = { culture_group = roman_group } }
 		nova_colony_adopt_culture = yes
+		FROM = {
+			if = {
+				limit = { NOT = { has_country_flag = two_romes_first_nova } }
+				set_country_flag = two_romes_first_nova
+				country_event = { id = two_romes_culture.3 }
+			}
+		}
 	}
 }

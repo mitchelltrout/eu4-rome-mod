@@ -16,3 +16,23 @@ country_event = {
 	}
 	option = { name = two_romes_culture.1.a }
 }
+
+# Notification: the first provinces have taken on a Roman provincial identity.
+country_event = {
+	id = two_romes_culture.2
+	title = two_romes_culture.2.t
+	desc = two_romes_culture.2.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = { name = two_romes_culture.2.a }
+}
+
+# Notification: the first Nova colony has been founded overseas.
+country_event = {
+	id = two_romes_culture.3
+	title = two_romes_culture.3.t
+	desc = two_romes_culture.3.d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+	option = { name = two_romes_culture.3.a }
+}
