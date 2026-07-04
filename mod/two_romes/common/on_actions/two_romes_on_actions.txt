@@ -9,3 +9,13 @@ on_yearly_pulse = {
 		two_romes_culture.1
 	}
 }
+
+# Fires when a colonial nation is established. ROOT = the new colonial nation,
+# FROM = the overlord. If a Rome (roman_group) founded it, the colony's provinces
+# adopt their region's Nova culture. (Direct effect body - verified from live mods.)
+on_colonial_nation_established = {
+	if = {
+		limit = { FROM = { culture_group = roman_group } }
+		nova_colony_adopt_culture = yes
+	}
+}

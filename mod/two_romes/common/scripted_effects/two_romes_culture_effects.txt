@@ -36,3 +36,20 @@ romanisation_yearly_tick = {
 		}
 	}
 }
+
+# New-World deviation. Run on a newly-established Roman colonial nation (ROOT);
+# each province adopts its colonial region's Nova culture. Deterministic.
+nova_colony_adopt_culture = {
+	every_owned_province = { limit = { colonial_region = colonial_eastern_america } change_culture = nova_roman }
+	every_owned_province = { limit = { colonial_region = colonial_canada } change_culture = nova_caledonian }
+	every_owned_province = { limit = { colonial_region = colonial_louisiana } change_culture = nova_fluminian }
+	every_owned_province = { limit = { colonial_region = colonial_california } change_culture = nova_hesperian }
+	every_owned_province = { limit = { colonial_region = colonial_mexico } change_culture = nova_aurelian }
+	every_owned_province = { limit = { colonial_region = colonial_the_carribean } change_culture = nova_insularian }
+	every_owned_province = { limit = { colonial_region = colonial_colombia } change_culture = nova_granatan }
+	every_owned_province = { limit = { colonial_region = colonial_peru } change_culture = nova_andian }
+	every_owned_province = { limit = { colonial_region = colonial_la_plata } change_culture = nova_argentine }
+	every_owned_province = { limit = { colonial_region = colonial_brazil } change_culture = nova_lusitanian }
+	every_owned_province = { limit = { colonial_region = colonial_australia } change_culture = nova_australian }
+	every_owned_province = { limit = { colonial_region = colonial_alaska } change_culture = nova_thulean }
+}
