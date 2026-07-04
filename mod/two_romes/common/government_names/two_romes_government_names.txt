@@ -1,0 +1,51 @@
+# Roman ruler titles for the two Romes, replacing the default "Chief" at low rank.
+# Gated by the persistent flags (both lines are monarchies all game). Loaded from
+# the mod (after base) so it takes precedence for the Romes.
+# Ladder: Rex (Duchy) -> Augustus (Kingdom) -> Imperator (Empire); heir = Nobilissimus.
+
+two_romes_roman_titles = {
+	trigger = {
+		government = monarchy
+		OR = {
+			has_country_flag = britannic_rome
+			has_country_flag = germanic_rome
+		}
+	}
+
+	rank = {
+		1 = two_romes_regnum
+		2 = two_romes_regnum
+		3 = two_romes_imperium
+	}
+
+	ruler_male = {
+		1 = two_romes_rex
+		2 = two_romes_augustus
+		3 = two_romes_imperator
+	}
+	ruler_female = {
+		1 = two_romes_regina
+		2 = two_romes_augusta
+		3 = two_romes_imperatrix
+	}
+	consort_male = {
+		1 = two_romes_rex
+		2 = two_romes_augustus
+		3 = two_romes_imperator
+	}
+	consort_female = {
+		1 = two_romes_regina
+		2 = two_romes_augusta
+		3 = two_romes_imperatrix
+	}
+	heir_male = {
+		1 = two_romes_nobilissimus
+		2 = two_romes_nobilissimus
+		3 = two_romes_nobilissimus
+	}
+	heir_female = {
+		1 = two_romes_nobilissima
+		2 = two_romes_nobilissima
+		3 = two_romes_nobilissima
+	}
+}
