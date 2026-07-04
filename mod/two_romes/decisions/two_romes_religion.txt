@@ -1,0 +1,45 @@
+# Two Romes - religion choice: each Rome may adopt the Orthodox (Eastern) rite
+# or reaffirm the Roman Catholic Church. One-time, mutually exclusive, player-only.
+
+country_decisions = {
+
+	embrace_eastern_rite = {
+		major = yes
+		potential = {
+			OR = { has_country_flag = britannic_rome  has_country_flag = germanic_rome }
+			religion = catholic
+			NOT = { has_country_flag = chose_roman_church }
+		}
+		allow = {
+			stability = 1
+			adm_power = 100
+		}
+		effect = {
+			change_religion = orthodox
+			add_prestige = 15
+			add_country_modifier = { name = two_romes_eastern_rite duration = -1 }
+			set_country_flag = chose_eastern_rite
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	uphold_roman_church = {
+		major = yes
+		potential = {
+			OR = { has_country_flag = britannic_rome  has_country_flag = germanic_rome }
+			religion = catholic
+			NOT = { has_country_flag = chose_eastern_rite }
+			NOT = { has_country_flag = chose_roman_church }
+		}
+		allow = {
+			stability = 1
+		}
+		effect = {
+			add_prestige = 10
+			add_country_modifier = { name = two_romes_roman_church duration = -1 }
+			set_country_flag = chose_roman_church
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+}

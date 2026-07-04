@@ -1,0 +1,13 @@
+# Permanent country modifiers granted by the religion choice decisions.
+
+two_romes_eastern_rite = {
+	tolerance_own = 2
+	global_unrest = -1
+	prestige = 0.5
+}
+
+two_romes_roman_church = {
+	papal_influence = 2
+	tolerance_own = 1
+	global_tax_modifier = 0.10
+}
