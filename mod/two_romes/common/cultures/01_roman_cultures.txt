@@ -75,4 +75,65 @@ roman_group = {
 		female_names = { Theodora Anastasia Eirene Sophia Zoe Anna Maria Helena }
 		dynasty_names = { "Komnena" "Doukaina" "Palaiologina" "Angela" "Laskarina" "Phokaina" "Argyra" "Iustiniana" }
 	}
+
+	nova_roman = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_caledonian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_fluminian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_hesperian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_aurelian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_insularian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_granatan = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_andian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_argentine = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_lusitanian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_australian = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
+	nova_thulean = {
+		male_names = { Marcus Gaius Lucius Titus Publius Quintus Aulus Servius Flavius Valerius Aurelius Claudius Julius Cornelius Constantinus Maximus Traianus Hadrianus }
+		female_names = { Julia Livia Cornelia Claudia Aurelia Valeria Flavia Helena Faustina Octavia }
+		dynasty_names = { "Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Ulpia" "Aelia" "Septimia" "Constantina" }
+	}
 }
