@@ -74,3 +74,9 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **Joint Triumph decision**: appears at Concordia (tier ≥ 2) while allied; taking it grants prestige/splendor to the taker **and** prestige to the other Rome (no subject relationship created).
 - [ ] **MP determinism (2 clients, with Steve)**: play several years — **no out-of-sync**. Both Romes' `pax_points` stay mirrored; break the alliance on one client and confirm both stay in sync.
 
+### Roman government reforms + ruler titles (needs a LIVE game)
+- [ ] **Load clean**: `logs/error.log` has no `government`/`reform`/`government_names` errors. The `00_governments.txt` override is base-verbatim + 6 added reform keys (diff-verified: additions only, nothing dropped) — but confirm in-game that a **non-Rome** monarchy (e.g. France) still has all its normal reform choices.
+- [ ] **Starting reform**: **Mitch (MAX)** starts on **Restored Western Empire**; **Steve (BAT)** on **Restored Eastern Empire**. Each unique reform is offered **only** to its own side (tier 0, `feudalism_vs_autocracy`).
+- [ ] **Shared reforms**: both Romes can pick **Senatus Populusque Romanus** (tier 1, hereditary_vs_nobility) and **The Imperial Cult** (tier 3, state_and_religion).
+- [ ] **Ruler titles (the "Chief" fix)**: the ruler is titled **Rex** at Duchy rank (not "Chief"), **Augustus** at Kingdom, **Imperator** at Empire; female **Regina/Augusta/Imperatrix**, heir **Nobilissimus**. Applies to both Romes through all tag changes (MAX→BTA→RMW, BAT→GEA→RME).
+
