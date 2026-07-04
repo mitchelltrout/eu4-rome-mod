@@ -64,13 +64,18 @@ if [ -f "$EMBLEM" ]; then
 	# the metal colour; the mask (bright=eagle, dark=drop out) keeps the field
 	# fully saturated and the eagle crisp instead of washed out.
 	convert "$EMBLEM" -trim +repage -resize 160x160 -colorspace Gray "$TMP/e_gray.png"
-	# gold-tint = grayscale multiplied by solid gold (dark stays dark, bright -> gold)
-	convert "$TMP/e_gray.png" \( -clone 0 -fill "$GOLD" -colorize 100 \) \
+	# bright gold tint (grayscale x solid bright gold), contrast boosted
+	convert "$TMP/e_gray.png" -level 10%,94% \( -clone 0 -fill '#f0cf5a' -colorize 100 \) \
 		-compose multiply -composite "$TMP/e_gold.png"
-	# alpha from luminance (bright eagle = opaque, black bg = transparent)
-	convert "$TMP/e_gray.png" -level 16%,92% "$TMP/e_mask.png"
+	# near-binary opacity mask -> solid gold eagle (not translucent = not washed out)
+	convert "$TMP/e_gray.png" -level 24%,76% "$TMP/e_mask.png"
 	convert "$TMP/e_gold.png" "$TMP/e_mask.png" -alpha off \
-		-compose CopyOpacity -composite "$TMP/emblem_rgba.png"
+		-compose CopyOpacity -composite "$TMP/e_rgba.png"
+	# thin (1px) dark outline for clean separation from the coloured field
+	convert "$TMP/e_mask.png" -morphology Dilate Disk:1 "$TMP/e_halo_mask.png"
+	convert -size 160x160 "xc:#120a01" "$TMP/e_halo_mask.png" -alpha off \
+		-compose CopyOpacity -composite "$TMP/e_halo.png"
+	convert "$TMP/e_halo.png" "$TMP/e_rgba.png" -compose over -composite "$TMP/emblem_rgba.png"
 else
 	echo "  (art/aquila_emblem.png missing - building fields+ornaments only; re-run after adding it)"
 fi
