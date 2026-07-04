@@ -67,5 +67,10 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **Unit models (sprite packs)**: **Mitch** (Maxima / Britannia / Roman Empire West) keeps the **Roman legionary** models (crested helmets, from the Imperator Unit Pack DLC via `primary_culture = roman`). **Steve** (Batavia / Germania / Roman Empire East) shows the **eastern / Byzantine (Trebizond)** unit sprites instead — while his **cities/ports stay western** (`graphical_culture` unchanged). Zoom in on armies to confirm Steve is NOT showing legionaries. If he still shows legionaries, the sprite-pack priority didn't win — see the fallback note in `gfx/sprite_packs/zz_two_romes_sprites.txt`.
 - [ ] error.log clean of mission/modifier/decision references.
 
-<!-- new phases appended below as they are built -->
+### Pax Romana cooperation system (Phase 4 — needs a LIVE + MP game)
+- [ ] **Load clean**: `logs/error.log` has no `two_romes_pax` / `pax_*` / variable / on_action errors on startup. Base `on_yearly_pulse` content (e.g. `flavor_mos.3`) still fires — if it broke, switch our hook to `on_yearly_pulse_2` (noted in `two_romes_on_actions.txt`).
+- [ ] **Single-player tick**: as a Rome (debug: hover the variable or run `event two_romes_pax.1`), `pax_points` seeds to 10 and rises ~+2/yr while allied → **Foederati** modifier appears; ~+40 → **Concordia**; ~+75 → **Two Empires, One Legacy**. Each tier-up event fires **once**.
+- [ ] **Strain**: break the alliance → `pax_points` drifts down (-1/yr); make the two Romes **war each other** → drops sharply (-5/yr) and tiers/modifiers step back down.
+- [ ] **Joint Triumph decision**: appears at Concordia (tier ≥ 2) while allied; taking it grants prestige/splendor to the taker **and** prestige to the other Rome (no subject relationship created).
+- [ ] **MP determinism (2 clients, with Steve)**: play several years — **no out-of-sync**. Both Romes' `pax_points` stay mirrored; break the alliance on one client and confirm both stay in sync.
 
