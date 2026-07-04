@@ -5,6 +5,7 @@ country_event = {
 	id = two_romes_pax.1
 	title = two_romes_pax.1.t
 	desc = two_romes_pax.1.d
+	picture = DIPLOMACY_eventPicture
 	hidden = yes
 	is_triggered_only = yes
 
