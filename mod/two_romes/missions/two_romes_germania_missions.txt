@@ -130,7 +130,7 @@ germania_imperium_missions = {
 		icon = mission_european_church
 		position = 2
 		required_missions = { germ_pax_by_the_sword }
-		trigger = { num_of_owned_provinces_with = { value = 25  culture = roman } }
+		trigger = { num_of_owned_provinces_with = { value = 25  culture_group = roman_group } }
 		effect = { add_adm_power = 50  add_prestige = 5  add_country_modifier = { name = germ_romanitas  duration = -1 } }
 	}
 	germ_imperial_roads = {
