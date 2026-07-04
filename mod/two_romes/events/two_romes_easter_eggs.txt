@@ -1,0 +1,12 @@
+namespace = two_romes_egg
+
+# The Two Consuls - a quiet nod to the two players. Fired once (flag-gated) from
+# the yearly culture tick when a Rome is allied to the other Rome. Deterministic.
+country_event = {
+	id = two_romes_egg.1
+	title = two_romes_egg.1.t
+	desc = two_romes_egg.1.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = { name = two_romes_egg.1.a }
+}

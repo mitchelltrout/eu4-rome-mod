@@ -9,6 +9,7 @@ roman_group = {
 			Julius Antonius Aemilius Fabius Cornelius Constantinus Maximus Magnus
 			Honorius Valentinianus Theodosius Gratianus Aetius Belisarius Traianus
 			Hadrianus Severus Aurelianus Diocletianus
+			Mitchell Steven Steve Mitch Mitchellus Stevenus
 		}
 		female_names = {
 			Julia Livia Cornelia Claudia Aurelia Valeria Antonia Flavia Helena Aelia
@@ -18,7 +19,7 @@ roman_group = {
 		dynasty_names = {
 			"Iulia" "Claudia" "Flavia" "Cornelia" "Valeria" "Aurelia" "Antonia"
 			"Fabia" "Aemilia" "Domitia" "Ulpia" "Aelia" "Septimia" "Constantina"
-			"Theodosia" "Valentiniana"
+			"Theodosia" "Valentiniana" "Trutta" "Urbicampia"
 		}
 	}
 

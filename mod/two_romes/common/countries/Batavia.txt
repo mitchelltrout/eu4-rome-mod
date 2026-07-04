@@ -43,6 +43,7 @@ monarch_names = {
 	"Antonius #2" = 10
 	"Faustina #0" = -10
 	"Galla #0" = -10
+	"Stevenus #0" = 5
 }
 
 leader_names = {
@@ -52,7 +53,7 @@ leader_names = {
 
 ship_names = {
 	Rhenus Aquila Batavia Germania Victoria Imperator Fortuna Triumphus
-	Mosa Vahalis Ventus Fulmen Tridens Leo Corvus
+	Mosa Vahalis Ventus Fulmen Tridens Leo Corvus Mitchellus Stevenus
 }
 
 army_names = {

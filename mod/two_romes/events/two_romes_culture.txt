@@ -13,6 +13,12 @@ country_event = {
 
 	immediate = {
 		romanisation_yearly_tick = yes
+		# Easter egg: the Two Consuls, once, when the Romes are allied.
+		if = {
+			limit = { allied_to_other_rome = yes  NOT = { has_country_flag = two_consuls_seen } }
+			set_country_flag = two_consuls_seen
+			country_event = { id = two_romes_egg.1 }
+		}
 	}
 	option = { name = two_romes_culture.1.a }
 }
