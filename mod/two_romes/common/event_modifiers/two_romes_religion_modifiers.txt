@@ -4,6 +4,7 @@ two_romes_eastern_rite = {
 	tolerance_own = 2
 	global_unrest = -1
 	prestige = 0.5
+	missionary_strength = 0.03
 }
 
 two_romes_roman_church = {

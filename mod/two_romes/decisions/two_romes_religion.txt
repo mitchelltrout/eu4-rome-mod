@@ -16,6 +16,9 @@ country_decisions = {
 		}
 		effect = {
 			change_religion = orthodox
+			every_owned_province = {
+				change_religion = ROOT
+			}
 			add_prestige = 15
 			add_country_modifier = { name = two_romes_eastern_rite duration = -1 }
 			set_country_flag = chose_eastern_rite

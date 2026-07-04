@@ -37,6 +37,9 @@ roman() {
 	local tag="$1" rgb="$2" tier="$3"
 	local f="$TMP/$tag.png"
 	convert -size ${S}x${S} "xc:rgb($rgb)" "$f"
+	# soft dark medallion behind the emblem so the gold reads against the field
+	convert "$f" \( -size ${S}x${S} radial-gradient:'#0000008c'-'#00000000' \) \
+		-gravity center -compose over -composite "$f"
 	if [ -f "$TMP/emblem_rgba.png" ]; then
 		convert "$f" "$TMP/emblem_rgba.png" -gravity center -compose over -composite "$f"
 	fi
@@ -63,7 +66,8 @@ if [ -f "$EMBLEM" ]; then
 	# prepare the gold aquila with a luminance alpha mask (once). Gold-tint gives
 	# the metal colour; the mask (bright=eagle, dark=drop out) keeps the field
 	# fully saturated and the eagle crisp instead of washed out.
-	convert "$EMBLEM" -trim +repage -resize 160x160 -colorspace Gray "$TMP/e_gray.png"
+	# smaller (132) so the emblem fits inside the in-game shield crop with margin
+	convert "$EMBLEM" -trim +repage -resize 132x132 -colorspace Gray "$TMP/e_gray.png"
 	# bright gold tint (grayscale x solid bright gold), contrast boosted
 	convert "$TMP/e_gray.png" -level 10%,94% \( -clone 0 -fill '#f0cf5a' -colorize 100 \) \
 		-compose multiply -composite "$TMP/e_gold.png"
@@ -73,7 +77,7 @@ if [ -f "$EMBLEM" ]; then
 		-compose CopyOpacity -composite "$TMP/e_rgba.png"
 	# thin (1px) dark outline for clean separation from the coloured field
 	convert "$TMP/e_mask.png" -morphology Dilate Disk:1 "$TMP/e_halo_mask.png"
-	convert -size 160x160 "xc:#120a01" "$TMP/e_halo_mask.png" -alpha off \
+	convert -size 132x132 "xc:#120a01" "$TMP/e_halo_mask.png" -alpha off \
 		-compose CopyOpacity -composite "$TMP/e_halo.png"
 	convert "$TMP/e_halo.png" "$TMP/e_rgba.png" -compose over -composite "$TMP/emblem_rgba.png"
 else
