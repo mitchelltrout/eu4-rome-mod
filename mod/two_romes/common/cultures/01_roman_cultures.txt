@@ -21,4 +21,58 @@ roman_group = {
 			"Theodosia" "Valentiniana"
 		}
 	}
+
+	britto_roman = {
+		male_names = {
+			Marcus Lucius Constantinus Ambrosius Aurelianus Artorius Coelius Vitalinus
+			Carausius Magnus Gerontius Riothamus Custennin Owainus Marcianus
+		}
+		female_names = { Helena Aurelia Claudia Flavia Placidia Severa Ygerna Gwenhwyfar }
+		dynasty_names = { "Aureliana" "Ambrosiana" "Artoria" "Carausiana" "Coeliana" "Vitalina" "Constantina" "Gerontia" }
+	}
+
+	germano_roman = {
+		male_names = {
+			Flavius Bauto Arbogastes Merobaudes Ricimer Stilicho Mallobaudes Silvanus
+			Nannienus Charietto Fraomarius Vadomarius Iulius Constantius Valentinianus
+		}
+		female_names = { Serena Placidia Iusta Grata Aelia Flavia Honoria Galla }
+		dynasty_names = { "Flavia" "Baudonis" "Merobaudia" "Ricimeria" "Stilichonia" "Silvana" "Vadomaria" "Constantia" }
+	}
+
+	gallo_roman = {
+		male_names = {
+			Sidonius Apollinaris Avitus Aegidius Syagrius Ecdicius Tonantius Ferreolus
+			Magnus Aper Arvandus Seronatus Eparchius Namatius Leontius
+		}
+		female_names = { Papianilla Placidia Eustochia Alcima Hiberia Aurelia Severa Flavia }
+		dynasty_names = { "Apollinaris" "Avitia" "Aegidia" "Syagria" "Ferreola" "Tonantia" "Eparchia" "Arvanda" }
+	}
+
+	hispano_roman = {
+		male_names = {
+			Theodosius Maximus Orosius Hydatius Prudentius Damasus Idacius Vincentius
+			Aemilianus Serranus Nonnitus Dictinius Symphosius Toribius Bachiarius
+		}
+		female_names = { Serena Flaccilla Egeria Placidia Aurelia Melania Theodosia Galla }
+		dynasty_names = { "Theodosia" "Maximia" "Orosia" "Hydatia" "Prudentia" "Aemiliana" "Serrana" "Vincentia" }
+	}
+
+	afro_roman = {
+		male_names = {
+			Augustinus Gildo Firmus Nubel Sammac Mascezel Bonifatius Marcianus Optatus
+			Fulgentius Quodvultdeus Victorinus Tyconius Aurelius Cyprianus
+		}
+		female_names = { Monnica Perpetua Felicitas Aurelia Melania Flavia Iuliana Placidia }
+		dynasty_names = { "Augustina" "Gildonia" "Nubelia" "Bonifatia" "Fulgentia" "Cypriana" "Optata" "Victorina" }
+	}
+
+	graeco_roman = {
+		male_names = {
+			Belisarius Narses Justinianus Constantinus Theodorus Georgios Ioannes
+			Nikephoros Leon Basileios Alexios Michael Romanos Herakleios Maurikios
+		}
+		female_names = { Theodora Anastasia Eirene Sophia Zoe Anna Maria Helena }
+		dynasty_names = { "Komnena" "Doukaina" "Palaiologina" "Angela" "Laskarina" "Phokaina" "Argyra" "Iustiniana" }
+	}
 }
