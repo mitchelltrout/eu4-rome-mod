@@ -51,3 +51,11 @@ pax_aeterna = {
 	idea_cost = -0.10
 	diplomatic_reputation = 2
 }
+
+# --- shared English Channel emporium (slot-5 trade capstones) ---
+emporium_nostrum = {
+	trade_efficiency = 0.15
+	global_trade_power = 0.10
+	trade_steering = 0.25
+	merchants = 1
+}

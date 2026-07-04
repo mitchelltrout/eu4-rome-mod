@@ -150,3 +150,52 @@ germania_imperium_missions = {
 		effect = { add_prestige = 25  add_splendor = 200  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
 	}
 }
+
+# Slot 5 - Emporium Germaniae: funnel LAND trade (Rhine, Champagne) into the shared English Channel node.
+germania_trade_missions = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { has_country_flag = germanic_rome }
+
+	germ_rhine_tolls = {
+		icon = mission_hanseatic_city
+		position = 1
+		required_missions = { }
+		provinces_to_highlight = { OR = { province_id = 85  province_id = 80 } }
+		trigger = { 85 = { trade_share = { country = ROOT  share = 30 } } }
+		effect = { add_dip_power = 50  add_treasury = 100 }
+	}
+	germ_champagne_fairs = {
+		icon = mission_market_place_with_asian_traders
+		position = 2
+		required_missions = { germ_rhine_tolls }
+		provinces_to_highlight = { OR = { province_id = 183  province_id = 186 } }
+		trigger = { 186 = { OR = { is_strongest_trade_power = ROOT  trade_share = { country = ROOT  share = 40 } } } }
+		effect = { add_dip_power = 50  add_mercantilism = 2 }
+	}
+	germ_overland_routes = {
+		icon = mission_dominate_home_trade_node
+		position = 3
+		required_missions = { germ_champagne_fairs }
+		trigger = { 85 = { trade_share = { country = ROOT  share = 25 } }  186 = { trade_share = { country = ROOT  share = 25 } } }
+		effect = { add_treasury = 150  add_dip_power = 25 }
+	}
+	germ_channel_partner = {
+		icon = mission_galleys_in_port
+		position = 4
+		required_missions = { germ_overland_routes }
+		provinces_to_highlight = { province_id = 97 }
+		trigger = { 97 = { trade_share = { country = ROOT  share = 30 } } }
+		effect = { add_prestige = 10  add_treasury = 150  add_mercantilism = 2 }
+	}
+	germ_emporium_nostrum = {
+		icon = mission_high_income
+		position = 5
+		required_missions = { germ_channel_partner }
+		provinces_to_highlight = { province_id = 97 }
+		trigger = { 97 = { OR = { is_strongest_trade_power = ROOT  trade_share = { country = ROOT  share = 40 } } } }
+		effect = { add_prestige = 20  add_treasury = 300  add_country_modifier = { name = emporium_nostrum  duration = -1 } }
+	}
+}
