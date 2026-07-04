@@ -1,0 +1,55 @@
+# Unit-model (sprite pack) assignment for the Two Romes nations.
+#
+# How EU4 picks unit models: it evaluates every sprite pack's country_trigger
+# and uses the LAST matching one; if none match, it falls back to the base
+# pack for the country's graphical_culture. This is independent of
+# graphical_culture, so we can reskin units without touching city/building art.
+#
+# Mitchell's line (MAX/BTA/RMW, primary_culture = roman) is intentionally NOT
+# listed here: it already matches the DLC Imperator Unit Pack
+# (dlc100_rom_sprite_pack, triggered by primary_culture = roman) and shows the
+# Roman legionaries with crested helmets. We leave that alone.
+#
+# Steve's line (BAT/GEA/RME) also has primary_culture = roman, so by default it
+# would ALSO get the Roman legionaries. This pack overrides that for Steve only,
+# giving him the eastern/Byzantine sprites - the same models Trebizond uses -
+# while his graphical_culture stays westerngfx (western cities/ports).
+#
+# Loaded from the mod (after base + DLC) and prefixed zz_ so it sorts last,
+# ensuring it is the last matching pack for Steve and therefore wins.
+#
+# NOTE (needs live-game verification): this relies on "last matching sprite
+# pack wins". If Steve still shows legionaries, the deterministic fallback is to
+# also redefine dlc100_rom_sprite_pack here with its trigger AND-NOT Steve's
+# tags, so he never matches the Roman pack in the first place.
+
+two_romes_germania_sprite_pack = {
+	country_trigger = {
+		OR = {
+			tag = BAT
+			tag = GEA
+			tag = RME
+		}
+	}
+
+	sprite_infantry = {
+		0 = easterngfx_INFANTRY_1
+		1 = easterngfx_INFANTRY_2
+		2 = easterngfx_INFANTRY_3
+		3 = easterngfx_INFANTRY_4
+	}
+
+	sprite_cavalry = {
+		0 = easterngfx_CAVALRY_1
+		1 = easterngfx_CAVALRY_2
+		2 = easterngfx_CAVALRY_3
+		3 = easterngfx_CAVALRY_4
+	}
+
+	sprite_artillery = {
+		0 = easterngfx_ARTILLERY_1
+		1 = easterngfx_ARTILLERY_2
+		2 = easterngfx_ARTILLERY_3
+		3 = easterngfx_ARTILLERY_4
+	}
+}
