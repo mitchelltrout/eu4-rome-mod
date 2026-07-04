@@ -80,3 +80,13 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **Shared reforms**: both Romes can pick **Senatus Populusque Romanus** (tier 1, hereditary_vs_nobility) and **The Imperial Cult** (tier 3, state_and_religion).
 - [ ] **Ruler titles (the "Chief" fix)**: the ruler is titled **Rex** at Duchy rank (not "Chief"), **Augustus** at Kingdom, **Imperator** at Empire; female **Regina/Augusta/Imperatrix**, heir **Nobilissimus**. Applies to both Romes through all tag changes (MAX→BTA→RMW, BAT→GEA→RME).
 
+### Roman culture expansion (Phase: culture — needs a LIVE + MP game)
+- [ ] **Own group (collision fix)**: `roman` shows under a **Roman** culture group, **not** Lost Cultures. `logs/error.log` clean of culture errors. Sanity: a non-Rome that had roman culture (base Italian minors) isn't broken. If roman is still under Lost Cultures, the per-group override didn't take → fall back to a full `00_cultures.txt` override (see plan Task 3).
+- [ ] **19 cultures present**: `roman`, the 6 provincial blends (Britto-/Germano-/Gallo-/Hispano-/Afro-/Graeco-Roman), and the 12 Nova cultures all appear and are named (demonyms).
+- [ ] **Romanisation**: as a Rome, **core** a foreign-culture province in Britain/Gaul/Iberia/etc.; within a year it converts to the matching blend (British Isles→Britto-Roman, France→Gallo-Roman, Low Countries/Germany→Germano-Roman, Iberia→Hispano-Roman, Maghreb→Afro-Roman, Balkans→Graeco-Roman). One-time **"A Roman Land"** event fires on the first conversion.
+- [ ] **New-World colony name + culture**: as a Rome, found a colonial nation in **Eastern America** → it is **named Nova Roma** and its provinces become **Nova Roman**; spot-check 2–3 other regions get their toponym + demonym. First Nova founding fires **"A New Rome Overseas"** on the overlord.
+- [ ] **Cultural union**: the two Romes + their blends/colonies are mutually **accepted culture** (low unrest, cheaper coring between them).
+- [ ] **Mission tie-in**: "Romanize the Conquered" completes off **roman_group** provinces (blends count, not just base `roman`).
+- [ ] **error.log** clean of culture/colonial/on_action/event refs; base `on_yearly_pulse` (flavor_mos.3 + two_romes_pax.1) still fires; base colonial naming for non-Romes unaffected.
+- [ ] **2-client MP**: several years with colonisation + romanisation → **no out-of-sync**.
+
