@@ -103,7 +103,20 @@ britannia_seas_missions = {
 		position = 5
 		required_missions = { brit_atlantic_reach }
 		trigger = { navy_size_percentage = 1  has_idea_group = naval_ideas }
-		effect = { add_prestige = 20  add_navy_tradition = 15  add_country_modifier = { name = brit_classis_britannica  duration = -1 } }
+		effect = {
+			add_prestige = 20
+			add_navy_tradition = 15
+			add_country_modifier = { name = brit_classis_britannica  duration = -1 }
+			# The flagship of the Classis Britannica - a real flagship with Rule
+			# Britannia, otherwise a free heavy ship in Londinium.
+			if = {
+				limit = { has_dlc = "Rule Britannia" }
+				create_flagship = { name = "Aquila Maris"  type = heavy_ship }
+			}
+			else = {
+				236 = { heavy_ship = ROOT }
+			}
+		}
 	}
 }
 

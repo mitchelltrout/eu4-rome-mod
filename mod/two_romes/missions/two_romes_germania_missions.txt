@@ -70,7 +70,18 @@ germania_legions_missions = {
 		position = 1
 		required_missions = { }
 		trigger = { army_size_percentage = 1 }
-		effect = { add_army_tradition = 10  add_manpower = 3 }
+		effect = {
+			add_army_tradition = 10
+			add_manpower = 3
+			# Raise a Roman legion - five free infantry regiments in the capital.
+			capital_scope = {
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+			}
+		}
 	}
 	germ_into_gaul = {
 		icon = mission_cannons_firing
