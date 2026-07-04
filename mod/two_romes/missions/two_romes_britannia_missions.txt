@@ -13,7 +13,7 @@ britannia_isles_missions = {
 		position = 1
 		required_missions = { }
 		provinces_to_highlight = { province_id = 236 }
-		trigger = { owns = 236  development = 15 }
+		trigger = { owns = 236  capital_scope = { development = 15 } }
 		effect = {
 			add_prestige = 10
 			capital_scope = { add_base_tax = 1  add_base_production = 1 }

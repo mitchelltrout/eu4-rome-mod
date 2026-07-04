@@ -3,6 +3,7 @@ MAX_ideas = {
 	start = {
 		naval_morale = 0.15
 		global_colonial_growth = 25
+		may_explore = yes
 	}
 	bonus = {
 		global_trade_power = 0.15
@@ -31,7 +32,7 @@ MAX_ideas = {
 	}
 	via_maritima = {
 		trade_range_modifier = 0.25
-		may_explore = yes
+		naval_forcelimit_modifier = 0.20
 	}
 	britannic_dominion = {
 		production_efficiency = 0.10

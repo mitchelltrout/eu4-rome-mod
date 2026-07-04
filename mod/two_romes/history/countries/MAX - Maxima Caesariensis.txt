@@ -30,4 +30,13 @@ historical_friend = BAT
 		dip = 4
 		mil = 3
 	}
+	leader = {
+		name = "Gaius Maritimus"
+		type = explorer
+		fire = 3
+		shock = 2
+		manuever = 6
+		siege = 0
+		death_date = 1480.1.1
+	}
 }
