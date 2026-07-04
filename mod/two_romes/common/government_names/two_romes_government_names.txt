@@ -1,17 +1,12 @@
-# Roman ruler titles for the two Romes, replacing the default "Chief" at low rank.
-# Gated by the persistent flags (both lines are monarchies all game). Loaded from
-# the mod (after base) so it takes precedence for the Romes.
-# Ladder: Rex (Duchy) -> Augustus (Kingdom) -> Imperator (Empire); heir = Nobilissimus.
-
-two_romes_roman_titles = {
-	trigger = {
-		government = monarchy
-		OR = {
-			has_country_flag = britannic_rome
-			has_country_flag = germanic_rome
-		}
-	}
-
+# Roman ruler titles. Root cause of the "Chief" bug: our Romes have
+# primary_culture = roman, so they match the BASE government_names entry
+# `pagan_roman_monarchy` (00_government_names.txt), which titles the rank-1 ruler
+# "Chief" (it was written for a *pagan* Rome; ranks 2/3 are already Rex/Imperator).
+# A separate mod entry does NOT win (government_names selection is not last-loaded).
+# So we OVERRIDE `pagan_roman_monarchy` by name (this mod file loads after 00_),
+# keeping its trigger but giving proper imperial titles at every rank:
+# Rex (Duchy) -> Augustus (Kingdom) -> Imperator (Empire). Heir = Nobilissimus.
+pagan_roman_monarchy = {
 	rank = {
 		1 = two_romes_regnum
 		2 = two_romes_regnum
@@ -47,5 +42,17 @@ two_romes_roman_titles = {
 		1 = two_romes_nobilissima
 		2 = two_romes_nobilissima
 		3 = two_romes_nobilissima
+	}
+
+	trigger = {
+		government = monarchy
+		OR = {
+			AND = {
+				primary_culture = umbrian
+				religion = animism
+			}
+			primary_culture = roman
+			has_country_flag = ITA_stylize_flag
+		}
 	}
 }
