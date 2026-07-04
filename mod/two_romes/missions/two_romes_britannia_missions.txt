@@ -53,8 +53,11 @@ britannia_isles_missions = {
 		icon = mission_empire
 		position = 5
 		required_missions = { brit_subjugate_wales }
-		trigger = { tag = BTA }
-		effect = { add_prestige = 15  add_splendor = 100 }
+		trigger = {
+			tag = BTA
+			british_isles_region = { type = all  country_or_non_sovereign_subject_holds = ROOT }
+		}
+		effect = { add_prestige = 20  add_splendor = 100  add_mil_power = 50 }
 	}
 }
 
@@ -100,7 +103,7 @@ britannia_seas_missions = {
 		position = 5
 		required_missions = { brit_atlantic_reach }
 		trigger = { navy_size_percentage = 1  has_idea_group = naval_ideas }
-		effect = { add_prestige = 15  add_navy_tradition = 15 }
+		effect = { add_prestige = 20  add_navy_tradition = 15  add_country_modifier = { name = brit_classis_britannica  duration = -1 } }
 	}
 }
 
@@ -132,21 +135,28 @@ britannia_empire_missions = {
 		position = 3
 		required_missions = { brit_found_nova_roma }
 		trigger = { any_subject_country = { is_colonial_nation = yes } }
-		effect = { add_dip_power = 50  add_prestige = 5 }
+		effect = { add_dip_power = 50  add_prestige = 10  add_country_modifier = { name = brit_nova_roma  duration = -1 } }
 	}
 	brit_wealth_of_provinces = {
 		icon = mission_high_income
 		position = 4
 		required_missions = { brit_colonial_empire }
-		trigger = { total_development = 500 }
-		effect = { add_treasury = 200  add_adm_power = 50 }
+		trigger = { total_development = 800 }
+		effect = { add_treasury = 300  add_adm_power = 50  add_country_modifier = { name = brit_wealth_of_provinces  duration = -1 } }
 	}
 	brit_restore_the_empire_west = {
 		icon = mission_empire
 		position = 5
 		required_missions = { brit_unite_the_isles  brit_roman_thalassocracy  brit_wealth_of_provinces }
 		trigger = { tag = RMW }
-		effect = { add_prestige = 25  add_splendor = 200  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
+		effect = { add_prestige = 30  add_splendor = 200  add_adm_power = 100  add_dip_power = 100  add_mil_power = 100  add_country_modifier = { name = roman_imperium  duration = -1 } }
+	}
+	brit_thalassocratic_empire = {
+		icon = mission_dominate_home_trade_node
+		position = 6
+		required_missions = { brit_restore_the_empire_west  brit_emporium_nostrum }
+		trigger = { 236 = { is_strongest_trade_power = ROOT }  navy_size_percentage = 1 }
+		effect = { add_prestige = 25  add_splendor = 150  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
 	}
 }
 

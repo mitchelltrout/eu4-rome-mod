@@ -77,10 +77,10 @@ germania_legions_missions = {
 		position = 2
 		required_missions = { germ_muster_the_legions }
 		provinces_to_highlight = {
-			OR = { province_id = 183  province_id = 186  province_id = 168  province_id = 88  province_id = 89 }
+			OR = { province_id = 183  province_id = 186  province_id = 168  province_id = 184  province_id = 88  province_id = 89 }
 		}
-		trigger = { owns = 183  owns = 186  owns = 168 }
-		effect = { add_prestige = 10  add_manpower = 3 }
+		trigger = { owns = 183  owns = 186  owns = 168  owns = 184  owns = 88  owns = 89 }
+		effect = { add_prestige = 15  add_manpower = 3 }
 	}
 	germ_cross_the_alps = {
 		icon = mission_conquer_5_states
@@ -96,14 +96,14 @@ germania_legions_missions = {
 		required_missions = { germ_cross_the_alps }
 		provinces_to_highlight = { province_id = 118 }
 		trigger = { owns = 118 }
-		effect = { add_prestige = 25  add_army_tradition = 10  add_splendor = 100 }
+		effect = { add_prestige = 25  add_army_tradition = 10  add_splendor = 100  add_country_modifier = { name = germ_eternal_city  duration = -1 } }
 	}
 	germ_master_of_the_continent = {
 		icon = mission_conquer_50_development
 		position = 5
 		required_missions = { germ_the_eternal_city }
-		trigger = { num_of_cities = 40  total_development = 600 }
-		effect = { add_adm_power = 50  add_mil_power = 50  add_prestige = 10 }
+		trigger = { num_of_cities = 55  total_development = 1000 }
+		effect = { add_adm_power = 50  add_mil_power = 50  add_prestige = 10  add_country_modifier = { name = germ_the_legions  duration = -1 } }
 	}
 }
 
@@ -125,21 +125,21 @@ germania_imperium_missions = {
 		icon = mission_european_church
 		position = 2
 		required_missions = { germ_pax_by_the_sword }
-		trigger = { num_of_cities = 45 }
-		effect = { add_adm_power = 50  add_prestige = 5 }
+		trigger = { num_of_owned_provinces_with = { value = 25  culture = roman } }
+		effect = { add_adm_power = 50  add_prestige = 5  add_country_modifier = { name = germ_romanitas  duration = -1 } }
 	}
 	germ_imperial_roads = {
 		icon = mission_early_game_buildings
 		position = 3
 		required_missions = { germ_romanize_the_conquered }
-		trigger = { adm_tech = 14 }
-		effect = { add_adm_power = 25  add_dip_power = 25  add_mil_power = 25 }
+		trigger = { adm_tech = 16 }
+		effect = { add_adm_power = 25  add_dip_power = 25  add_mil_power = 25  add_country_modifier = { name = germ_imperial_roads  duration = -1 } }
 	}
 	germ_the_new_rome = {
 		icon = mission_have_manufactories
 		position = 4
 		required_missions = { germ_imperial_roads }
-		trigger = { capital_scope = { development = 30 } }
+		trigger = { capital_scope = { development = 40 } }
 		effect = { add_prestige = 15  add_splendor = 100 }
 	}
 	germ_restore_the_empire_east = {
@@ -147,7 +147,14 @@ germania_imperium_missions = {
 		position = 5
 		required_missions = { germ_proclaim_germania  germ_master_of_the_continent  germ_the_new_rome }
 		trigger = { tag = RME }
-		effect = { add_prestige = 25  add_splendor = 200  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
+		effect = { add_prestige = 30  add_splendor = 200  add_adm_power = 100  add_dip_power = 100  add_mil_power = 100  add_country_modifier = { name = roman_imperium  duration = -1 } }
+	}
+	germ_roman_hegemony = {
+		icon = mission_conquer_50_development
+		position = 6
+		required_missions = { germ_restore_the_empire_east  germ_emporium_nostrum }
+		trigger = { 97 = { is_strongest_trade_power = ROOT }  num_of_cities = 55 }
+		effect = { add_prestige = 25  add_splendor = 150  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
 	}
 }
 
