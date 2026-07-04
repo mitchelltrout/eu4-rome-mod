@@ -39,6 +39,9 @@ germ_romanitas = {
 	culture_conversion_cost = -0.20
 	tolerance_own = 1
 }
+germ_legionary_castra = {
+	fort_level = 1
+}
 
 # --- Empire / shared capstones ---
 roman_imperium = {
