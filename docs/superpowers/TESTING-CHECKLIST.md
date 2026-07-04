@@ -62,6 +62,7 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **Mission teeth - harder objectives**: e.g. "Britannia Reborn" now needs the WHOLE British Isles; "Into Gaul" needs 6 French provinces; "Master of the Continent" needs 55 cities / 1000 dev; "Romanize the Conquered" needs 25 Roman-culture provinces.
 - [ ] **Slot 5 trade columns**: Britannia "Emporium Britanniae" + Germania "Emporium Germaniae" both build toward dominating the **English Channel** node; both award **Emporium Nostrum**. (No base generic missions in slot 5 anymore.)
 - [ ] **Apex missions (multi-prereq)**: "A Thalassocratic Empire" (Britannia) and "Roman Hegemony" (Germania) at the bottom of the empire column each need **two** parent missions (the Empire capstone + Emporium Nostrum).
+- [ ] **Special units**: completing **A Roman Thalassocracy** (Britannia) gives a heavy-ship flagship "Aquila Maris" (or a free heavy ship in Londinium without Rule Britannia); completing **Muster the Legions** (Germania) spawns **5 free infantry** in the capital.
 - [ ] error.log clean of mission/modifier/decision references.
 
 <!-- new phases appended below as they are built -->
