@@ -94,3 +94,9 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **Arrows**: the apex missions (**Restore the Roman Empire** / **A Thalassocratic Empire** on Britannia, **Restore the Roman Empire (East)** / **Roman Hegemony** on Germania) now sit **below** their prerequisites (positions 6/7), so the convergence arrows point **down**, not sideways. Eyeball both trees; if an arrow still looks off, it's a one-number `position` tweak.
 - [ ] **Region claims**: completing the early missions grants **permanent claims on whole regions** — Britannia's *Secure Londinium* → all of the **British Isles**; Germania: *Secure the Delta* → **Low Countries**, *Flemish Cities* → **North German**, *Muster the Legions* → **France**, *Into Gaul* → **Italy**. Check the claims appear (map lens) so home areas can be conquered with a CB.
 
+### Flavour events (needs a LIVE game; MTTH-driven, so play a while)
+- [ ] **They fire**: over a playthrough the Roman flavour events pop up (Ruins of the Old Empire, Games in the Circus, The Eagle Aloft, Mare Nostrum, etc.) — 14 of them, `fire_only_once`, gated to the two Romes. `logs/error.log` clean of `two_romes_flavor` refs (esp. no missing-picture / bad-modifier lines).
+- [ ] **Diverging choice**: "The Character of Our Rome" (~adm tech 8) offers **Rome of the Sword / Sea / Law**, each a permanent modifier; the two Romes can pick differently.
+- [ ] **Milestones**: "A Triumph Shared" fires when the two Romes first fight side by side; "The World Divided" fires once both empires (RMW + RME) exist.
+- [ ] **MP**: flavour events fire in sync on both clients, **no out-of-sync** (they use MTTH + deterministic effects).
+

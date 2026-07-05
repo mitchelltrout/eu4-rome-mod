@@ -1,0 +1,17 @@
+# Permanent country modifiers for the "Character of Our Rome" diverging choice
+# (event two_romes_flavor.15). Each Rome picks one; the two games diverge. TUNABLE.
+
+rome_of_the_sword = {
+	discipline = 0.05
+	land_morale = 0.10
+}
+
+rome_of_the_sea = {
+	naval_morale = 0.15
+	trade_efficiency = 0.10
+}
+
+rome_of_law = {
+	administrative_efficiency = 0.05
+	stability_cost_modifier = -0.10
+}

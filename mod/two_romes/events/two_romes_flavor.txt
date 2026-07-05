@@ -1,0 +1,232 @@
+namespace = two_romes_flavor
+
+# Roman flavour events for the two Romes. All gated to a Rome (is_a_rome) and
+# fire_only_once; driven by mean_time_to_happen (auto-pulsed, synced in MP).
+# Deterministic effects only (no random_list) - MP-safe.
+
+# --- 1. Ruins of the Old Empire (early) ---
+country_event = {
+	id = two_romes_flavor.1
+	title = two_romes_flavor.1.t
+	desc = two_romes_flavor.1.d
+	picture = IMPORTANT_STATUE_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 48 }
+	trigger = { is_a_rome = yes  NOT = { adm_tech = 8 } }
+	option = {
+		name = two_romes_flavor.1.a
+		add_prestige = 10
+		capital_scope = { add_base_tax = 1  add_base_production = 1 }
+	}
+	option = {
+		name = two_romes_flavor.1.b
+		add_adm_power = 40
+		add_mil_power = 40
+	}
+}
+
+# --- 2. The Latin Revival ---
+country_event = {
+	id = two_romes_flavor.2
+	title = two_romes_flavor.2.t
+	desc = two_romes_flavor.2.d
+	picture = CITY_VIEW_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  num_of_cities = 8 }
+	option = { name = two_romes_flavor.2.a  add_prestige = 8  add_dip_power = 25 }
+}
+
+# --- 3. The Senate Reconvenes ---
+country_event = {
+	id = two_romes_flavor.3
+	title = two_romes_flavor.3.t
+	desc = two_romes_flavor.3.d
+	picture = NOBLE_ESTATE_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  num_of_cities = 12 }
+	option = { name = two_romes_flavor.3.a  add_legitimacy = 10  add_dip_power = 25 }
+	option = { name = two_romes_flavor.3.b  add_absolutism = 5  add_mil_power = 25 }
+}
+
+# --- 4. Games in the Circus ---
+country_event = {
+	id = two_romes_flavor.4
+	title = two_romes_flavor.4.t
+	desc = two_romes_flavor.4.d
+	picture = IMPORTANT_STATUE_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 54 }
+	trigger = { is_a_rome = yes  treasury = 100 }
+	option = { name = two_romes_flavor.4.a  add_prestige = 10  add_stability = 1  add_treasury = -100 }
+	option = { name = two_romes_flavor.4.b  add_adm_power = 25 }
+}
+
+# --- 5. The Aqueducts Restored ---
+country_event = {
+	id = two_romes_flavor.5
+	title = two_romes_flavor.5.t
+	desc = two_romes_flavor.5.d
+	picture = GREAT_BUILDING_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 66 }
+	trigger = { is_a_rome = yes  num_of_cities = 10 }
+	option = { name = two_romes_flavor.5.a  capital_scope = { add_base_production = 2 }  add_adm_power = 25 }
+}
+
+# --- 6. Veterans' Colonies ---
+country_event = {
+	id = two_romes_flavor.6
+	title = two_romes_flavor.6.t
+	desc = two_romes_flavor.6.d
+	picture = MILITARY_CAMP_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  is_at_war = no  army_tradition = 20 }
+	option = { name = two_romes_flavor.6.a  add_manpower = 3  add_army_tradition = 5 }
+}
+
+# --- 7. The Eagle Aloft ---
+country_event = {
+	id = two_romes_flavor.7
+	title = two_romes_flavor.7.t
+	desc = two_romes_flavor.7.d
+	picture = LAND_MILITARY_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 36 }
+	trigger = { is_a_rome = yes  is_at_war = yes  army_tradition = 15 }
+	option = { name = two_romes_flavor.7.a  add_army_tradition = 5  add_mil_power = 25 }
+}
+
+# --- 8. Triumph in the Capital ---
+country_event = {
+	id = two_romes_flavor.8
+	title = two_romes_flavor.8.t
+	desc = two_romes_flavor.8.d
+	picture = CONQUEST_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  prestige = 50 }
+	option = { name = two_romes_flavor.8.a  add_prestige = 10  add_splendor = 25 }
+}
+
+# --- 9. Mare Nostrum ---
+country_event = {
+	id = two_romes_flavor.9
+	title = two_romes_flavor.9.t
+	desc = two_romes_flavor.9.d
+	picture = NAVAL_MILITARY_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  navy_size = 15 }
+	option = { name = two_romes_flavor.9.a  add_navy_tradition = 10  add_sailors = 2000 }
+}
+
+# --- 10. Beyond the Pillars of Hercules ---
+country_event = {
+	id = two_romes_flavor.10
+	title = two_romes_flavor.10.t
+	desc = two_romes_flavor.10.d
+	picture = EXPLORERS_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  num_of_colonists = 1 }
+	option = { name = two_romes_flavor.10.a  add_prestige = 8  add_dip_power = 25 }
+}
+
+# --- 11. The Pontifex and the Pope ---
+country_event = {
+	id = two_romes_flavor.11
+	title = two_romes_flavor.11.t
+	desc = two_romes_flavor.11.d
+	picture = ST_PETERS_CHURCH_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 72 }
+	trigger = { is_a_rome = yes  religion = catholic  num_of_cities = 12 }
+	option = { name = two_romes_flavor.11.a  add_papal_influence = 25  add_prestige = 5 }
+	option = { name = two_romes_flavor.11.b  add_legitimacy = 10 }
+}
+
+# --- 12. The Roman Peace ---
+country_event = {
+	id = two_romes_flavor.12
+	title = two_romes_flavor.12.t
+	desc = two_romes_flavor.12.d
+	picture = CITY_DEVELOPMENT_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 72 }
+	trigger = { is_a_rome = yes  is_at_war = no  num_of_cities = 20 }
+	option = { name = two_romes_flavor.12.a  add_stability = 1  add_prestige = 5 }
+}
+
+# --- 13. Roman Roads ---
+country_event = {
+	id = two_romes_flavor.13
+	title = two_romes_flavor.13.t
+	desc = two_romes_flavor.13.d
+	picture = CITY_DEVELOPMENT_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  num_of_cities = 14 }
+	option = { name = two_romes_flavor.13.a  add_adm_power = 25  add_mil_power = 25 }
+}
+
+# --- 14. The Grain Fleet ---
+country_event = {
+	id = two_romes_flavor.14
+	title = two_romes_flavor.14.t
+	desc = two_romes_flavor.14.d
+	picture = TRADEGOODS_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 60 }
+	trigger = { is_a_rome = yes  navy_size = 10  num_of_cities = 10 }
+	option = { name = two_romes_flavor.14.a  add_sailors = 1500  add_treasury = 50 }
+}
+
+# --- 15. The Character of Our Rome (DIVERGING CHOICE) ---
+country_event = {
+	id = two_romes_flavor.15
+	title = two_romes_flavor.15.t
+	desc = two_romes_flavor.15.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 48 }
+	trigger = { is_a_rome = yes  adm_tech = 8 }
+	option = {
+		name = two_romes_flavor.15.a
+		add_country_modifier = { name = rome_of_the_sword  duration = -1 }
+	}
+	option = {
+		name = two_romes_flavor.15.b
+		add_country_modifier = { name = rome_of_the_sea  duration = -1 }
+	}
+	option = {
+		name = two_romes_flavor.15.c
+		add_country_modifier = { name = rome_of_law  duration = -1 }
+	}
+}
+
+# --- 16. A Triumph Shared (Pax milestone: fighting side by side) ---
+country_event = {
+	id = two_romes_flavor.16
+	title = two_romes_flavor.16.t
+	desc = two_romes_flavor.16.d
+	picture = GENERALS_DISCUSSING_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 12 }
+	trigger = { is_a_rome = yes  co_belligerent_with_other_rome = yes }
+	option = { name = two_romes_flavor.16.a  add_prestige = 15  add_army_tradition = 5 }
+}
+
+# --- 17. The World Divided (both empires restored) ---
+country_event = {
+	id = two_romes_flavor.17
+	title = two_romes_flavor.17.t
+	desc = two_romes_flavor.17.d
+	picture = DIPLOMACY_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 6 }
+	trigger = { is_a_rome = yes  exists = RMW  exists = RME }
+	option = { name = two_romes_flavor.17.a  add_prestige = 25  add_splendor = 100 }
+}
