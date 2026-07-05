@@ -63,6 +63,36 @@ spqr_reform = {
 	ai = { factor = 1 }
 }
 
+# Tier 2 (bureaucracy): the ladder of Roman offices.
+cursus_honorum_reform = {
+	icon = "assembly_hall"
+	allow_normal_conversion = yes
+	valid_for_nation_designer = no
+	potential = {
+		OR = { has_country_flag = britannic_rome  has_country_flag = germanic_rome }
+	}
+	modifiers = {
+		governing_capacity_modifier = 0.10
+		advisor_cost = -0.10
+	}
+	ai = { factor = 1 }
+}
+
+# Tier 4 (military_doctrines): the sacred legions of Rome.
+sacred_legions_reform = {
+	icon = "black_army_reform"
+	allow_normal_conversion = yes
+	valid_for_nation_designer = no
+	potential = {
+		OR = { has_country_flag = britannic_rome  has_country_flag = germanic_rome }
+	}
+	modifiers = {
+		discipline = 0.05
+		army_tradition = 0.5
+	}
+	ai = { factor = 1 }
+}
+
 # Tier 3 (state_and_religion): the imperial cult.
 imperial_cult_reform = {
 	icon = "celestial_empire"

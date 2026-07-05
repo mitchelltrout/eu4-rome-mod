@@ -1,5 +1,9 @@
 ﻿l_english:
  restored_western_empire:0 "Restored Western Empire"
+ cursus_honorum_reform:0 "The Cursus Honorum"
+ cursus_honorum_reform_desc:0 "The ladder of offices - quaestor, aedile, praetor, consul - by which able men rise in the service of Rome. Merit and ambition together sharpen the administration of the state."
+ sacred_legions_reform:0 "The Sacred Legions"
+ sacred_legions_reform_desc:0 "The legions are reforged in the old image - the eagle sacred, the standard holy, the discipline absolute. To desert is sacrilege; to conquer, a sacred duty."
  restored_western_empire_desc:0 "The eagle returns to the west. Our restored Rome rules the seas and the trade of the world - an empire of harbours and provinces bound together by the fleet."
  restored_eastern_empire:0 "Restored Eastern Empire"
  restored_eastern_empire_desc:0 "The legions march again in the east. Discipline, manpower and the old order of the castra make our restored Rome the terror of the continent."

@@ -193,6 +193,7 @@ monarchy = {
 		bureaucracy = {
 			reforms = {
 				centralize_reform
+				cursus_honorum_reform
 				centralize_empire_reform
 				decentralize_reform
 				examination_system_reform
@@ -270,6 +271,7 @@ monarchy = {
 		military_doctrines = {
 			reforms = {
 				organized_military_staff_reform
+				sacred_legions_reform
 				military_engineering_reform
 				defensive_stance_reform
 				sygnakhs_system_reform
@@ -776,6 +778,7 @@ republic = {
 		military_doctrines = {
 			reforms = {
 				organized_military_staff_reform
+				sacred_legions_reform
 				military_engineering_reform
 				defensive_stance_reform
 				sygnakhs_system_reform
@@ -1347,6 +1350,7 @@ theocracy = {
 		military_doctrines = {
 			reforms = {
 				organized_military_staff_reform
+				sacred_legions_reform
 				military_engineering_reform
 				defensive_stance_reform
 				sygnakhs_system_reform
