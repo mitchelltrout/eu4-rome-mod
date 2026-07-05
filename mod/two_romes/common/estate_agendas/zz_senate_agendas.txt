@@ -1,0 +1,26 @@
+# Agenda for the Senate estate. The Senate asks the ruler to raise the dignity of
+# the capital; completing it wins the Senate's loyalty and an administrative reward.
+
+estate_senate_develop_capital = {
+	can_select = { }
+	selection_weight = {
+		factor = 1
+	}
+	task_requirements = {
+		if = {
+			limit = { has_estate_agenda_auto_completion = { estate = estate_senate } }
+			has_estate_agenda_auto_completion = { estate = estate_senate }
+		}
+		else = {
+			capital_scope = { development = 30 }
+		}
+	}
+	task_completed_effect = {
+		on_completed_agenda_effect = { estate = estate_senate }
+		add_estate_loyalty = { estate = estate_senate  loyalty = 10 }
+		add_adm_power = 50
+	}
+	task_failed_effect = {
+		on_failed_agenda_effect = { estate = estate_senate }
+	}
+}

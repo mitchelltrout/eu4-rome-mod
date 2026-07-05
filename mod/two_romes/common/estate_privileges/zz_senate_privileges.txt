@@ -1,0 +1,50 @@
+# Privileges for the Senate estate (estate_senate). Modelled on the base
+# estate privileges: land_share gives the estate crownland (raising its influence);
+# benefits are country modifiers the ruler enjoys while the privilege is granted.
+
+estate_senate_land_grant = {
+	icon = privilege_grant_autonomy
+	land_share = 10
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.10
+	can_select = { }
+	on_granted = { }
+	penalties = { }
+	benefits = {
+		governing_capacity = 100
+	}
+	ai_will_do = { factor = 5 }
+}
+
+estate_senate_cursus_honorum = {
+	icon = privilege_grant_autonomy
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.10
+	influence = 0.05
+	can_select = { }
+	on_granted = { }
+	penalties = { }
+	benefits = {
+		advisor_pool = 1
+		advisor_cost = -0.10
+	}
+	ai_will_do = { factor = 3 }
+}
+
+estate_senate_consular_command = {
+	icon = privilege_grant_autonomy
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.05
+	can_select = { }
+	on_granted = { }
+	penalties = { }
+	benefits = {
+		land_forcelimit_modifier = 0.10
+		leader_land_shock = 1
+	}
+	ai_will_do = { factor = 3 }
+}
