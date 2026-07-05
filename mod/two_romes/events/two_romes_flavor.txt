@@ -230,3 +230,24 @@ country_event = {
 	trigger = { is_a_rome = yes  exists = RMW  exists = RME }
 	option = { name = two_romes_flavor.17.a  add_prestige = 25  add_splendor = 100 }
 }
+
+# --- 18. Pax Aeterna (grand finale: both empires restored AND at the height of the Pax) ---
+country_event = {
+	id = two_romes_flavor.18
+	title = two_romes_flavor.18.t
+	desc = two_romes_flavor.18.d
+	picture = COURT_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = { months = 6 }
+	trigger = {
+		is_a_rome = yes
+		exists = RMW
+		exists = RME
+		check_variable = { which = pax_tier value = 3 }
+	}
+	option = {
+		name = two_romes_flavor.18.a
+		add_prestige = 25
+		add_country_modifier = { name = pax_aeterna_golden_age  duration = -1 }
+	}
+}
