@@ -73,6 +73,7 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 - [ ] **Strain**: break the alliance → `pax_points` drifts down (-1/yr); make the two Romes **war each other** → drops sharply (-5/yr) and tiers/modifiers step back down.
 - [ ] **Joint Triumph decision**: appears at Concordia (tier ≥ 2) while allied; taking it grants prestige/splendor to the taker **and** prestige to the other Rome (no subject relationship created).
 - [ ] **MP determinism (2 clients, with Steve)**: play several years — **no out-of-sync**. Both Romes' `pax_points` stay mirrored; break the alliance on one client and confirm both stay in sync.
+- [ ] **Pax panel (government view)**: a **Pax Romana** power bar shows in the government view (granted by the Restored Empire reforms), tracking the score 0–100; the active tier's bonuses (Foederati/Concordia/Two Empires) show on the bar and actually apply. `error.log` clean of `pax_romana_mechanic` / `government_mechanic` refs. **If the bar doesn't render** (power-only mechanics can need an interaction), the fix is to add a small info interaction to `two_romes_pax_mechanic.txt` — a UI-tuning iteration, not a redesign.
 
 ### Roman government reforms + ruler titles (needs a LIVE game)
 - [ ] **Load clean**: `logs/error.log` has no `government`/`reform`/`government_names` errors. The `00_governments.txt` override is base-verbatim + 6 added reform keys (diff-verified: additions only, nothing dropped) — but confirm in-game that a **non-Rome** monarchy (e.g. France) still has all its normal reform choices.
