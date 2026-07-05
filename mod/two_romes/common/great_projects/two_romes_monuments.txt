@@ -1,0 +1,89 @@
+# Roman monuments (Great Projects) for the Two Romes. NOTE: no custom 3D ambient
+# object ships with the mod, so on_built/on_destroyed are empty - the monuments are
+# functional (tiered bonuses) but do not render a model on the map. They exist from
+# game start (starting_tier = 1) and their modifiers apply only while a Rome owns the
+# province. Tiers/modifiers TUNABLE.
+
+# --- Mitch (Britannia): Hadrian's Wall - the great frontier defence ---
+roman_hadrians_wall = {
+	start = 246
+	date = 122.1.1
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	starting_tier = 1
+	type = monument
+	build_trigger = { owner = { is_a_rome = yes } }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { owner = { is_a_rome = yes } }
+	can_upgrade_trigger = { owner = { is_a_rome = yes } }
+	keep_trigger = { }
+	tier_0 = { upgrade_time = { months = 0 } cost_to_upgrade = { factor = 0 } province_modifiers = { } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_1 = { upgrade_time = { months = 120 } cost_to_upgrade = { factor = 500 }  province_modifiers = { local_defensiveness = 0.33 } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_2 = { upgrade_time = { months = 240 } cost_to_upgrade = { factor = 1500 } province_modifiers = { local_defensiveness = 0.5  local_manpower_modifier = 0.25 } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_3 = { upgrade_time = { months = 480 } cost_to_upgrade = { factor = 3000 } province_modifiers = { local_defensiveness = 0.5  local_manpower_modifier = 0.5 } area_modifier = { } country_modifiers = { land_forcelimit_modifier = 0.05  garrison_size = 0.20 } on_upgraded = { } }
+}
+
+# --- Mitch (Britannia): Eboracum - the legionary fortress and imperial seat ---
+roman_eboracum = {
+	start = 245
+	date = 71.1.1
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	starting_tier = 1
+	type = monument
+	build_trigger = { owner = { is_a_rome = yes } }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { owner = { is_a_rome = yes } }
+	can_upgrade_trigger = { owner = { is_a_rome = yes } }
+	keep_trigger = { }
+	tier_0 = { upgrade_time = { months = 0 } cost_to_upgrade = { factor = 0 } province_modifiers = { } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_1 = { upgrade_time = { months = 120 } cost_to_upgrade = { factor = 500 }  province_modifiers = { local_manpower_modifier = 0.25  local_development_cost = -0.10 } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_2 = { upgrade_time = { months = 240 } cost_to_upgrade = { factor = 1500 } province_modifiers = { local_manpower_modifier = 0.5  local_development_cost = -0.10 } area_modifier = { } country_modifiers = { army_tradition = 0.5 } on_upgraded = { } }
+	tier_3 = { upgrade_time = { months = 480 } cost_to_upgrade = { factor = 3000 } province_modifiers = { local_manpower_modifier = 0.5  local_development_cost = -0.15 } area_modifier = { } country_modifiers = { army_tradition = 1  land_morale = 0.05 } on_upgraded = { } }
+}
+
+# --- Steve (Germania): Porta Nigra - the great Roman gate ---
+roman_porta_nigra = {
+	start = 80
+	date = 170.1.1
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	starting_tier = 1
+	type = monument
+	build_trigger = { owner = { is_a_rome = yes } }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { owner = { is_a_rome = yes } }
+	can_upgrade_trigger = { owner = { is_a_rome = yes } }
+	keep_trigger = { }
+	tier_0 = { upgrade_time = { months = 0 } cost_to_upgrade = { factor = 0 } province_modifiers = { } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_1 = { upgrade_time = { months = 120 } cost_to_upgrade = { factor = 500 }  province_modifiers = { local_defensiveness = 0.25  local_development_cost = -0.10 } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_2 = { upgrade_time = { months = 240 } cost_to_upgrade = { factor = 1500 } province_modifiers = { local_defensiveness = 0.33  local_development_cost = -0.10 } area_modifier = { } country_modifiers = { prestige = 0.5 } on_upgraded = { } }
+	tier_3 = { upgrade_time = { months = 480 } cost_to_upgrade = { factor = 3000 } province_modifiers = { local_defensiveness = 0.5  local_development_cost = -0.15 } area_modifier = { } country_modifiers = { prestige = 1  diplomatic_reputation = 1 } on_upgraded = { } }
+}
+
+# --- Steve (Germania): Castra Vetera - the great Rhine legionary base ---
+roman_castra_vetera = {
+	start = 1878
+	date = 12.1.1
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	starting_tier = 1
+	type = monument
+	build_trigger = { owner = { is_a_rome = yes } }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { owner = { is_a_rome = yes } }
+	can_upgrade_trigger = { owner = { is_a_rome = yes } }
+	keep_trigger = { }
+	tier_0 = { upgrade_time = { months = 0 } cost_to_upgrade = { factor = 0 } province_modifiers = { } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_1 = { upgrade_time = { months = 120 } cost_to_upgrade = { factor = 500 }  province_modifiers = { local_manpower_modifier = 0.33 } area_modifier = { } country_modifiers = { } on_upgraded = { } }
+	tier_2 = { upgrade_time = { months = 240 } cost_to_upgrade = { factor = 1500 } province_modifiers = { local_manpower_modifier = 0.5 } area_modifier = { } country_modifiers = { manpower_recovery_speed = 0.10 } on_upgraded = { } }
+	tier_3 = { upgrade_time = { months = 480 } cost_to_upgrade = { factor = 3000 } province_modifiers = { local_manpower_modifier = 0.5 } area_modifier = { } country_modifiers = { discipline = 0.05  land_forcelimit_modifier = 0.05 } on_upgraded = { } }
+}
