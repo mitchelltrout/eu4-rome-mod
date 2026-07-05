@@ -1,5 +1,10 @@
 ﻿l_english:
  pax_foederati:0 "Foederati"
+ pax_romana_mechanic:0 "Pax Romana"
+ pax_romana_mechanic_desc:0 "The bond between the two Romes. As the eagles aid one another the Pax deepens - Foederati (10), Concordia (40), and Two Empires, One Legacy (75) - each band granting greater shared bonuses. It rises with alliance and fighting side by side, and falls with estrangement or war between the Romes."
+ ability_pax_romana_mechanic:0 "Pax Romana"
+ pax_power:0 "Pax Romana"
+ monthly_pax_power:0 "Yearly Change"
  pax_concordia:0 "Concordia"
  pax_two_empires:0 "Two Empires, One Legacy"
  two_romes_pax.1.t:0 "Pax Romana"

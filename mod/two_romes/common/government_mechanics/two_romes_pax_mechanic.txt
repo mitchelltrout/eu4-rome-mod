@@ -1,0 +1,40 @@
+# Pax Romana government mechanic - a power-bar panel (in the government view) that
+# displays the Pax cooperation score (0-100) and the active tier's bonuses.
+# The bar is DRIVEN by the yearly pax tick (pax_yearly_tick mirrors pax_points into
+# this power via add_government_power), and the tier bonuses are applied by the
+# range_modifier bands below (replacing the old pax_foederati/concordia/two_empires
+# country modifiers). Granted to the two Romes via their Restored Empire reforms.
+pax_romana_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 6
+	available = { is_a_rome = yes }
+
+	powers = {
+		pax_power = {
+			max = 100
+			default = 0
+			base_monthly_growth = 0
+			reset_on_new_ruler = no
+			is_good = yes
+
+			# Foederati (>= 10)
+			range_modifier = {
+				modifier = { diplomatic_reputation = 1  global_trade_power = 0.05 }
+				start_value = 10
+				end_value = 39
+			}
+			# Concordia (>= 40)
+			range_modifier = {
+				modifier = { diplomatic_reputation = 2  global_trade_power = 0.10  core_creation = -0.10 }
+				start_value = 40
+				end_value = 74
+			}
+			# Two Empires, One Legacy (>= 75)
+			range_modifier = {
+				modifier = { diplomatic_reputation = 3  global_trade_power = 0.15  core_creation = -0.15  idea_cost = -0.10 }
+				start_value = 75
+				end_value = 100
+			}
+		}
+	}
+}

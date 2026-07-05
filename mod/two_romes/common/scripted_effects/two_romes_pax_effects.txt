@@ -1,46 +1,57 @@
-# Runs on each Rome once a year (deterministic, no RNG). Seeds the start value
-# once, adjusts pax_points from symmetric conditions (so the two Romes' scores
-# stay mirrored without cross-writing = MP-safe), clamps 0-100, and reconciles
-# the tier country-modifier + a one-time tier-up notification.
-# Thresholds are inlined (10/40/75) rather than @script-values (no verified
-# base precedent for @ inside check_variable). All numbers TUNABLE.
+# Runs on each Rome once a year (deterministic, no RNG). Adjusts the Pax score from
+# symmetric conditions (so the two Romes stay mirrored = MP-safe) and mirrors it into
+# BOTH a tracking variable (pax_points, used for the one-time tier-up notifications)
+# and the pax_romana_mechanic power bar (pax_power, which the government-view panel
+# displays). The TIER BONUSES are applied by the mechanic's range_modifier bands, not
+# here. Thresholds inlined 10/40/75. All numbers TUNABLE.
 pax_yearly_tick = {
-	# 0) seed the start value once (begins allied -> reaches Foederati on tick 1)
+	# 0) seed once - both the tracking variable and the mechanic power bar start at 10.
 	if = {
 		limit = { NOT = { has_country_flag = pax_initialised } }
 		set_variable = { which = pax_points value = 10 }
+		add_government_power = { mechanic_type = pax_romana_mechanic power_type = pax_power value = 10 }
 		set_country_flag = pax_initialised
 	}
 
-	# 1) accumulate the yearly delta (symmetric -> mirrored between the Romes)
-	if = { limit = { allied_to_other_rome = yes }           change_variable = { which = pax_points value = 2 } }   # TUNABLE
-	if = { limit = { co_belligerent_with_other_rome = yes } change_variable = { which = pax_points value = 1 } }   # TUNABLE
-	if = { limit = { allied_to_other_rome = no }            change_variable = { which = pax_points value = -1 } }  # TUNABLE
-	if = { limit = { at_war_with_other_rome = yes }         change_variable = { which = pax_points value = -5 } }  # TUNABLE
+	# 1) yearly delta into BOTH the variable and the power bar (both clamp at 0/100).
+	if = {
+		limit = { allied_to_other_rome = yes }
+		change_variable = { which = pax_points value = 2 }
+		add_government_power = { mechanic_type = pax_romana_mechanic power_type = pax_power value = 2 }
+	}
+	if = {
+		limit = { co_belligerent_with_other_rome = yes }
+		change_variable = { which = pax_points value = 1 }
+		add_government_power = { mechanic_type = pax_romana_mechanic power_type = pax_power value = 1 }
+	}
+	if = {
+		limit = { allied_to_other_rome = no }
+		change_variable = { which = pax_points value = -1 }
+		add_government_power = { mechanic_type = pax_romana_mechanic power_type = pax_power value = -1 }
+	}
+	if = {
+		limit = { at_war_with_other_rome = yes }
+		change_variable = { which = pax_points value = -5 }
+		add_government_power = { mechanic_type = pax_romana_mechanic power_type = pax_power value = -5 }
+	}
 
-	# 2) clamp to [0, 100]
+	# 2) clamp the tracking variable to [0, 100] (the mechanic power self-clamps 0..max).
 	if = { limit = { check_variable = { which = pax_points value = 100 } } set_variable = { which = pax_points value = 100 } }
 	if = { limit = { NOT = { check_variable = { which = pax_points value = 0 } } } set_variable = { which = pax_points value = 0 } }
 
-	# 3) reconcile tier (idempotent: clear all three, add the current one)
-	remove_country_modifier = pax_foederati
-	remove_country_modifier = pax_concordia
-	remove_country_modifier = pax_two_empires
+	# 3) one-time tier-up notification only - bonuses come from the pax_romana_mechanic.
 	if = {
 		limit = { check_variable = { which = pax_points value = 75 } }
-		add_country_modifier = { name = pax_two_empires duration = -1 }
 		if = { limit = { NOT = { is_variable_equal = { which = pax_tier value = 3 } } } country_event = { id = two_romes_pax.4 } }
 		set_variable = { which = pax_tier value = 3 }
 	}
 	else_if = {
 		limit = { check_variable = { which = pax_points value = 40 } }
-		add_country_modifier = { name = pax_concordia duration = -1 }
 		if = { limit = { NOT = { is_variable_equal = { which = pax_tier value = 2 } } } country_event = { id = two_romes_pax.3 } }
 		set_variable = { which = pax_tier value = 2 }
 	}
 	else_if = {
 		limit = { check_variable = { which = pax_points value = 10 } }
-		add_country_modifier = { name = pax_foederati duration = -1 }
 		if = { limit = { NOT = { is_variable_equal = { which = pax_tier value = 1 } } } country_event = { id = two_romes_pax.2 } }
 		set_variable = { which = pax_tier value = 1 }
 	}
