@@ -20,6 +20,14 @@ spriteTypes = {
 		transparencecheck = yes
 	}
 
+	# Threshold tick - a 3x14 ivory/bronze notch drawn over the bar at each tier
+	# breakpoint (10/40/75), custom texture shipped in the mod.
+	spriteType = {
+		name = "GFX_pax_tick"
+		texturefile = "gfx/interface/two_romes/pax_tick.dds"
+		loadType = "INGAME"
+	}
+
 	# Gold Pax power bar - vanilla Divine Authority (Inca) gold progress bar textures.
 	# Definition copied verbatim from GFX_divine_authority_bar, renamed for Pax.
 	progressbartype = {

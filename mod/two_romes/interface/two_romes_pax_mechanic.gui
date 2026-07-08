@@ -1,14 +1,16 @@
 # Custom panel for the pax_power government-mechanic power (see two_romes_pax_mechanic.txt).
 # The mechanic has no interactions, so a power may own its own gui (verified against vanilla
-# ottoman_decadence / end_time / council_of_ten). Geometry is based on countrygovernmentview's
-# "government_shared_power" default (frame at x=24, bar at x=35), with a taller window so the
-# Roman standard emblem can sit as a crest above the bar.
+# interface/government_mechanics/*.gui; end_time_gov_mech is the tall-window precedent at
+# 340x122). The engine fills the element named "government_power_bar"; everything else is
+# static dressing: the aquila crest, a title line, and tier tick marks at the range_modifier
+# breakpoints (10/40/75 of a 230px bar => x = 35 + 230*v/100) with the tier names beneath,
+# so the fill position against the ticks reads the active tier without opening the tooltip.
 guiTypes = {
 	windowType = {
 		name = "pax_power_gov_mech"
 		backGround = ""
 		position = { x = 0 y = 0 }
-		size = { x = 300 y = 88 }
+		size = { x = 300 y = 122 }
 		moveable = 0
 		dontRender = ""
 		horizontalBorder = ""
@@ -17,23 +19,92 @@ guiTypes = {
 		iconType = {
 			name = "pax_emblem"
 			spriteType = "GFX_pax_emblem"
-			position = { x = 121 y = 2 }
+			position = { x = 121 y = 0 }
 			alwaystransparent = yes
+		}
+
+		# Title line under the crest.
+		instantTextBoxType = {
+			name = "pax_title"
+			position = { x = 0 y = 58 }
+			font = "vic_18"
+			borderSize = { x = 0 y = 0 }
+			text = "pax_power"
+			maxWidth = 300
+			maxHeight = 20
+			orientation = "UPPER_LEFT"
+			format = centre
 		}
 
 		# Gold Pax power bar - hardcoded name "government_power_bar" binds it to the power value.
 		iconType = {
 			name = "government_power_bar"
 			spriteType = "GFX_pax_power_bar"
-			position = { x = 35 y = 65 }
+			position = { x = 35 y = 83 }
 		}
 
 		# Ornate gold frame drawn over the bar.
 		iconType = {
 			name = "pax_power_bar_frame"
 			spriteType = "GFX_pax_power_frame"
-			position = { x = 24 y = 62 }
+			position = { x = 24 y = 80 }
 			alwaystransparent = yes
+		}
+
+		# Tier threshold ticks: Foederati 10, Concordia 40, Two Empires 75.
+		iconType = {
+			name = "pax_tick_foederati"
+			spriteType = "GFX_pax_tick"
+			position = { x = 58 y = 83 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "pax_tick_concordia"
+			spriteType = "GFX_pax_tick"
+			position = { x = 127 y = 83 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "pax_tick_two_empires"
+			spriteType = "GFX_pax_tick"
+			position = { x = 207 y = 83 }
+			alwaystransparent = yes
+		}
+
+		# Tier names, each starting at its threshold tick.
+		instantTextBoxType = {
+			name = "pax_label_foederati"
+			position = { x = 58 y = 100 }
+			font = "vic_18"
+			borderSize = { x = 0 y = 0 }
+			text = "pax_foederati"
+			maxWidth = 68
+			maxHeight = 20
+			orientation = "UPPER_LEFT"
+			format = left
+		}
+		instantTextBoxType = {
+			name = "pax_label_concordia"
+			position = { x = 127 y = 100 }
+			font = "vic_18"
+			borderSize = { x = 0 y = 0 }
+			text = "pax_concordia"
+			maxWidth = 78
+			maxHeight = 20
+			orientation = "UPPER_LEFT"
+			format = left
+		}
+		instantTextBoxType = {
+			name = "pax_label_two_empires"
+			# Starts 5px left of its tick so vic_18 "Two Empires" fits without wrapping.
+			position = { x = 202 y = 100 }
+			font = "vic_18"
+			borderSize = { x = 0 y = 0 }
+			text = "pax_two_empires_short"
+			maxWidth = 98
+			maxHeight = 20
+			orientation = "UPPER_LEFT"
+			format = left
 		}
 	}
 }
