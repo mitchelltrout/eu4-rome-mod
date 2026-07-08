@@ -1,0 +1,39 @@
+# Custom panel for the pax_power government-mechanic power (see two_romes_pax_mechanic.txt).
+# The mechanic has no interactions, so a power may own its own gui (verified against vanilla
+# ottoman_decadence / end_time / council_of_ten). Geometry is based on countrygovernmentview's
+# "government_shared_power" default (frame at x=24, bar at x=35), with a taller window so the
+# Roman standard emblem can sit as a crest above the bar.
+guiTypes = {
+	windowType = {
+		name = "pax_power_gov_mech"
+		backGround = ""
+		position = { x = 0 y = 0 }
+		size = { x = 300 y = 88 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+
+		# Roman military standard, centred above the bar (57x57 texture).
+		iconType = {
+			name = "pax_emblem"
+			spriteType = "GFX_pax_emblem"
+			position = { x = 121 y = 2 }
+			alwaystransparent = yes
+		}
+
+		# Gold Pax power bar - hardcoded name "government_power_bar" binds it to the power value.
+		iconType = {
+			name = "government_power_bar"
+			spriteType = "GFX_pax_power_bar"
+			position = { x = 35 y = 65 }
+		}
+
+		# Ornate gold frame drawn over the bar.
+		iconType = {
+			name = "pax_power_bar_frame"
+			spriteType = "GFX_pax_power_frame"
+			position = { x = 24 y = 62 }
+			alwaystransparent = yes
+		}
+	}
+}

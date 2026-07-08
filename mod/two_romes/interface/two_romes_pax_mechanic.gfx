@@ -1,0 +1,34 @@
+# Sprites for the Pax Romana government-mechanic panel (see two_romes_pax_mechanic.gui).
+# Every texture below ships with the base game and is referenced by path - nothing is
+# copied into the mod, so there is no risk of a missing/broken .dds.
+spriteTypes = {
+
+	# Ornate gold progress-bar frame - vanilla "Council of Ten" single power-bar frame.
+	spriteType = {
+		name = "GFX_pax_power_frame"
+		texturefile = "gfx/interface/government_mechanics/council_of_ten/single_government_power_bar_frame.dds"
+		loadType = "INGAME"
+		transparencecheck = yes
+	}
+
+	# Golden aquila legion standard - custom-generated 57x57 emblem shipped in the mod
+	# (uncompressed RGBA DDS, same size as the vanilla reform icon it replaces).
+	spriteType = {
+		name = "GFX_pax_emblem"
+		texturefile = "gfx/interface/two_romes/pax_aquila.dds"
+		loadType = "INGAME"
+		transparencecheck = yes
+	}
+
+	# Gold Pax power bar - vanilla Divine Authority (Inca) gold progress bar textures.
+	# Definition copied verbatim from GFX_divine_authority_bar, renamed for Pax.
+	progressbartype = {
+		name = "GFX_pax_power_bar"
+		color = { 1.0 0.0 0.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/government_mechanics/divine_authority/inca_progress_bar.dds"
+		textureFile2 = "gfx/interface/government_mechanics/divine_authority/inca_progress_bar_empty.dds"
+		size = { x = 230 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+	}
+}

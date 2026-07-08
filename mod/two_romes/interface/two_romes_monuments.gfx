@@ -1,0 +1,28 @@
+# Great-project pictures for the Two Romes monuments.
+# EU4 shows a monument's picture via the sprite GFX_great_project_<project_key>;
+# with no matching sprite it falls back to GFX_great_project_place_holder (the ugly
+# grey placeholder). Each monument now has custom-generated painted art shipped in
+# the mod (gfx/interface/great_projects/, 300x150 uncompressed RGBA DDS to match
+# the vanilla monument textures).
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_great_project_roman_hadrians_wall"
+		texturefile = "gfx//interface//great_projects//great_project_roman_hadrians_wall.dds"
+	}
+
+	spriteType = {
+		name = "GFX_great_project_roman_eboracum"
+		texturefile = "gfx//interface//great_projects//great_project_roman_eboracum.dds"
+	}
+
+	spriteType = {
+		name = "GFX_great_project_roman_porta_nigra"
+		texturefile = "gfx//interface//great_projects//great_project_roman_porta_nigra.dds"
+	}
+
+	spriteType = {
+		name = "GFX_great_project_roman_castra_vetera"
+		texturefile = "gfx//interface//great_projects//great_project_roman_castra_vetera.dds"
+	}
+}
