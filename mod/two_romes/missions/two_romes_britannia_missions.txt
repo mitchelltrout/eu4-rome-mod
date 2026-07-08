@@ -29,7 +29,7 @@ britannia_isles_missions = {
 			OR = { province_id = 234  province_id = 235  province_id = 237  province_id = 238  province_id = 4371 }
 		}
 		trigger = { owns = 234  owns = 235  owns = 237  owns = 238  owns = 4371 }
-		effect = { add_adm_power = 50  add_prestige = 5 }
+		effect = { add_adm_power = 50  add_prestige = 5  add_years_of_income = 0.25 }
 	}
 	brit_reclaim_the_north = {
 		icon = mission_conquer_5_states
@@ -59,7 +59,11 @@ britannia_isles_missions = {
 			tag = BTA
 			british_isles_region = { type = all  country_or_non_sovereign_subject_holds = ROOT }
 		}
-		effect = { add_prestige = 20  add_splendor = 100  add_mil_power = 50 }
+		effect = {
+			add_prestige = 20  add_splendor = 100  add_mil_power = 50
+			# The isles at peace under one eagle - unrest and sailors, permanent.
+			add_country_modifier = { name = brit_pax_insulae  duration = -1 }
+		}
 	}
 }
 
@@ -97,14 +101,14 @@ britannia_seas_missions = {
 		icon = mission_establish_high_seas_navy
 		position = 4
 		required_missions = { brit_north_sea_supremacy }
-		trigger = { num_of_colonists = 1 }
-		effect = { add_dip_power = 50 }
+		trigger = { num_of_colonists = 1  num_of_light_ship = 15 }
+		effect = { add_dip_power = 50  add_sailors = 1000 }
 	}
 	brit_roman_thalassocracy = {
 		icon = mission_sea_battles
 		position = 5
 		required_missions = { brit_atlantic_reach }
-		trigger = { navy_size_percentage = 1  has_idea_group = naval_ideas }
+		trigger = { navy_size_percentage = 1  num_of_heavy_ship = 10  has_idea_group = naval_ideas }
 		effect = {
 			add_prestige = 20
 			add_navy_tradition = 15
@@ -143,7 +147,7 @@ britannia_empire_missions = {
 		trigger = {
 			any_owned_province = { OR = { continent = north_america  continent = south_america } }
 		}
-		effect = { add_prestige = 10  add_dip_power = 50 }
+		effect = { add_prestige = 10  add_dip_power = 50  add_years_of_income = 0.5 }
 	}
 	brit_colonial_empire = {
 		icon = mission_colonial
@@ -171,7 +175,7 @@ britannia_empire_missions = {
 		position = 7
 		required_missions = { brit_restore_the_empire_west  brit_emporium_nostrum }
 		trigger = { 236 = { is_strongest_trade_power = ROOT }  navy_size_percentage = 1 }
-		effect = { add_prestige = 25  add_splendor = 150  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50 }
+		effect = { add_prestige = 25  add_splendor = 150  add_adm_power = 50  add_dip_power = 50  add_mil_power = 50  add_absolutism = 10 }
 	}
 }
 
