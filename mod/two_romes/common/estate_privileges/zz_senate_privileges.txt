@@ -1,9 +1,12 @@
-# Privileges for the Senate estate (estate_senate). Modelled on the base
-# estate privileges: land_share gives the estate crownland (raising its influence);
-# benefits are country modifiers the ruler enjoys while the privilege is granted.
+# Privileges for the Senate estate (estate_senate). Modelled on the base estate
+# privileges: land_share hands the estate crownland (raising its influence);
+# benefits are country modifiers the ruler enjoys while the privilege is granted,
+# penalties the price paid. Icons are vanilla privilege sprites, one per privilege
+# for visual variety. All modifier keys verified against base files.
 
+# --- Grant the Senate its Lands: crownland for governing muscle ---
 estate_senate_land_grant = {
-	icon = privilege_grant_autonomy
+	icon = privilege_land_rights
 	land_share = 10
 	max_absolutism = -5
 	loyalty = 0.05
@@ -17,8 +20,9 @@ estate_senate_land_grant = {
 	ai_will_do = { factor = 5 }
 }
 
+# --- Honour the Cursus Honorum: the old ladder of offices breeds statesmen ---
 estate_senate_cursus_honorum = {
-	icon = privilege_grant_autonomy
+	icon = privilege_recruit_minister
 	land_share = 5
 	max_absolutism = -5
 	loyalty = 0.10
@@ -33,8 +37,9 @@ estate_senate_cursus_honorum = {
 	ai_will_do = { factor = 3 }
 }
 
+# --- Grant Consular Command: senators of consular rank take the field ---
 estate_senate_consular_command = {
-	icon = privilege_grant_autonomy
+	icon = privilege_military
 	land_share = 5
 	max_absolutism = -5
 	loyalty = 0.05
@@ -45,6 +50,79 @@ estate_senate_consular_command = {
 	benefits = {
 		land_forcelimit_modifier = 0.10
 		leader_land_shock = 1
+	}
+	ai_will_do = { factor = 3 }
+}
+
+# --- The Grain Dole (Cura Annonae): feed the mob, keep the peace, at a price ---
+estate_senate_annona = {
+	icon = privilege_make_generous_donation
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.10
+	influence = 0.05
+	can_select = { }
+	on_granted = { }
+	penalties = {
+		development_cost = 0.05
+	}
+	benefits = {
+		global_unrest = -1
+	}
+	ai_will_do = { factor = 3 }
+}
+
+# --- Tax Farming of the Publicani: revenue now, corruption later ---
+estate_senate_publicani = {
+	icon = privilege_gold_mint
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.10
+	can_select = { }
+	on_granted = { }
+	penalties = {
+		yearly_corruption = 0.10
+	}
+	benefits = {
+		global_tax_modifier = 0.10
+	}
+	ai_will_do = { factor = 2 }
+}
+
+# --- The Right of Triumph: the Senate crowns its victorious generals ---
+estate_senate_right_of_triumph = {
+	icon = privilege_army_tradition
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.10
+	influence = 0.05
+	can_select = { }
+	on_granted = { }
+	penalties = { }
+	benefits = {
+		army_tradition = 0.5
+		prestige_from_land = 0.10
+	}
+	ai_will_do = { factor = 2 }
+}
+
+# --- Proconsular Governors: senators rule the provinces as proconsuls ---
+# NB: icon must be a DEFINED sprite in countryestatesview.gfx, not just a dds
+# basename - privilege_delegate_provincial_administration.dds exists but its only
+# sprite is estate_eunuchs_..._privilege, so referencing it gave a "?" icon.
+estate_senate_provincial_governors = {
+	icon = privilege_states
+	land_share = 10
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.10
+	can_select = { }
+	on_granted = { }
+	penalties = { }
+	benefits = {
+		governing_capacity_modifier = 0.10
+		core_creation = -0.10
 	}
 	ai_will_do = { factor = 3 }
 }

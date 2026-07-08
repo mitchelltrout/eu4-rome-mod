@@ -1,0 +1,10 @@
+﻿l_english:
+ two_romes_debug.1.t:0 "Debug: Reveal the World"
+ two_romes_debug.1.d:0 "The fog of war is lifted from every land province on the map."
+ two_romes_debug.2.t:0 "Debug: Seed Colonial Regions"
+ two_romes_debug.2.d:0 "A ten-province colony is planted and cored in each of the twelve colonial regions, ready to spin off into Roman colonial nations."
+ two_romes_debug.3.t:0 "Debug: Run Culture Conversions"
+ two_romes_debug.3.d:0 "The Romanisation and Nova colonial culture conversions are run at once, on your realm and every Roman colonial nation."
+ two_romes_debug.9.t:0 "Debug: Full Colony Test"
+ two_romes_debug.9.d:0 "Reveal the world, seed a colony in every colonial region, and run every culture conversion in one stroke."
+ two_romes_debug.a:0 "For science."

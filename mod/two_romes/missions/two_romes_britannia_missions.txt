@@ -216,7 +216,11 @@ britannia_trade_missions = {
 	}
 	brit_emporium_nostrum = {
 		icon = mission_high_income
-		position = 5
+		# Row 6 (not 5): sits exactly 1 row above the row-7 capstone
+		# (brit_thalassocratic_empire) so the convergence arrow renders. EU4 only
+		# draws cross-column dependency arrows cleanly when the parent is 1 row
+		# above the child (cf. vanilla per_branching_3_9 -> per_branching_5_10).
+		position = 6
 		required_missions = { brit_masters_of_the_channel }
 		provinces_to_highlight = { province_id = 236 }
 		trigger = { 236 = { is_strongest_trade_power = ROOT }  trade_income_percentage = 0.5 }

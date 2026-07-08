@@ -1,0 +1,30 @@
+# Estate preload for the Senate. Without these modifier_definitions the game has no
+# loyalty/influence modifier icons to show, so the privilege panel falls back to the
+# GFX_idea_unknown placeholder (the "?" icons). The keys below each need a matching
+# gfx/interface/ideas_EU4/<key>.dds (custom-generated gold Senate-seal medallions
+# with the vanilla overlay glyphs composited back on, so loyalty/influence/slots
+# read the same as other estates) and a localisation entry. Mirrors the vanilla
+# estate_nobles preload block.
+estate_senate = {
+	modifier_definition = {
+		type = loyalty
+		key = senate_loyalty_modifier
+		trigger = {
+			has_estate = estate_senate
+		}
+	}
+	modifier_definition = {
+		type = influence
+		key = senate_influence_modifier
+		trigger = {
+			has_estate = estate_senate
+		}
+	}
+	modifier_definition = {
+		type = privileges
+		key = senate_privilege_slots
+		trigger = {
+			has_estate = estate_senate
+		}
+	}
+}

@@ -1,0 +1,82 @@
+# ============================================================================
+# DEBUG / TEST EFFECTS  (Two Romes) - NOT used by normal gameplay.
+# Fired from the console via the debug events in events/two_romes_debug.txt.
+# Every token here is verified against the 1.37 base game. Safe to delete
+# (together with the debug event + loc files) before release.
+# ============================================================================
+
+# Grant the province in scope to ROOT as a finished, cored, developed province.
+# Already-colonised provinces (natives, other colonisers) are transferred;
+# empty/uncolonised provinces are instantly colonised for ROOT.
+debug_grab_province = {
+	if = {
+		limit = { is_city = yes }			# already colonised -> take it
+		cede_province = ROOT
+	}
+	if = {
+		limit = { NOT = { is_city = yes } }	# empty -> instant colony for ROOT
+		create_colony = 1000
+	}
+	add_core = ROOT
+	add_base_tax = 3
+	add_base_production = 3
+	add_base_manpower = 3
+}
+
+# Give ROOT up to 10 cored provinces in one colonial region ($region$).
+# Countdown loop (matches vanilla while-loop style); the any_province guard
+# stops early if the region has fewer than 10 free provinces so it can never
+# spin forever. Each grabbed province becomes owned_by ROOT and is excluded
+# from the next pick, so no province is taken twice.
+debug_seed_colonial_region = {
+	set_variable = { which = dbg_seed_ctr value = 10 }
+	while = {
+		limit = {
+			check_variable = { which = dbg_seed_ctr value = 1 }
+			any_province = {
+				colonial_region = $region$
+				is_wasteland = no
+				NOT = { owned_by = ROOT }
+			}
+		}
+		random_province = {
+			limit = {
+				colonial_region = $region$
+				is_wasteland = no
+				NOT = { owned_by = ROOT }
+			}
+			debug_grab_province = yes
+		}
+		change_variable = { which = dbg_seed_ctr value = -1 }
+	}
+}
+
+# Seed a 10-province colony in every one of the 12 colonial regions.
+debug_seed_all_colonial_regions = {
+	debug_seed_colonial_region = { region = colonial_eastern_america }
+	debug_seed_colonial_region = { region = colonial_canada }
+	debug_seed_colonial_region = { region = colonial_louisiana }
+	debug_seed_colonial_region = { region = colonial_california }
+	debug_seed_colonial_region = { region = colonial_mexico }
+	debug_seed_colonial_region = { region = colonial_the_carribean }
+	debug_seed_colonial_region = { region = colonial_colombia }
+	debug_seed_colonial_region = { region = colonial_peru }
+	debug_seed_colonial_region = { region = colonial_la_plata }
+	debug_seed_colonial_region = { region = colonial_brazil }
+	debug_seed_colonial_region = { region = colonial_australia }
+	debug_seed_colonial_region = { region = colonial_alaska }
+}
+
+# Force the mod's culture conversions to run now, on ROOT and its colonies.
+# romanisation_yearly_tick self-gates to is_a_rome; nova_colony_adopt_culture
+# converts every_owned_province by colonial_region, so it works whether the
+# New-World provinces are still held directly by ROOT (right after seeding,
+# before colonial nations spin off) or already moved to Roman colonial nations.
+debug_run_culture_conversions = {
+	romanisation_yearly_tick = yes			# Old-World melting-pot cultures
+	nova_colony_adopt_culture = yes			# ROOT's own overseas provinces
+	every_subject_country = {
+		limit = { is_colonial_nation = yes }
+		nova_colony_adopt_culture = yes		# each Roman colonial nation
+	}
+}

@@ -11,6 +11,7 @@ pax_romana_mechanic = {
 
 	powers = {
 		pax_power = {
+			gui = pax_power_gov_mech
 			max = 100
 			default = 0
 			base_monthly_growth = 0

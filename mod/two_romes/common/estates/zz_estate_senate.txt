@@ -1,12 +1,18 @@
 # The Senate - a Roman-flavour estate available only to the two Romes (is_a_rome).
 # Represents the senatorial order: happy it lends legitimacy and able administrators;
-# angry it foments unrest. Reuses the nobility icon (2). Privileges/agendas below.
+# angry it foments unrest. Icon 13 (the eunuchs' ledger/book frame) = law, records
+# and senatorial decrees; a Rome never has the eunuchs estate so it is free to reuse.
 estate_senate = {
-	icon = 2
+	icon = 13
 	color = { 150 30 30 }
 
+	# Only once the realm reaches kingdom rank. is_a_rome is true from game start
+	# (MAX/BAT carry the flag), so gate on government_rank = 2 (>= kingdom), which is
+	# reached only via the form_britannia / form_germania decisions (they
+	# set_government_rank = 2). Persists at empire rank (3). No Senate before then.
 	trigger = {
 		is_a_rome = yes
+		government_rank = 2
 	}
 
 	country_modifier_happy = {
@@ -47,6 +53,10 @@ estate_senate = {
 		estate_senate_land_grant
 		estate_senate_cursus_honorum
 		estate_senate_consular_command
+		estate_senate_annona
+		estate_senate_publicani
+		estate_senate_right_of_triumph
+		estate_senate_provincial_governors
 	}
 
 	agendas = {

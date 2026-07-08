@@ -1,8 +1,10 @@
-name="Two Romes"
+name="Two Romes (A Co-op Scenario)"
 version="0.1.0"
-supported_version="v1.37.*"
+picture="thumbnail.png"
 tags={
 	"Alternative History"
 	"Gameplay"
 	"Nations"
 }
+supported_version="v1.37.*"
+remote_file_id="3760410491"

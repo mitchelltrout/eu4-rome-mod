@@ -14,6 +14,7 @@
  pax_romana_mechanic_desc:0 "The bond between the two Romes. As the eagles aid one another the Pax deepens - Foederati (10), Concordia (40), and Two Empires, One Legacy (75) - each band granting greater shared bonuses. It rises with alliance and fighting side by side, and falls with estrangement or war between the Romes."
  ability_pax_romana_mechanic:0 "Pax Romana"
  pax_power:0 "Pax Romana"
+ pax_power_desc:0 "The strength of the bond between the two Romes, deepening through alliance and shared war and fading with estrangement.\n\n§YFoederati§! (10+): +1 Diplomatic Reputation, +5% Trade Power\n§YConcordia§! (40+): +2 Diplomatic Reputation, +10% Trade Power, -10% Core-Creation Cost\n§YTwo Empires, One Legacy§! (75+): +3 Diplomatic Reputation, +15% Trade Power, -15% Core-Creation Cost, -10% Idea Cost"
  monthly_pax_power:0 "Yearly Change"
  pax_concordia:0 "Concordia"
  pax_two_empires:0 "Two Empires, One Legacy"

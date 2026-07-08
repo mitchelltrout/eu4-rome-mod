@@ -1,0 +1,75 @@
+namespace = two_romes_debug
+
+# ============================================================================
+# DEBUG / TEST EVENTS (Two Romes). Fire from the in-game console (~ key).
+# Run as the country you are playing (a Rome), e.g.:
+#
+#   event two_romes_debug.9   -> reveal world + seed colonies + convert cultures
+#   event two_romes_debug.1   -> reveal the whole world map
+#   event two_romes_debug.2   -> seed a 10-province colony in every colonial region
+#   event two_romes_debug.3   -> force the culture conversions to run now
+#
+# Effects live in common/scripted_effects/two_romes_debug_effects.txt.
+# Delete this file, that one, and localisation/two_romes_debug_l_english.yml
+# before release.
+# ============================================================================
+
+# --- Reveal every land province on the map to the player. -------------------
+country_event = {
+	id = two_romes_debug.1
+	title = two_romes_debug.1.t
+	desc = two_romes_debug.1.d
+	picture = EXPLORERS_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		every_province = { discover_country = ROOT }
+	}
+	option = { name = two_romes_debug.a }
+}
+
+# --- Seed a 10-province colony in every colonial region (owned & cored). -----
+country_event = {
+	id = two_romes_debug.2
+	title = two_romes_debug.2.t
+	desc = two_romes_debug.2.d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		debug_seed_all_colonial_regions = yes
+	}
+	option = { name = two_romes_debug.a }
+}
+
+# --- Force the mod's culture conversions to run immediately. -----------------
+country_event = {
+	id = two_romes_debug.3
+	title = two_romes_debug.3.t
+	desc = two_romes_debug.3.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		debug_run_culture_conversions = yes
+	}
+	option = { name = two_romes_debug.a }
+}
+
+# --- Everything at once: reveal, seed, then convert. ------------------------
+# Conversion runs while ROOT still directly owns the fresh provinces (colonial
+# nations only spin off on the next monthly tick), so cultures change instantly.
+country_event = {
+	id = two_romes_debug.9
+	title = two_romes_debug.9.t
+	desc = two_romes_debug.9.d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		every_province = { discover_country = ROOT }
+		debug_seed_all_colonial_regions = yes
+		debug_run_culture_conversions = yes
+	}
+	option = { name = two_romes_debug.a }
+}

@@ -218,7 +218,11 @@ germania_trade_missions = {
 	}
 	germ_emporium_nostrum = {
 		icon = mission_high_income
-		position = 5
+		# Row 6 (not 5): sits exactly 1 row above the row-7 capstone
+		# (germ_roman_hegemony) so the convergence arrow renders. EU4 only draws
+		# cross-column dependency arrows cleanly when the parent is 1 row above
+		# the child (cf. vanilla per_branching_3_9 -> per_branching_5_10).
+		position = 6
 		required_missions = { germ_channel_partner }
 		provinces_to_highlight = { province_id = 97 }
 		trigger = { 97 = { OR = { is_strongest_trade_power = ROOT  trade_share = { country = ROOT  share = 40 } } } }
