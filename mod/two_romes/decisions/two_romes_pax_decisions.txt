@@ -7,6 +7,7 @@ country_decisions = {
 		potential = {
 			is_a_rome = yes
 			check_variable = { which = pax_tier value = 2 }
+			NOT = { has_country_flag = pax_joint_triumph_taken }
 		}
 		allow = {
 			is_at_war = no
@@ -15,10 +16,19 @@ country_decisions = {
 		effect = {
 			add_prestige = 10
 			add_splendor = 50
-			# reward the other Rome too, without subordinating it
+			set_country_flag = pax_joint_triumph_taken
+			# reward the other Rome too, without subordinating it - and lock them
+			# out of their own copy too, since the triumph was shared, not solo.
+			# The lockout flag is set here, immediately, so a race between the
+			# two Romes can't double-take it; the mirrored reward is granted
+			# via a notification event so the partner sees who threw it.
 			every_country = {
 				limit = { is_a_rome = yes  NOT = { tag = ROOT } }
-				add_prestige = 10
+				set_country_flag = pax_joint_triumph_taken
+				custom_tooltip = pax_joint_triumph_partner_tt
+				hidden_effect = {
+					country_event = { id = two_romes_pax_events.1 }
+				}
 			}
 		}
 		ai_will_do = { factor = 1 }
@@ -39,10 +49,17 @@ country_decisions = {
 		effect = {
 			add_dip_power = 50
 			add_country_modifier = { name = pax_colonial_charter  duration = 7300 }
+			# The modifier is granted directly here, immediately, so it also
+			# serves as the partner's lockout (their potential checks for it)
+			# before the notification event ever fires.
 			every_country = {
 				limit = { is_a_rome = yes  NOT = { tag = ROOT } }
 				add_dip_power = 50
 				add_country_modifier = { name = pax_colonial_charter  duration = 7300 }
+				custom_tooltip = two_romes_pax_partner_notified_tt
+				hidden_effect = {
+					country_event = { id = two_romes_pax_events.2 }
+				}
 			}
 		}
 		ai_will_do = { factor = 1 }
@@ -63,11 +80,18 @@ country_decisions = {
 			add_adm_power = 25
 			add_dip_power = 25
 			add_country_modifier = { name = pax_grand_embassy  duration = 7300 }
+			# The modifier is granted directly here, immediately, so it also
+			# serves as the partner's lockout (their potential checks for it)
+			# before the notification event ever fires.
 			every_country = {
 				limit = { is_a_rome = yes  NOT = { tag = ROOT } }
 				add_adm_power = 25
 				add_dip_power = 25
 				add_country_modifier = { name = pax_grand_embassy  duration = 7300 }
+				custom_tooltip = two_romes_pax_partner_notified_tt
+				hidden_effect = {
+					country_event = { id = two_romes_pax_events.3 }
+				}
 			}
 		}
 		ai_will_do = { factor = 1 }
@@ -88,10 +112,17 @@ country_decisions = {
 		effect = {
 			add_army_tradition = 10
 			add_country_modifier = { name = pax_divide_the_spoils  duration = 3650 }
+			# The modifier is granted directly here, immediately, so it also
+			# serves as the partner's lockout (their potential checks for it)
+			# before the notification event ever fires.
 			every_country = {
 				limit = { is_a_rome = yes  NOT = { tag = ROOT } }
 				add_army_tradition = 10
 				add_country_modifier = { name = pax_divide_the_spoils  duration = 3650 }
+				custom_tooltip = two_romes_pax_partner_notified_tt
+				hidden_effect = {
+					country_event = { id = two_romes_pax_events.4 }
+				}
 			}
 		}
 		ai_will_do = { factor = 1 }

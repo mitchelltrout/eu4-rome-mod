@@ -5,7 +5,7 @@
 pax_colonial_charter = {
 	global_colonial_growth = 25
 	colonists = 1
-	range = 20
+	range = 0.75
 }
 
 pax_grand_embassy = {

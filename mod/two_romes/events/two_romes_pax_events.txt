@@ -1,0 +1,73 @@
+namespace = two_romes_pax_events
+
+# Notification: the other Rome celebrated a Joint Triumph. Rewards are
+# identical to ROOT's (mirrored prestige/splendor); the lockout flag was
+# already set on us by the decision's hidden_effect, before this event
+# ever fires - see pax_joint_triumph in two_romes_pax_decisions.txt.
+country_event = {
+	id = two_romes_pax_events.1
+	title = two_romes_pax_events.1.t
+	desc = two_romes_pax_events.1.d
+	picture = CONQUEST_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = two_romes_pax_events.1.a
+		add_prestige = 10
+		add_splendor = 50
+	}
+}
+
+# Notification: the other Rome opened a Joint Colonial Charter. The shared
+# modifier (pax_colonial_charter) and the dip power were already granted to
+# us directly by the decision's effect, before this event ever fires - see
+# pax_joint_colonial_charter in two_romes_pax_decisions.txt. This option
+# only narrates it; it must not grant the modifier a second time.
+country_event = {
+	id = two_romes_pax_events.2
+	title = two_romes_pax_events.2.t
+	desc = two_romes_pax_events.2.d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = two_romes_pax_events.2.a
+		custom_tooltip = two_romes_pax_events.2.a.tt
+	}
+}
+
+# Notification: the other Rome sent a Grand Embassy. The shared modifier
+# (pax_grand_embassy) and the monarch power were already granted to us
+# directly by the decision's effect, before this event ever fires - see
+# pax_grand_embassy in two_romes_pax_decisions.txt. This option only
+# narrates it; it must not grant the modifier a second time.
+country_event = {
+	id = two_romes_pax_events.3
+	title = two_romes_pax_events.3.t
+	desc = two_romes_pax_events.3.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = two_romes_pax_events.3.a
+		custom_tooltip = two_romes_pax_events.3.a.tt
+	}
+}
+
+# Notification: the other Rome proposed to Divide the Spoils. The shared
+# modifier (pax_divide_the_spoils) and the army tradition were already
+# granted to us directly by the decision's effect, before this event ever
+# fires - see pax_divide_the_spoils in two_romes_pax_decisions.txt. This
+# option only narrates it; it must not grant the modifier a second time.
+country_event = {
+	id = two_romes_pax_events.4
+	title = two_romes_pax_events.4.t
+	desc = two_romes_pax_events.4.d
+	picture = GENERALS_DISCUSSING_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = two_romes_pax_events.4.a
+		custom_tooltip = two_romes_pax_events.4.a.tt
+	}
+}

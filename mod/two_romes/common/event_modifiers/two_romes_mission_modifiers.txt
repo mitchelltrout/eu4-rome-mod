@@ -44,7 +44,7 @@ germ_romanitas = {
 	tolerance_own = 1
 }
 germ_legionary_castra = {
-	fort_level = 1
+	defensiveness = 0.5
 }
 
 # --- Empire / shared capstones ---

@@ -1,0 +1,32 @@
+# Icons for the Two Romes' Roman-only age abilities (common/ages/00_default.txt).
+# EU4 derives an age ability's icon from the sprite GFX_<ability_key>; with no
+# matching sprite the ability shows a missing-texture placeholder. These four
+# abilities are new mod keys, so we REUSE existing vanilla ability textures by
+# path (no art shipped - the .dds files live in the base game and resolve through
+# the merged mod+vanilla filesystem, same trick as two_romes_monuments.gfx).
+spriteTypes = {
+
+	# Discovery - Via Militaris: reuse the Force March (roads / marching) icon.
+	spriteType = {
+		name = "GFX_ab_roman_via_militaris"
+		texturefile = "gfx/interface/ages/ab_force_march.dds"
+	}
+
+	# Reformation - Ius Civile: reuse the Feudal De Jure Law (charter / law) icon.
+	spriteType = {
+		name = "GFX_ab_roman_ius_civile"
+		texturefile = "gfx/interface/ages/ab_allow_feudal_de_jure_law.dds"
+	}
+
+	# Absolutism - Imperium Maius: reuse the Edict of Absolutism (authority) icon.
+	spriteType = {
+		name = "GFX_ab_roman_imperium"
+		texturefile = "gfx/interface/ages/ab_allow_edict_of_absolutism.dds"
+	}
+
+	# Revolutions - Pax Romana Aeterna: reuse the Prussian Military (discipline) icon.
+	spriteType = {
+		name = "GFX_ab_roman_pax_aeterna"
+		texturefile = "gfx/interface/ages/ab_pru_military.dds"
+	}
+}

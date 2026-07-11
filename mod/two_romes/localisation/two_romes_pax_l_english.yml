@@ -33,3 +33,39 @@
  two_romes_pax.4.a:0 "The eagle flies over two thrones."
  pax_joint_triumph_title:0 "Celebrate a Joint Triumph"
  pax_joint_triumph_desc:0 "Let both Romes parade their legions and fleets together through their capitals, as the ancients did - a triumph shared, not disputed."
+ pax_joint_triumph_partner_tt:0 "The other Rome shares fully in the triumph - the same prestige and splendor, and word of it carried to their own capital."
+ two_romes_pax_partner_notified_tt:0 "The other Rome is notified of this in kind."
+ two_romes_pax_events.1.t:0 "A Shared Triumph"
+ two_romes_pax_events.1.d:0 "[From.GetName] has celebrated a Joint Triumph - legions and fleets paraded through their capital as though both our peoples were one. Word of it now reaches us, and with it, our due share of the glory."
+ two_romes_pax_events.1.a:0 "Hail Rome entire!"
+ two_romes_pax_events.2.t:0 "A Joint Colonial Charter"
+ two_romes_pax_events.2.d:0 "[From.GetName] has opened a Joint Colonial Charter, binding our two realms' ventures across the ocean. Our captains, maps and settlers now sail under a shared charter, and our own colonies quicken for it."
+ two_romes_pax_events.2.a:0 "Let the New World be Roman."
+ two_romes_pax_events.2.a.tt:0 "The Joint Colonial Charter already binds our realm - its bounty already flows to our shores."
+ two_romes_pax_events.3.t:0 "A Grand Embassy"
+ two_romes_pax_events.3.d:0 "[From.GetName] has sent a Grand Embassy to our court - scholars, jurists and counsellors exchanged between the two Romes, that each realm may learn from the other's wisdom."
+ two_romes_pax_events.3.a:0 "Welcome the embassy."
+ two_romes_pax_events.3.a.tt:0 "The Grand Embassy's counsel already serves our realm."
+ two_romes_pax_events.4.t:0 "Dividing the Spoils"
+ two_romes_pax_events.4.d:0 "[From.GetName] has struck a pact to Divide the Spoils of this war between our two Romes, that our legions may march the harder knowing the gains are shared."
+ two_romes_pax_events.4.a:0 "March on, side by side."
+ two_romes_pax_events.4.a.tt:0 "The pact to Divide the Spoils already strengthens our legions."
+
+ # --- Roman-only age abilities (common/ages/00_default.txt). One per age, each
+ #     filling a nation-locked slot (POR/SPA/FRA/PRU) and gated on Rome + an
+ #     escalating Pax tier. ---
+ ab_roman_via_militaris:0 "Via Militaris"
+ ab_roman_via_militaris_desc:0 "The legions march the empire's paved roads from wall to wall, and where the eagles tread, Rome takes root. Faster armies and cheaper integration of new lands."
+ ab_roman_via_militaris_gate_tt:0 "Available to a restored Rome once the Pax Romana has reached §YFoederati§! (Tier I) or beyond."
+
+ ab_roman_ius_civile:0 "Ius Civile"
+ ab_roman_ius_civile_desc:0 "The Roman law binds a hundred peoples into one order. Order costs less to keep, and the provinces rest quiet under the eagle."
+ ab_roman_ius_civile_gate_tt:0 "Available to a restored Rome once the Pax Romana has reached §YConcordia§! (Tier II) or beyond."
+
+ ab_roman_imperium:0 "Imperium Maius"
+ ab_roman_imperium_desc:0 "The Senate and People vest supreme imperium in the throne. The empire bends ever more surely to a single will."
+ ab_roman_imperium_gate_tt:0 "Available to a restored Rome once the Pax Romana has reached §YTwo Empires, One Legacy§! (Tier III)."
+
+ ab_roman_pax_aeterna:0 "Pax Romana Aeterna"
+ ab_roman_pax_aeterna_desc:0 "Two eagles hold the world between them, and the peace of Rome is proclaimed eternal. The legions are without equal, and the glory of Rome renews itself with every passing year."
+ ab_roman_pax_aeterna_gate_tt:0 "Available to a restored Rome once the Pax Romana has reached §YTwo Empires, One Legacy§! (Tier III)."

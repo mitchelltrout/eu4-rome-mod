@@ -80,7 +80,7 @@ germania_legions_missions = {
 		effect = {
 			add_army_tradition = 10
 			add_manpower = 3
-			# The legions build castra wherever they march - a permanent +1 fort level to every fort.
+			# The legions build castra wherever they march - a permanent boost to our fortifications' resilience.
 			add_country_modifier = { name = germ_legionary_castra  duration = -1 }
 			# Claims on Gaul for the legions to march into.
 			every_province = { limit = { region = france_region } add_permanent_claim = ROOT }
