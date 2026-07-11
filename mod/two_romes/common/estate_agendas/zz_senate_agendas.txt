@@ -20,7 +20,17 @@ estate_senate_develop_capital = {
 		add_estate_loyalty = { estate = estate_senate  loyalty = 10 }
 		add_adm_power = 50
 	}
-	task_failed_effect = {
-		on_failed_agenda_effect = { estate = estate_senate }
+	# Vanilla key is failing_effect (task_failed_effect does not exist), and
+	# on_failed_agenda_effect takes no estate parameter. Block mirrors the vanilla
+	# church agendas' failing_effect.
+	failing_effect = {
+		on_failed_agenda_effect = yes
+		clr_auto_complete_flag = yes
+		add_estate_loyalty_modifier = {
+			estate = estate_senate
+			desc = EST_VAL_AGENDA_DENIED
+			loyalty = -5
+			duration = 7300
+		}
 	}
 }

@@ -3,7 +3,10 @@
 # with no matching sprite it falls back to GFX_great_project_place_holder (the ugly
 # grey placeholder). Each monument now has custom-generated painted art shipped in
 # the mod (gfx/interface/great_projects/, 300x150 uncompressed RGBA DDS to match
-# the vanilla monument textures).
+# the vanilla monument textures). The gold picture frame is not drawn by the GUI -
+# vanilla bakes it into every monument texture, so ours composite the frame ring
+# (pixels identical across vanilla monuments) and the shared vanilla alpha channel
+# on top of the generated art.
 spriteTypes = {
 
 	spriteType = {

@@ -1,0 +1,7 @@
+# The vanilla agenda dispatcher (on_completed_agenda_effect = { estate = X })
+# resolves to a per-estate scripted effect on_completed_agenda_effect_<X>.
+# Vanilla only defines hooks for its own estates, so the Senate needs one or any
+# agenda calling the dispatcher fails to parse ("Unknown effect type"). Empty is
+# the vanilla pattern for estates with no special completion extras (see
+# on_completed_agenda_effect_estate_dhimmi in 01_scripted_effects_for_estates.txt).
+on_completed_agenda_effect_estate_senate = {}

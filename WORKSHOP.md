@@ -32,8 +32,8 @@ A shared government mechanic binds the two Romes together. As your eagles aid on
 [h2]⚜ How to play[/h2]
 Built for [b]2-player co-op[/b] (multiplayer, or hotseat). You can play it solo — the AI will run the other Rome — but the Pax mechanic and the "two eagles, one battle line" flavor really sing with a friend across the table.
 
-[h2]⚜ A note from the workshop[/h2]
-Full honesty: this mod was [b]vibe-coded[/b]. It was built fast and by feel — a lot of AI-assisted iteration and playtesting, chasing what felt [i]fun and Roman[/i] rather than what a spreadsheet said. So it's content-rich and a little handmade around the edges. If you hit a bug or a number that looks off, drop a comment and we'll patch it. [i]Io triumphe![/i]
+[h2]⚜ AI disclosure[/h2]
+This mod was built with AI tools. All code and script — missions, events, the Pax Romana mechanic, government reforms, estate, UI, and localisation text — was written by Claude (Anthropic's coding agent), with human design direction and playtesting. All custom artwork — monument paintings, Senate and Pax icons, and the loading screen — was generated locally with Stable Diffusion and hand-converted to game formats. If you hit a bug or a number that looks off, drop a comment and we'll patch it.
 
 [h2]⚜ Compatibility[/h2]
 [list]
@@ -69,8 +69,8 @@ WHAT'S INSIDE
 HOW TO PLAY
 Built for 2-player co-op (multiplayer or hotseat). Solo works too — the AI runs the other Rome — but the Pax mechanic shines with a partner.
 
-A NOTE FROM THE WORKSHOP
-Full honesty: this mod was vibe-coded. Built fast and by feel — a lot of AI-assisted iteration and playtesting, chasing what felt fun and Roman rather than what a spreadsheet said. It's content-rich and a little handmade around the edges. Hit a bug? Drop a comment and we'll patch it.
+AI DISCLOSURE
+This mod was built with AI tools. All code and script — missions, events, the Pax Romana mechanic, government reforms, estate, UI, and localisation text — was written by Claude (Anthropic's coding agent), with human design direction and playtesting. All custom artwork — monument paintings, Senate and Pax icons, and the loading screen — was generated locally with Stable Diffusion and hand-converted to game formats. Hit a bug? Drop a comment and we'll patch it.
 
 COMPATIBILITY
 - Built for EU4 v1.37.*.

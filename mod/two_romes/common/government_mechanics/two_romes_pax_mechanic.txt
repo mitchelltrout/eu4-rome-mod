@@ -7,7 +7,14 @@
 pax_romana_mechanic = {
 	alert_icon_gfx = GFX_alerticons_government_mechanics
 	alert_icon_index = 6
-	available = { is_a_rome = yes }
+	# NOTE: government_mechanics parse before scripted_triggers, so is_a_rome is
+	# "Unknown trigger type" here (error.log) - the flag checks must stay inlined.
+	available = {
+		OR = {
+			has_country_flag = britannic_rome
+			has_country_flag = germanic_rome
+		}
+	}
 
 	powers = {
 		pax_power = {
