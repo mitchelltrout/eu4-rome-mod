@@ -25,6 +25,7 @@ DDS_DIR="$SUBMOD_DIR/gfx/models/Buildings"
 EXPECT_AMBIENT_NAME="roman_porta_nigra"
 EXPECT_ENTITY_NAME="two_romes_porta_nigra_entity"
 EXPECT_PDXMESH_NAME="two_romes_porta_nigra_mesh"
+EXPECT_GP_KEY="roman_porta_nigra"   # great_project key whose block must show/hide this ambient object
 
 FAIL=0
 
@@ -32,32 +33,97 @@ pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1"; FAIL=1; }
 section() { echo; echo "-- $1 --"; }
 
+# Extract a single top-level "<key> = { ... }" block from a Paradox-script
+# file using brace-depth counting, so the block is delimited correctly even
+# though the file contains many other blocks/braces before and after it and
+# the block itself contains nested { }. Prints nothing if the key's opening
+# line is never found or its braces never close.
+extract_block_by_key() {
+    local file="$1" key="$2"
+    awk -v key="$key" '
+        BEGIN { depth = 0; capture = 0 }
+        {
+            if (!capture) {
+                if ($0 ~ "^" key "[ \t]*=[ \t]*\\{") {
+                    capture = 1
+                } else {
+                    next
+                }
+            }
+            print
+            line = $0; opens  = gsub(/\{/, "{", line)
+            line = $0; closes = gsub(/\}/, "}", line)
+            depth += opens - closes
+            if (depth <= 0) exit
+        }
+    ' "$file"
+}
+
+# Extract the first top-level "type={ ... }" block (brace-depth counted)
+# whose contents contain the given literal marker string. Blocks in
+# ambient_object.txt are anonymous (no unique key per block), so this scopes
+# by content instead of by name. Prints nothing if no block containing the
+# marker is found.
+extract_block_by_marker() {
+    local file="$1" marker="$2"
+    awk -v marker="$marker" '
+        BEGIN { depth = 0; buf = "" }
+        {
+            if (depth == 0) {
+                if ($0 ~ /^type=\{/) { buf = $0 "\n"; depth = 1 }
+                next
+            }
+            buf = buf $0 "\n"
+            line = $0; opens  = gsub(/\{/, "{", line)
+            line = $0; closes = gsub(/\}/, "}", line)
+            depth += opens - closes
+            if (depth <= 0) {
+                if (index(buf, marker) > 0) { printf "%s", buf; exit }
+                buf = ""
+            }
+        }
+    ' "$file"
+}
+
 # ---------------------------------------------------------------------------
 section "Binding chain: name consistency"
 
 # Hop 1: great_project on_built -> show_ambient_object=roman_porta_nigra
+# Scoped to the roman_porta_nigra = { ... } block specifically (brace-depth
+# extracted first) so a correct show_ambient_object value sitting on a
+# DIFFERENT great_project's block cannot false-pass this check.
 if [ -f "$GP_FILE" ]; then
-    GP_NAME="$(grep -oP 'show_ambient_object\s*=\s*\K\S+' "$GP_FILE" | head -1)"
-    if [ "$GP_NAME" = "$EXPECT_AMBIENT_NAME" ]; then
-        pass "great_project show_ambient_object = $EXPECT_AMBIENT_NAME ($GP_FILE)"
+    GP_BLOCK="$(extract_block_by_key "$GP_FILE" "$EXPECT_GP_KEY")"
+    if [ -z "$GP_BLOCK" ]; then
+        fail "great_projects: block '$EXPECT_GP_KEY = { ... }' not found (or never closes) in $GP_FILE"
     else
-        fail "great_project show_ambient_object mismatch/missing (got '${GP_NAME:-<none>}', want '$EXPECT_AMBIENT_NAME') in $GP_FILE"
+        GP_NAME="$(printf '%s\n' "$GP_BLOCK" | grep -oP 'show_ambient_object\s*=\s*\K\S+' | head -1)"
+        if [ "$GP_NAME" = "$EXPECT_AMBIENT_NAME" ]; then
+            pass "great_project '$EXPECT_GP_KEY' block: show_ambient_object = $EXPECT_AMBIENT_NAME ($GP_FILE)"
+        else
+            fail "great_project '$EXPECT_GP_KEY' block: show_ambient_object mismatch/missing (got '${GP_NAME:-<none>}', want '$EXPECT_AMBIENT_NAME') in $GP_FILE"
+        fi
     fi
 else
     fail "great_projects override file not found: $GP_FILE"
 fi
 
-# Hop 2: map/ambient_object.txt -> object name + entity type
+# Hop 2: map/ambient_object.txt -> object name + entity type, SAME block.
+# Blocks here are anonymous ("type={ ... }" repeated many times), so first
+# find the one top-level block whose contents contain
+# type="two_romes_porta_nigra_entity", then assert name="roman_porta_nigra"
+# is inside THAT SAME block -- not merely present somewhere else in the file.
 if [ -f "$AMBIENT_FILE" ]; then
-    if grep -q "type=\"$EXPECT_ENTITY_NAME\"" "$AMBIENT_FILE"; then
-        pass "ambient_object.txt has type=\"$EXPECT_ENTITY_NAME\""
+    AO_BLOCK="$(extract_block_by_marker "$AMBIENT_FILE" "type=\"$EXPECT_ENTITY_NAME\"")"
+    if [ -z "$AO_BLOCK" ]; then
+        fail "ambient_object.txt: no type={ ... } block containing type=\"$EXPECT_ENTITY_NAME\" found"
     else
-        fail "ambient_object.txt missing type=\"$EXPECT_ENTITY_NAME\""
-    fi
-    if grep -q "name=\"$EXPECT_AMBIENT_NAME\"" "$AMBIENT_FILE"; then
-        pass "ambient_object.txt has object name=\"$EXPECT_AMBIENT_NAME\""
-    else
-        fail "ambient_object.txt missing object name=\"$EXPECT_AMBIENT_NAME\""
+        pass "ambient_object.txt has type=\"$EXPECT_ENTITY_NAME\" block"
+        if printf '%s\n' "$AO_BLOCK" | grep -q "name=\"$EXPECT_AMBIENT_NAME\""; then
+            pass "ambient_object.txt: object name=\"$EXPECT_AMBIENT_NAME\" is inside the type=\"$EXPECT_ENTITY_NAME\" block"
+        else
+            fail "ambient_object.txt: name=\"$EXPECT_AMBIENT_NAME\" not found inside the type=\"$EXPECT_ENTITY_NAME\" block (same-block check)"
+        fi
     fi
 else
     fail "ambient_object.txt not found: $AMBIENT_FILE"
@@ -143,12 +209,26 @@ check_dds "porta_nigra_specular.dds" "DXT5"
 # ---------------------------------------------------------------------------
 section "Base mod untouched"
 
+# Uncommitted working-tree changes under the base mod.
 BASE_STATUS="$(cd "$REPO_ROOT" && git status --porcelain mod/two_romes/ 2>&1)"
 if [ -z "$BASE_STATUS" ]; then
     pass "git status --porcelain mod/two_romes/ is empty (base mod untouched)"
 else
     fail "mod/two_romes/ has uncommitted changes:"
     echo "$BASE_STATUS" | sed 's/^/      /'
+fi
+
+# Committed drift: diff the base mod between this branch's merge-base with
+# master and HEAD. git status alone only sees the working tree, so this
+# catches changes to mod/two_romes/ that were committed on this branch.
+BASE_MERGE_BASE="$(cd "$REPO_ROOT" && git merge-base master HEAD 2>&1)"
+if [ -z "$BASE_MERGE_BASE" ] || ! (cd "$REPO_ROOT" && git rev-parse --quiet --verify "${BASE_MERGE_BASE}^{commit}" >/dev/null 2>&1); then
+    fail "could not compute merge-base with master (git merge-base master HEAD failed): $BASE_MERGE_BASE"
+elif (cd "$REPO_ROOT" && git diff --quiet "$BASE_MERGE_BASE"..HEAD -- mod/two_romes/); then
+    pass "git diff $BASE_MERGE_BASE..HEAD -- mod/two_romes/ is empty (base mod untouched since merge-base with master)"
+else
+    fail "mod/two_romes/ has committed changes between merge-base $BASE_MERGE_BASE and HEAD:"
+    (cd "$REPO_ROOT" && git diff --stat "$BASE_MERGE_BASE"..HEAD -- mod/two_romes/) | sed 's/^/      /'
 fi
 
 # ---------------------------------------------------------------------------

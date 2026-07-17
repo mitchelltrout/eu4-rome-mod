@@ -91,4 +91,4 @@ the game — copy/adapt it for the next model.
   INSTALL.md, and `scripts/gen_porta_nigra.py` — the procedural Blender build script).
 - Plan: `docs/superpowers/plans/porta-nigra-3d-submod.md`
 - Research (traced the chain from vanilla Stonehenge, DDS formats, submod mechanics):
-  `~/.claude/jobs/c068cf49/tmp/porta-research.md`
+  `docs/superpowers/plans/porta-nigra-research.md`
