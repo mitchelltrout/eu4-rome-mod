@@ -169,6 +169,35 @@ else
     fail ".gfx asset file not found: $GFX_FILE"
 fi
 
+# Hop 4b: .gfx pdxmesh must be nested inside an objectTypes = { ... } block, not
+# bare at the file root. In Clausewitz .gfx files a pdxmesh definition is only
+# registered by the engine when it lives inside objectTypes = { }; a bare pdxmesh
+# at the file root is silently ignored (no error, the model just never renders).
+# The two checks above only grep name=/file= anywhere in the whole file, so they
+# still PASS on a bare pdxmesh -- reuse extract_block_by_key (the same brace-depth
+# helper Hop 1 uses) to scope the same name/file assertions to strictly INSIDE the
+# objectTypes block, closing that false-pass hole.
+if [ -f "$GFX_FILE" ]; then
+    GFX_OBJECTTYPES_BLOCK="$(extract_block_by_key "$GFX_FILE" "objectTypes")"
+    if [ -z "$GFX_OBJECTTYPES_BLOCK" ]; then
+        fail ".gfx: no objectTypes = { ... } block found -- pdxmesh must be nested inside objectTypes = { }; a bare pdxmesh at file root is silently ignored by the engine (no error, model never renders)"
+    else
+        pass ".gfx has an objectTypes = { ... } block"
+        GFX_NAME_IN_OBJECTTYPES="$(printf '%s\n' "$GFX_OBJECTTYPES_BLOCK" | grep -oP 'name\s*=\s*"\K[^"]+' | head -1)"
+        GFX_FILE_IN_OBJECTTYPES="$(printf '%s\n' "$GFX_OBJECTTYPES_BLOCK" | grep -oP 'file\s*=\s*"\K[^"]+' | head -1)"
+        if [ "$GFX_NAME_IN_OBJECTTYPES" = "$EXPECT_PDXMESH_NAME" ]; then
+            pass ".gfx pdxmesh name=\"$EXPECT_PDXMESH_NAME\" is inside the objectTypes block"
+        else
+            fail ".gfx pdxmesh name mismatch/missing INSIDE objectTypes block (got '${GFX_NAME_IN_OBJECTTYPES:-<none>}', want '$EXPECT_PDXMESH_NAME')"
+        fi
+        if [ "$GFX_FILE_IN_OBJECTTYPES" = "$MESH_REL" ]; then
+            pass ".gfx pdxmesh file=\"$MESH_REL\" is inside the objectTypes block"
+        else
+            fail ".gfx pdxmesh file mismatch/missing INSIDE objectTypes block (got '${GFX_FILE_IN_OBJECTTYPES:-<none>}', want '$MESH_REL')"
+        fi
+    fi
+fi
+
 # Cross-check: entity .asset's pdxmesh name must equal the .gfx's pdxmesh name
 if [ -n "$ENTITY_PDXMESH" ] && [ "$ENTITY_PDXMESH" = "$GFX_NAME" ]; then
     pass "entity .asset pdxmesh matches .gfx pdxmesh name ($ENTITY_PDXMESH)"

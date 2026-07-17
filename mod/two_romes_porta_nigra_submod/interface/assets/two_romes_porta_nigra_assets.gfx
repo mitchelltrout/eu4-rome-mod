@@ -1,6 +1,8 @@
-pdxmesh = {
-	name = "two_romes_porta_nigra_mesh"
-	file = "gfx/models/Buildings/two_romes_porta_nigra.mesh"
-	scale = 1.0
-	cull_distance = 700.0f
+objectTypes = {
+	pdxmesh = {
+		name = "two_romes_porta_nigra_mesh"
+		file = "gfx/models/Buildings/two_romes_porta_nigra.mesh"
+		scale = 1.0
+		cull_distance = 700.0f
+	}
 }

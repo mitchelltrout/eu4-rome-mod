@@ -32,9 +32,20 @@ breaks the link silently (no model renders, no error).
    ```
    entity = { name = "<entity_name>" pdxmesh = "<pdxmesh_name>" }
    ```
-4. **`interface/assets/*.gfx`** — pdxmesh → the actual mesh file:
+4. **`interface/assets/*.gfx`** — pdxmesh → the actual mesh file. Unlike the `.asset`
+   entity block and `ambient_object.txt`'s `type={ }` block above (both correctly
+   bare — that's how vanilla ships them), `pdxmesh` is only valid when **nested
+   inside an `objectTypes = { }` block**. A bare `pdxmesh` at the file root is
+   silently ignored by the engine — no error, the model just never renders:
    ```
-   pdxmesh = { name = "<pdxmesh_name>" file = "gfx/models/Buildings/<file>.mesh" scale = 1.0 cull_distance = 700.0f }
+   objectTypes = {
+       pdxmesh = {
+           name = "<pdxmesh_name>"
+           file = "gfx/models/Buildings/<file>.mesh"
+           scale = 1.0
+           cull_distance = 700.0f
+       }
+   }
    ```
    That `.mesh` file (PDX mesh format) sits beside its three DDS textures
    (`<name>_diffuse.dds`, `<name>_normal.dds`, `<name>_specular.dds`) — the mesh's
