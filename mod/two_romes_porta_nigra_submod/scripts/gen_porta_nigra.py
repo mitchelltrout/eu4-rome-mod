@@ -219,6 +219,34 @@ def cut_radial_arch_row(target, tag, cx, cy, radius, n, arch_w, z_base, z_spring
     boolean_diff_multi(target, heads)
 
 
+def add_dentil_row(tag, x0, x1, y_center, y_thick, z_bottom,
+                   block_w=0.34, gap=0.34, h=0.32):
+    """Fine dentil banding along a cornice.
+
+    Kept deliberately small and tightly spaced -- this is classical dentil
+    moulding, not battlements. Big widely-spaced blocks here are exactly what
+    made an earlier pass read as a medieval castle.
+    """
+    objs = []
+    step = block_w + gap
+    n = max(1, int((x1 - x0) // step))
+    span = n * block_w + (n - 1) * gap
+    start = x0 + ((x1 - x0) - span) / 2.0 + block_w / 2.0
+    for i in range(n):
+        objs.append(add_box(f"{tag}_{i}", start + i * step, y_center,
+                            z_bottom + h / 2.0, block_w, y_thick, h))
+    return objs
+
+
+def add_engaged_column(tag, cx, y_face, z0, z1, shaft_r=0.55):
+    """Engaged column with a base and capital, standing proud of a facade."""
+    return [
+        add_cylinder(f"{tag}_base", cx, y_face, z0 + 0.2, shaft_r + 0.16, 0.4, vertices=12),
+        add_cylinder(f"{tag}_shaft", cx, y_face, (z0 + z1) / 2.0, shaft_r, z1 - z0, vertices=12),
+        add_cylinder(f"{tag}_cap", cx, y_face, z1 - 0.25, shaft_r + 0.20, 0.5, vertices=12),
+    ]
+
+
 def add_pilasters_flat(tag, x_positions, y_face, z0, z1, radius=0.34):
     """Engaged half-columns standing proud of a flat facade at y_face."""
     objs = []
@@ -245,97 +273,147 @@ def add_pilasters_radial(tag, cx, cy, radius, n, z0, z1, offset=0.5, col_r=0.30)
 
 built_objects = []
 
-# Storey bands (Z). One continuous facade: twin-arch gate storey at the bottom,
-# two arcaded galleries above, towers rising through all of it. Every roofline is
-# a plain stepped cornice -- no merlons (see the design note in the module docstring).
-Z_GATE_TOP = 9.0
-Z_G1_BOT, Z_G1_TOP = 9.5, 14.2
-Z_G2_BOT, Z_G2_TOP = 14.7, 19.4
-Z_ROOF = 20.0
+# Storey bands (Z), matched against the great-project UI art:
+#   * THREE arched passages cut clean through, not two.
+#   * TWO storeys, not three. The arch storey is tall; the storey above it is
+#     short and pierced only by SMALL windows. An earlier pass stacked two
+#     full-height arcaded galleries -- one storey too many, with openings several
+#     times too big, which is what stopped it reading as the same building.
+Z_GATE_TOP = 11.0
+Z_CORN1_TOP = 11.9
+Z_UPPER_TOP = 16.6
+Z_ROOF_TOP = 17.5
 
 GH_HW = 10.0         # central block half-width (X)
 GH_DH = 3.0          # central block half-depth (Y)
 
-# --- gate storey with the twin round-arched portals ---
-PORTAL_W = 3.2
-PORTAL_CX = 2.6      # portal centers at +-PORTAL_CX
-PORTAL_SPRING = 5.6  # apex lands at 5.6 + 1.6 = 7.2
+# --- gate storey: three through-cut passages, centre one widest and tallest ---
+# (center_x, width, springline_z) -- apex = springline + width/2
+GATE_ARCHES = [(-7.2, 4.2, 6.0), (0.0, 5.0, 6.5), (7.2, 4.2, 6.0)]
+CUT_THROUGH = GH_DH * 2 + 6.0
 
 gate_storey = add_box("gate_storey", 0, 0, Z_GATE_TOP / 2.0, GH_HW * 2, GH_DH * 2, Z_GATE_TOP)
-cut_flat_arch_row(gate_storey, "portal", [-PORTAL_CX, PORTAL_CX], PORTAL_W,
-                  0.0, PORTAL_SPRING, 0.0, GH_DH * 2 + 6.0)
+for ai, (acx, aw, aspring) in enumerate(GATE_ARCHES):
+    cut_flat_arch_row(gate_storey, f"portal{ai}", [acx], aw, 0.0, aspring, 0.0, CUT_THROUGH)
 built_objects.append(gate_storey)
 
-# --- arcaded galleries ---
-# Six bays, so x=0 is a pier rather than a void -- the aedicula lands on solid stone.
-ARCADE_X = [-8.0, -4.8, -1.6, 1.6, 4.8, 8.0]
-ARCADE_W = 1.9
-# Outermost piers sit at +-9.4, not +-9.6: with a 0.34 column radius that keeps
-# them clear of the tower tier-2 inner edge at 9.8 instead of half-buried in it.
-PIER_X = [-9.4, -6.4, -3.2, 0.0, 3.2, 6.4, 9.4]
-NICHE_DEPTH = 2.0    # blind niches cut from each face; 6.0-deep block keeps a 2.0 core
-
-for gtag, (zb, zt) in (("g1", (Z_G1_BOT, Z_G1_TOP)), ("g2", (Z_G2_BOT, Z_G2_TOP))):
-    gallery = add_box(f"gallery_{gtag}", 0, 0, (zb + zt) / 2.0, GH_HW * 2, GH_DH * 2, zt - zb)
-    spring = zb + 2.7
+# Raised surrounds (archivolts): one plate per opening per face, with the SAME
+# arch cut out of it so what remains is a moulded band framing the opening.
+#
+# These stay SEPARATE objects rather than being joined into the wall before the
+# cut. Joining a plate flush to the facade puts two coplanar faces into the EXACT
+# solver's input, and it answers by shredding the arch heads into fans of
+# degenerate triangles. Each plate is also sunk 0.10 into the wall so no face of
+# it is coplanar with the facade it sits on, which keeps the two from z-fighting.
+for ai, (acx, aw, aspring) in enumerate(GATE_ARCHES):
+    plate_h = aspring + aw / 2.0 + 0.6
     for face_sign in (1, -1):
-        y_face = face_sign * (GH_DH - NICHE_DEPTH / 2.0 + 0.05)
-        cut_flat_arch_row(gallery, f"{gtag}_arc{face_sign}", ARCADE_X, ARCADE_W,
-                          zb + 0.4, spring, y_face, NICHE_DEPTH)
-    built_objects.append(gallery)
-    # Pilasters only on the +Y (gate-facing) side -- the back is never the hero angle.
-    built_objects += add_pilasters_flat(f"{gtag}_pil", PIER_X, GH_DH, zb + 0.2, zt - 0.2)
+        plate = add_box(f"surround{ai}_{face_sign}", acx,
+                        face_sign * (GH_DH + 0.075), plate_h / 2.0,
+                        aw + 0.9, 0.35, plate_h)
+        cut_flat_arch_row(plate, f"sur{ai}_{face_sign}", [acx], aw,
+                          0.0, aspring, 0.0, CUT_THROUGH)
+        built_objects.append(plate)
 
-# --- cornices between and above the storeys ---
-for ctag, cz, ch in (("c1", Z_GATE_TOP, Z_G1_BOT - Z_GATE_TOP),
-                     ("c2", Z_G1_TOP, Z_G2_BOT - Z_G1_TOP),
-                     ("c3", Z_G2_TOP, Z_ROOF - Z_G2_TOP)):
-    built_objects.append(add_box(f"cornice_{ctag}", 0, 0, cz + ch / 2.0,
-                                 GH_HW * 2 + 0.7, GH_DH * 2 + 0.7, ch))
+# Engaged columns on the two main piers, front face only (never the hero angle from behind).
+for ci, pier_x in enumerate((-3.8, 3.8)):
+    built_objects += add_engaged_column(f"gate_col{ci}", pier_x, GH_DH, 0.5, 6.6)
 
-# --- flanking towers ---
+# --- cornice over the arches, with dentil banding ---
+built_objects.append(add_box("cornice_1", 0, 0, (Z_GATE_TOP + Z_CORN1_TOP) / 2.0,
+                             GH_HW * 2 + 0.9, GH_DH * 2 + 0.9, Z_CORN1_TOP - Z_GATE_TOP))
+for face_sign in (1, -1):
+    built_objects += add_dentil_row(f"dentil1_{face_sign}", -GH_HW, GH_HW,
+                                    face_sign * (GH_DH + 0.55), 0.30, Z_GATE_TOP - 0.34)
+
+# --- upper storey: small windows only ---
+# Centre is deliberately blank -- the aedicula lands on it.
+UPPER_WIN_X = [-9.0, -6.5, -3.5, 3.5, 6.5, 9.0]
+UPPER_WIN_W = 1.0
+WIN_DEPTH = 0.6      # shallow blind recesses; they read as dark windows
+
+upper = add_box("upper_storey", 0, 0, (Z_CORN1_TOP + Z_UPPER_TOP) / 2.0,
+                GH_HW * 2, GH_DH * 2, Z_UPPER_TOP - Z_CORN1_TOP)
+for face_sign in (1, -1):
+    y_face = face_sign * (GH_DH - WIN_DEPTH / 2.0 + 0.05)
+    cut_flat_arch_row(upper, f"upwin{face_sign}", UPPER_WIN_X, UPPER_WIN_W,
+                      12.6, 14.0, y_face, WIN_DEPTH)
+built_objects.append(upper)
+
+# --- roof cornice with dentils ---
+built_objects.append(add_box("cornice_roof", 0, 0, (Z_UPPER_TOP + Z_ROOF_TOP) / 2.0,
+                             GH_HW * 2 + 0.9, GH_DH * 2 + 0.9, Z_ROOF_TOP - Z_UPPER_TOP))
+for face_sign in (1, -1):
+    built_objects += add_dentil_row(f"dentilR_{face_sign}", -GH_HW, GH_HW,
+                                    face_sign * (GH_DH + 0.55), 0.30, Z_UPPER_TOP - 0.34)
+
+# --- flanking towers: plain drums banded by mouldings, pierced by small windows ---
 TOWER_X = 13.0
 TOWER_TIERS = [
-    # (z0,      z1,       radius, arcade?)
-    (0.0,      Z_GATE_TOP, 3.40, False),
-    (Z_G1_BOT, Z_G1_TOP,   3.20, True),
-    (Z_G2_BOT, 20.6,       3.05, True),
+    # (z0,          z1,          radius, window_base or None)
+    (0.0,          Z_GATE_TOP,   3.50, 8.3),
+    (Z_CORN1_TOP,  Z_ROOF_TOP,   3.35, 13.2),
+    (18.3,         20.5,         3.20, None),
 ]
 TOWER_RINGS = [
-    # (z0,       z1,       radius)
-    (Z_GATE_TOP, Z_G1_BOT, 3.60),
-    (Z_G1_TOP,   Z_G2_BOT, 3.40),
-    (20.6,       21.4,     3.25),
+    # (z0,         z1,          radius)
+    (Z_GATE_TOP,   Z_CORN1_TOP, 3.72),
+    (Z_ROOF_TOP,   18.3,        3.57),
+    (20.5,         21.3,        3.42),
 ]
-TOWER_ARCH_N = 8
+TOWER_WIN_N = 6
 
 for sign in (-1, 1):
     tx = sign * TOWER_X
-    for ti, (z0, z1, rad, arcaded) in enumerate(TOWER_TIERS):
+    for ti, (z0, z1, rad, win_base) in enumerate(TOWER_TIERS):
         tier = add_cylinder(f"tower{sign}_t{ti}", tx, 0, (z0 + z1) / 2.0, rad, z1 - z0, vertices=24)
-        if arcaded:
-            cut_radial_arch_row(tier, f"tw{sign}_a{ti}", tx, 0.0, rad, TOWER_ARCH_N,
-                                1.5, z0 + 0.4, z0 + 2.7, 1.2)
-            built_objects += add_pilasters_radial(f"tw{sign}_p{ti}", tx, 0.0, rad,
-                                                  TOWER_ARCH_N, z0 + 0.2, z1 - 0.2)
+        if win_base is not None:
+            cut_radial_arch_row(tier, f"tw{sign}_w{ti}", tx, 0.0, rad, TOWER_WIN_N,
+                                0.95, win_base, win_base + 1.15, 0.55)
         built_objects.append(tier)
     for ri, (z0, z1, rad) in enumerate(TOWER_RINGS):
         built_objects.append(add_cylinder(f"tower{sign}_ring{ri}", tx, 0, (z0 + z1) / 2.0,
                                           rad, z1 - z0, vertices=24))
 
-# --- central aedicula: plinth, niche body, cornice, pediment ---
-AED_HW, AED_HD = 2.6, 2.2
-built_objects.append(add_box("aed_plinth", 0, 0, 20.3, AED_HW * 2 + 0.5, AED_HD * 2 + 0.5, 0.6))
+# --- central aedicula: a framed RELIEF panel, not an opening ---
+# The art's centrepiece is solid: a carved figure under a little gabled hood,
+# framed by pilasters, under a dentil cornice, with statues on the corners.
+AED_HW, AED_HD = 3.0, 2.4
+AED_BOT, AED_TOP = 17.5, 22.6
 
-aed_body = add_box("aed_body", 0, 0, 22.1, AED_HW * 2, AED_HD * 2, 3.0)
-# Statue niche: blind arched recess in the +Y face only.
-cut_flat_arch_row(aed_body, "aed_niche", [0.0], 1.5, 20.9, 22.5,
-                  AED_HD - 0.45, 0.9)
+built_objects.append(add_box("aed_plinth", 0, 0, AED_BOT + 0.3,
+                             AED_HW * 2 + 0.7, AED_HD * 2 + 0.7, 0.6))
+
+aed_body = add_box("aed_body", 0, 0, (AED_BOT + 0.6 + AED_TOP) / 2.0,
+                   AED_HW * 2, AED_HD * 2, AED_TOP - AED_BOT - 0.6)
+# Shallow recessed panel with a gabled head -- a frame for the carving, only
+# 0.35 deep, so it never reads as a window you could see through.
+panel_cut = add_box("aed_panel_cut", 0, AED_HD - 0.175, 20.1, 3.0, 0.36, 3.0)
+boolean_diff(aed_body, panel_cut)
+gable_cut = add_pediment("aed_gable_cut", 0, AED_HD - 0.175, 21.6, 1.5, 0.18, 0.8)
+boolean_diff(aed_body, gable_cut)
 built_objects.append(aed_body)
 
-built_objects.append(add_box("aed_cornice", 0, 0, 23.8, AED_HW * 2 + 0.6, AED_HD * 2 + 0.6, 0.4))
-built_objects.append(add_pediment("aed_pediment", 0, 0, 24.0, AED_HW + 0.3, AED_HD + 0.3, 1.4))
-built_objects += add_pilasters_flat("aed_pil", [-AED_HW + 0.3, AED_HW - 0.3], AED_HD, 20.6, 23.6, radius=0.26)
+# The carved figure standing in the panel: a torso and head, blocked in simply.
+built_objects.append(add_cylinder("aed_figure_body", 0, AED_HD - 0.30, 19.6, 0.42, 1.9, vertices=10))
+built_objects.append(add_cylinder("aed_figure_head", 0, AED_HD - 0.30, 20.75, 0.24, 0.42, vertices=10))
+
+built_objects += add_pilasters_flat("aed_pil", [-AED_HW + 0.35, AED_HW - 0.35],
+                                    AED_HD, AED_BOT + 0.7, AED_TOP - 0.1, radius=0.30)
+
+built_objects.append(add_box("aed_cornice", 0, 0, AED_TOP + 0.35,
+                             AED_HW * 2 + 0.9, AED_HD * 2 + 0.9, 0.7))
+for face_sign in (1, -1):
+    built_objects += add_dentil_row(f"dentilA_{face_sign}", -AED_HW, AED_HW,
+                                    face_sign * (AED_HD + 0.55), 0.30, AED_TOP - 0.32,
+                                    block_w=0.28, gap=0.28, h=0.30)
+built_objects.append(add_pediment("aed_pediment", 0, 0, AED_TOP + 0.7,
+                                  AED_HW + 0.45, AED_HD + 0.45, 1.5))
+
+# Small statues standing on the cornice corners, as in the art.
+for si, sx in enumerate((-AED_HW - 0.25, AED_HW + 0.25)):
+    built_objects.append(add_cylinder(f"aed_statue{si}", sx, AED_HD - 0.1, AED_TOP + 1.25,
+                                      0.26, 1.1, vertices=8))
 
 # --- join everything into one object ---
 bpy.ops.object.select_all(action='DESELECT')
