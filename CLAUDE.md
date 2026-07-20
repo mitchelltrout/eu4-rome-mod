@@ -72,6 +72,20 @@ the game — copy/adapt it for the next model.
 
 ### Gotchas
 
+- **Procedural texture floats are written as sRGB bytes, not linear.** When a numpy
+  array is pushed through `image.pixels.foreach_set()` → `image.save()` to an 8-bit
+  PNG, Blender does **not** apply a linear→sRGB encode — the float lands in the file
+  verbatim (`0.323` → byte `82` → `#52`). So author diffuse constants directly in
+  **sRGB display values**. Treating them as linear and "converting" darkens the
+  result by roughly a gamma, which is what made the first Porta Nigra ship a
+  near-black `#100F0E` texture from a base of `0.085`. Check with
+  `convert tex.png -resize 1x1 txt:` before encoding the DDS — one number tells you
+  whether the stone is the colour you think it is.
+- **Preview renders need `view_transform = 'Standard'`.** Blender 4.x defaults to
+  AgX, which darkens and desaturates hard enough that a self-inspection render can't
+  be trusted to judge colour against reference art (it showed correct sandstone as
+  chocolate brown). Set `scene.view_settings.view_transform = 'Standard'` and
+  `look = 'None'` so previews show the texture as authored.
 - **Material setup is exact or the exporter silently drops textures.** The Blender
   material needs a custom property `mat["shader"] = "PdxMeshStandard"`, `use_nodes =
   True`, and the material must be assigned to the mesh's face material slot (not just

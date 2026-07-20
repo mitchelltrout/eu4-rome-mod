@@ -5,9 +5,11 @@ Run headless:
   /media/mitchell/Data/tools/blender-4.5.11-linux-x64/blender --background --python gen_porta_nigra.py
 
 What this does, in order:
-  1. Builds a stylized black-gated Roman fortress mesh (central twin-arch gatehouse,
-     two flanking multi-tier round towers, crenellated parapets, short wing walls)
-     out of bmesh/bpy primitives + boolean arch cuts, joined into ONE mesh object.
+  1. Builds the gate as ONE joined mesh: a twin-arch gate storey, two arcaded
+     galleries above it, two round towers rising through all three tiers with
+     their own arched window arcades, engaged half-column pilasters between the
+     arches, plain Roman cornices, and a raised central aedicula (statue niche +
+     pediment). Arches are real cut geometry (boolean), not painted.
   2. UV-unwraps it (Smart UV Project) and flat-shades it (stylized/low-poly look).
   3. Procedurally generates diffuse/normal/specular pixel data with numpy (masonry
      block grid + per-block variation + fine grain noise -> height field -> normal
@@ -22,9 +24,25 @@ What this does, in order:
   5. Renders 4 preview PNGs (front / three-quarter / side / top) to dev_previews/.
   6. Exports the .mesh via io_pdx_mesh.
 
+Design note -- this model is matched to the great-project UI art in
+mod/two_romes/gfx/interface/great_projects/great_project_roman_porta_nigra.dds.
+Two things that art gets right and an earlier pass of this script got wrong:
+  * The Porta Nigra is an ARCADED Roman gatehouse. Its defining feature is the
+    rows of round-arched openings divided by engaged columns. It has no
+    crenellations -- merlons made the old model read as a generic medieval
+    castle, so every parapet here is a plain stepped cornice instead.
+  * The stone is grey-brown SANDSTONE, not black. "Nigra" describes the dark
+    weathering patina the sandstone picked up over centuries, not the rock. The
+    old diffuse averaged #100F0E (near-pure black); this one is calibrated to
+    the UI art's own sampled midtone (see TARGET_MEAN_SRGB) with the darkening
+    reintroduced as grime streaks and blotchy patina on top of sandstone.
+
 Axis convention: origin at the base center, +Z up, GATE FACES +Y (the arch portals'
 outward-facing normal points toward +Y -- a camera further out along +Y looking back
 in -Y sees the front facade with both arches). Task 2 needs this for map rotation.
+
+Overall height is held to ~25.4 units (the previous merlon build was ~24.8) so the
+scale=0.200000 already tuned into map/ambient_object.txt stays valid.
 
 Actual DDS encoding (DXT1/DXT1/DXT5) happens OUTSIDE this script via ImageMagick,
 converting the scratch PNGs this script writes into the final .dds files at the
@@ -99,6 +117,27 @@ def add_cylinder(name, cx, cy, cz, radius, depth, rot_x=0.0, rot_z=0.0, vertices
     return obj
 
 
+def add_pediment(name, cx, cy, cz, half_w, half_d, h):
+    """Triangular prism (gable) spanning Y, apex on +Z, sitting with its base at cz."""
+    mesh = bpy.data.meshes.new(name)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    verts = [
+        (-half_w, -half_d, 0.0), (half_w, -half_d, 0.0), (0.0, -half_d, h),
+        (-half_w, half_d, 0.0), (half_w, half_d, 0.0), (0.0, half_d, h),
+    ]
+    faces = [
+        (0, 1, 2),      # front gable
+        (5, 4, 3),      # back gable
+        (0, 3, 4, 1),   # underside
+        (1, 4, 5, 2),   # right slope
+        (2, 5, 3, 0),   # left slope
+    ]
+    mesh.from_pydata([(x + cx, y + cy, z + cz) for (x, y, z) in verts], [], faces)
+    mesh.update()
+    return obj
+
+
 def boolean_diff(target_obj, cutter_obj):
     mod = target_obj.modifiers.new(name="cut", type='BOOLEAN')
     mod.operation = 'DIFFERENCE'
@@ -109,113 +148,194 @@ def boolean_diff(target_obj, cutter_obj):
     bpy.data.objects.remove(cutter_obj, do_unlink=True)
 
 
-def add_crenellation_row(name_prefix, x0, x1, y_center, y_thick, z_top, merlon_h,
-                          merlon_w=1.0, gap_w=0.8):
-    """Row of merlons (with gaps) along X, centered within [x0,x1], sitting on top at z_top."""
-    length = x1 - x0
-    step = merlon_w + gap_w
-    n = max(1, int(length // step))
-    total_span = n * merlon_w + (n - 1) * gap_w
-    start_x = x0 + (length - total_span) / 2.0 + merlon_w / 2.0
-    objs = []
+def boolean_diff_multi(target_obj, cutters):
+    """Difference a whole batch of cutters in ONE boolean op.
+
+    Cutting ~40 arches one modifier at a time against a mesh that grows with every
+    cut is slow and gets progressively flakier; joining a batch first is a single
+    EXACT evaluation. Callers must only batch cutters that don't overlap EACH
+    OTHER (self-intersecting cutter shells are what actually destabilises EXACT),
+    which is why arch rows are cut in two passes -- all the rectangular jambs,
+    then all the semicircular heads.
+    """
+    if not cutters:
+        return
+    if len(cutters) > 1:
+        bpy.ops.object.select_all(action='DESELECT')
+        for c in cutters:
+            c.select_set(True)
+        bpy.context.view_layer.objects.active = cutters[0]
+        bpy.ops.object.join()
+        cutter = bpy.context.active_object
+    else:
+        cutter = cutters[0]
+    boolean_diff(target_obj, cutter)
+
+
+def cut_flat_arch_row(target, tag, x_centers, arch_w, z_base, z_spring, y_center, y_depth):
+    """Cut a row of round-arched openings into a wall whose faces point along Y.
+
+    z_spring is where the semicircular head springs from; the head's radius is
+    arch_w/2, so the apex lands at z_spring + arch_w/2.
+    """
+    r = arch_w / 2.0
+    jambs, heads = [], []
+    for i, cx in enumerate(x_centers):
+        # Jamb box runs a hair PAST the springline so the head cut (second pass)
+        # meets solid overlap rather than a coplanar face at exactly z_spring.
+        top = z_spring + 0.06
+        h = top - z_base
+        jambs.append(add_box(f"{tag}_jamb{i}", cx, y_center, z_base + h / 2.0, arch_w, y_depth, h))
+        heads.append(add_cylinder(f"{tag}_head{i}", cx, y_center, z_spring, r, y_depth,
+                                  rot_x=math.radians(90), vertices=16))
+    boolean_diff_multi(target, jambs)
+    boolean_diff_multi(target, heads)
+
+
+def cut_radial_arch_row(target, tag, cx, cy, radius, n, arch_w, z_base, z_spring, depth):
+    """Cut n round-arched niches evenly around a cylindrical tower.
+
+    Each niche is oriented radially: a cylinder's default +Z axis is swung to +Y
+    by rot_x=-90, then rot_z=(theta-90) turns it to (cos t, sin t, 0) -- the
+    outward radial at angle theta. The jamb box uses rot_z=theta+90 so its local
+    X (the arch width) lands tangential and its local Y runs radially inward.
+    """
+    r = arch_w / 2.0
+    jambs, heads = [], []
+    # Niches are blind, not through-cuts: a see-through tower would expose an
+    # undetailed interior back wall, and a solid silhouette reads better at map zoom.
+    mid = radius - depth / 2.0 + 0.05
     for i in range(n):
-        cx = start_x + i * step
-        obj = add_box(f"{name_prefix}_{i}", cx, y_center, z_top + merlon_h / 2.0, merlon_w, y_thick, merlon_h)
-        objs.append(obj)
+        theta = 2.0 * math.pi * i / n
+        px, py = cx + mid * math.cos(theta), cy + mid * math.sin(theta)
+        top = z_spring + 0.06
+        h = top - z_base
+        jambs.append(add_box(f"{tag}_jamb{i}", px, py, z_base + h / 2.0,
+                             arch_w, depth, h, rot_z=theta + math.pi / 2.0))
+        heads.append(add_cylinder(f"{tag}_head{i}", px, py, z_spring, r, depth,
+                                  rot_x=math.radians(-90), rot_z=theta - math.pi / 2.0,
+                                  vertices=16))
+    boolean_diff_multi(target, jambs)
+    boolean_diff_multi(target, heads)
+
+
+def add_pilasters_flat(tag, x_positions, y_face, z0, z1, radius=0.34):
+    """Engaged half-columns standing proud of a flat facade at y_face."""
+    objs = []
+    for i, px in enumerate(x_positions):
+        objs.append(add_cylinder(f"{tag}_{i}", px, y_face, (z0 + z1) / 2.0,
+                                 radius, z1 - z0, vertices=8))
     return objs
 
 
-def add_ring_crenellation(name_prefix, cx, cy, radius, z_top, merlon_h,
-                           n=16, keep_every=2, merlon_w=None, thick=0.9):
-    """Ring of merlons around a circular tower top."""
+def add_pilasters_radial(tag, cx, cy, radius, n, z0, z1, offset=0.5, col_r=0.30):
+    """Engaged half-columns around a tower, offset half a bay off the arch angles."""
     objs = []
-    if merlon_w is None:
-        merlon_w = (2 * math.pi * radius / n) * 0.62
     for i in range(n):
-        if i % keep_every != 0:
-            continue
-        ang = 2 * math.pi * i / n
-        px = cx + radius * math.cos(ang)
-        py = cy + radius * math.sin(ang)
-        # local X = radial thickness, local Y = tangential width, then rotate by ang
-        obj = add_box(f"{name_prefix}_{i}", px, py, z_top + merlon_h / 2.0, thick, merlon_w, merlon_h, rot_z=ang)
-        objs.append(obj)
+        theta = 2.0 * math.pi * (i + offset) / n
+        px, py = cx + radius * math.cos(theta), cy + radius * math.sin(theta)
+        objs.append(add_cylinder(f"{tag}_{i}", px, py, (z0 + z1) / 2.0,
+                                 col_r, z1 - z0, vertices=8))
     return objs
 
 
 # ---------------------------------------------------------------------------
-# Build the fortress
+# Build the gate
 # ---------------------------------------------------------------------------
 
 built_objects = []
 
-# --- central gatehouse: lower block with twin round-arched portals ---
-GH_HW = 6.0          # gatehouse half-width (X)
-GH_DEPTH_HALF = 3.0  # gatehouse half-depth (Y)
-PORTAL_W = 3.0
-PORTAL_CX = 2.4      # portal centers at +-PORTAL_CX
-PORTAL_WALL_TOP = 8.5
-PORTAL_R = PORTAL_W / 2.0
-GH_LOWER_TOP = 12.0
+# Storey bands (Z). One continuous facade: twin-arch gate storey at the bottom,
+# two arcaded galleries above, towers rising through all of it. Every roofline is
+# a plain stepped cornice -- no merlons (see the design note in the module docstring).
+Z_GATE_TOP = 9.0
+Z_G1_BOT, Z_G1_TOP = 9.5, 14.2
+Z_G2_BOT, Z_G2_TOP = 14.7, 19.4
+Z_ROOF = 20.0
 
-gatehouse_lower = add_box("gatehouse_lower", 0, 0, GH_LOWER_TOP / 2.0, GH_HW * 2, GH_DEPTH_HALF * 2, GH_LOWER_TOP)
+GH_HW = 10.0         # central block half-width (X)
+GH_DH = 3.0          # central block half-depth (Y)
 
-cutter_len = GH_DEPTH_HALF * 2 + 6.0
-for sign in (-1, 1):
-    px = sign * PORTAL_CX
-    box_cutter = add_box(f"portal_box_cut_{sign}", px, 0, PORTAL_WALL_TOP / 2.0, PORTAL_W, cutter_len, PORTAL_WALL_TOP)
-    boolean_diff(gatehouse_lower, box_cutter)
-    arch_cutter = add_cylinder(f"portal_arch_cut_{sign}", px, 0, PORTAL_WALL_TOP, PORTAL_R, cutter_len,
-                                rot_x=math.radians(90), vertices=20)
-    boolean_diff(gatehouse_lower, arch_cutter)
+# --- gate storey with the twin round-arched portals ---
+PORTAL_W = 3.2
+PORTAL_CX = 2.6      # portal centers at +-PORTAL_CX
+PORTAL_SPRING = 5.6  # apex lands at 5.6 + 1.6 = 7.2
 
-built_objects.append(gatehouse_lower)
+gate_storey = add_box("gate_storey", 0, 0, Z_GATE_TOP / 2.0, GH_HW * 2, GH_DH * 2, Z_GATE_TOP)
+cut_flat_arch_row(gate_storey, "portal", [-PORTAL_CX, PORTAL_CX], PORTAL_W,
+                  0.0, PORTAL_SPRING, 0.0, GH_DH * 2 + 6.0)
+built_objects.append(gate_storey)
 
-# --- cornice ledge between lower block and upper attic ---
-GH_UPPER_HW = 5.0
-cornice = add_box("gatehouse_cornice", 0, 0, GH_LOWER_TOP + 0.2, GH_UPPER_HW * 2 + 0.6, GH_DEPTH_HALF * 2 + 0.4, 0.4)
-built_objects.append(cornice)
+# --- arcaded galleries ---
+# Six bays, so x=0 is a pier rather than a void -- the aedicula lands on solid stone.
+ARCADE_X = [-8.0, -4.8, -1.6, 1.6, 4.8, 8.0]
+ARCADE_W = 1.9
+# Outermost piers sit at +-9.4, not +-9.6: with a 0.34 column radius that keeps
+# them clear of the tower tier-2 inner edge at 9.8 instead of half-buried in it.
+PIER_X = [-9.4, -6.4, -3.2, 0.0, 3.2, 6.4, 9.4]
+NICHE_DEPTH = 2.0    # blind niches cut from each face; 6.0-deep block keeps a 2.0 core
 
-# --- gatehouse upper attic block ---
-GH_UPPER_TOP = 17.0
-gatehouse_upper = add_box("gatehouse_upper", 0, 0, (GH_LOWER_TOP + 0.4 + GH_UPPER_TOP) / 2.0,
-                           GH_UPPER_HW * 2, GH_DEPTH_HALF * 2 - 0.6, GH_UPPER_TOP - GH_LOWER_TOP - 0.4)
-built_objects.append(gatehouse_upper)
+for gtag, (zb, zt) in (("g1", (Z_G1_BOT, Z_G1_TOP)), ("g2", (Z_G2_BOT, Z_G2_TOP))):
+    gallery = add_box(f"gallery_{gtag}", 0, 0, (zb + zt) / 2.0, GH_HW * 2, GH_DH * 2, zt - zb)
+    spring = zb + 2.7
+    for face_sign in (1, -1):
+        y_face = face_sign * (GH_DH - NICHE_DEPTH / 2.0 + 0.05)
+        cut_flat_arch_row(gallery, f"{gtag}_arc{face_sign}", ARCADE_X, ARCADE_W,
+                          zb + 0.4, spring, y_face, NICHE_DEPTH)
+    built_objects.append(gallery)
+    # Pilasters only on the +Y (gate-facing) side -- the back is never the hero angle.
+    built_objects += add_pilasters_flat(f"{gtag}_pil", PIER_X, GH_DH, zb + 0.2, zt - 0.2)
 
-# --- gatehouse parapet crenellation ---
-built_objects += add_crenellation_row("gh_cren", -GH_UPPER_HW, GH_UPPER_HW, 0.0, GH_DEPTH_HALF * 2 - 0.6,
-                                       GH_UPPER_TOP, 1.6, merlon_w=1.1, gap_w=0.8)
+# --- cornices between and above the storeys ---
+for ctag, cz, ch in (("c1", Z_GATE_TOP, Z_G1_BOT - Z_GATE_TOP),
+                     ("c2", Z_G1_TOP, Z_G2_BOT - Z_G1_TOP),
+                     ("c3", Z_G2_TOP, Z_ROOF - Z_G2_TOP)):
+    built_objects.append(add_box(f"cornice_{ctag}", 0, 0, cz + ch / 2.0,
+                                 GH_HW * 2 + 0.7, GH_DH * 2 + 0.7, ch))
 
 # --- flanking towers ---
 TOWER_X = 13.0
-TOWER_R1 = 3.2
-TOWER_TIER1_TOP = 15.0
-TOWER_R2 = 2.6
-TOWER_TIER2_TOP = 23.0
+TOWER_TIERS = [
+    # (z0,      z1,       radius, arcade?)
+    (0.0,      Z_GATE_TOP, 3.40, False),
+    (Z_G1_BOT, Z_G1_TOP,   3.20, True),
+    (Z_G2_BOT, 20.6,       3.05, True),
+]
+TOWER_RINGS = [
+    # (z0,       z1,       radius)
+    (Z_GATE_TOP, Z_G1_BOT, 3.60),
+    (Z_G1_TOP,   Z_G2_BOT, 3.40),
+    (20.6,       21.4,     3.25),
+]
+TOWER_ARCH_N = 8
 
 for sign in (-1, 1):
     tx = sign * TOWER_X
-    t1 = add_cylinder(f"tower_tier1_{sign}", tx, 0, TOWER_TIER1_TOP / 2.0, TOWER_R1, TOWER_TIER1_TOP, vertices=20)
-    built_objects.append(t1)
-    t2 = add_cylinder(f"tower_tier2_{sign}", tx, 0, (TOWER_TIER1_TOP + TOWER_TIER2_TOP) / 2.0, TOWER_R2,
-                       TOWER_TIER2_TOP - TOWER_TIER1_TOP, vertices=20)
-    built_objects.append(t2)
-    built_objects += add_ring_crenellation(f"tower_cren_{sign}", tx, 0, TOWER_R2, TOWER_TIER2_TOP, 1.8,
-                                            n=16, keep_every=2, thick=0.9)
+    for ti, (z0, z1, rad, arcaded) in enumerate(TOWER_TIERS):
+        tier = add_cylinder(f"tower{sign}_t{ti}", tx, 0, (z0 + z1) / 2.0, rad, z1 - z0, vertices=24)
+        if arcaded:
+            cut_radial_arch_row(tier, f"tw{sign}_a{ti}", tx, 0.0, rad, TOWER_ARCH_N,
+                                1.5, z0 + 0.4, z0 + 2.7, 1.2)
+            built_objects += add_pilasters_radial(f"tw{sign}_p{ti}", tx, 0.0, rad,
+                                                  TOWER_ARCH_N, z0 + 0.2, z1 - 0.2)
+        built_objects.append(tier)
+    for ri, (z0, z1, rad) in enumerate(TOWER_RINGS):
+        built_objects.append(add_cylinder(f"tower{sign}_ring{ri}", tx, 0, (z0 + z1) / 2.0,
+                                          rad, z1 - z0, vertices=24))
 
-# --- short wing walls connecting gatehouse to towers ---
-WW_TOP = 8.0
-WW_Y_HALF = 0.8
-for sign in (-1, 1):
-    x0 = sign * GH_HW
-    x1 = sign * (TOWER_X - TOWER_R1)
-    lo, hi = (x0, x1) if x0 < x1 else (x1, x0)
-    cx = (lo + hi) / 2.0
-    width = hi - lo
-    wall = add_box(f"wing_wall_{sign}", cx, 0, WW_TOP / 2.0, width, WW_Y_HALF * 2, WW_TOP)
-    built_objects.append(wall)
-    built_objects += add_crenellation_row(f"ww_cren_{sign}", lo, hi, 0.0, WW_Y_HALF * 2, WW_TOP, 1.4,
-                                           merlon_w=0.9, gap_w=0.7)
+# --- central aedicula: plinth, niche body, cornice, pediment ---
+AED_HW, AED_HD = 2.6, 2.2
+built_objects.append(add_box("aed_plinth", 0, 0, 20.3, AED_HW * 2 + 0.5, AED_HD * 2 + 0.5, 0.6))
+
+aed_body = add_box("aed_body", 0, 0, 22.1, AED_HW * 2, AED_HD * 2, 3.0)
+# Statue niche: blind arched recess in the +Y face only.
+cut_flat_arch_row(aed_body, "aed_niche", [0.0], 1.5, 20.9, 22.5,
+                  AED_HD - 0.45, 0.9)
+built_objects.append(aed_body)
+
+built_objects.append(add_box("aed_cornice", 0, 0, 23.8, AED_HW * 2 + 0.6, AED_HD * 2 + 0.6, 0.4))
+built_objects.append(add_pediment("aed_pediment", 0, 0, 24.0, AED_HW + 0.3, AED_HD + 0.3, 1.4))
+built_objects += add_pilasters_flat("aed_pil", [-AED_HW + 0.3, AED_HW - 0.3], AED_HD, 20.6, 23.6, radius=0.26)
 
 # --- join everything into one object ---
 bpy.ops.object.select_all(action='DESELECT')
@@ -270,6 +390,19 @@ bpy.ops.object.mode_set(mode='OBJECT')
 # Procedural textures (numpy) -- masonry block grid -> diffuse / normal / spec
 # ---------------------------------------------------------------------------
 
+# Midtone sampled straight out of the great-project UI art (#9A8B7A). The diffuse
+# is rescaled to hit exactly this mean below, so the on-map stone and the panel
+# portrait agree on what colour the Porta Nigra is.
+#
+# These are sRGB DISPLAY values and every colour constant below is in the same
+# space, because save_and_reload_image() writes the float array through to the
+# 8-bit PNG verbatim -- Blender does NOT linear->sRGB encode on save here, so
+# whatever we set is literally the byte that lands in the file (and then in the
+# DDS). Treating these as linear and converting is what made an earlier pass ship
+# a near-black texture: base 0.085 came out as #0F, not the intended stone.
+TARGET_MEAN_SRGB = np.array([0.604, 0.545, 0.478])
+
+
 def hash01(x):
     """Cheap deterministic pseudo-random in [0,1) from an integer/float array."""
     v = np.sin(x * 12.9898 + 78.233) * 43758.5453
@@ -288,11 +421,16 @@ def box_blur(a, radius=1, iterations=2):
     return a
 
 
+def norm01(a):
+    return (a - a.min()) / (a.max() - a.min() + 1e-6)
+
+
 def generate_textures(size=TEX_SIZE):
     W = H = size
     xs = np.arange(W)
     ys = np.arange(H)
     X, Y = np.meshgrid(xs, ys)
+    rng = np.random.default_rng(1337)
 
     block_w, block_h = 96, 48
     row = (Y // block_h).astype(np.int64)
@@ -309,23 +447,46 @@ def generate_textures(size=TEX_SIZE):
     block_id = row.astype(np.float64) * 977.0 + ((X + offset) // block_w).astype(np.float64) * 131.0
     block_var = hash01(block_id)  # per-block pseudo-random 0..1
 
-    fine_noise = np.random.default_rng(1337).random((H, W))
-    fine_noise = box_blur(fine_noise, radius=1, iterations=2)
+    fine_noise = box_blur(rng.random((H, W)), radius=1, iterations=2)
 
     # height field used for both diffuse shading cue and normal-map gradient
     height = 1.0 - groove * 0.65
     height = height + (block_var - 0.5) * 0.10
     height = box_blur(height, radius=1, iterations=1)
 
-    # ---- diffuse: dark weathered/blackened stone ----
-    base_rgb = np.array([0.085, 0.078, 0.072])  # blackened charcoal-brown baseline
-    lightness = 0.55 + 0.35 * (height - height.min()) / (height.max() - height.min() + 1e-6)
+    # ---- weathering: blotchy patina + vertical grime streaks ----
+    # Smart UV Project gives no coherent world-space layout, so "dark towards the
+    # top of the building" isn't expressible here. Instead the darkening that
+    # earns the name Nigra is baked as UV-space patina blotches and downward
+    # streaks, which read as weathering under any unwrap.
+    patina = norm01(box_blur(rng.random((H, W)), radius=3, iterations=4))
+    streak = np.repeat(rng.random((1, W)), H, axis=0)
+    streak = norm01(box_blur(streak, radius=2, iterations=2))
+    # Weighted towards the blotches: an even patina/streak mix banded the towers
+    # with obvious vertical stripes once it was on the model.
+    grime = np.clip(0.65 * patina + 0.35 * streak, 0.0, 1.0) ** 1.6
+
+    # ---- diffuse: warm sandstone, darkened by grime ----
+    base_rgb = np.array([0.72, 0.645, 0.560])  # sRGB sandstone; exact mean set below
+    lightness = 0.55 + 0.35 * norm01(height)
     lightness += 0.20 * (block_var - 0.5)
     lightness += 0.10 * (fine_noise - 0.5)
     lightness = np.clip(lightness, 0.12, 1.05)
     diffuse_rgb = base_rgb[None, None, :] * lightness[..., None]
     diffuse_rgb *= (1.0 - groove * 0.35)[..., None]  # darker mortar grooves
+
+    soot = np.array([0.290, 0.267, 0.235])  # dark warm grey, ~#4A443C
+    grime_amt = (0.45 * grime)[..., None]
+    diffuse_rgb = diffuse_rgb * (1.0 - grime_amt) + soot[None, None, :] * grime_amt
+
+    # Rescale so the mean lands exactly on the UI art's midtone. Doing this after
+    # every darkening term means grime strength can be retuned without also having
+    # to re-derive base_rgb to keep the overall colour on target.
+    cur_mean = diffuse_rgb.reshape(-1, 3).mean(axis=0)
+    diffuse_rgb *= (TARGET_MEAN_SRGB / np.maximum(cur_mean, 1e-6))[None, None, :]
     diffuse_rgb = np.clip(diffuse_rgb, 0.0, 1.0)
+    print("DIFFUSE-MEAN srgb=", diffuse_rgb.reshape(-1, 3).mean(axis=0),
+          " target=", TARGET_MEAN_SRGB)
     diffuse_rgba = np.dstack([diffuse_rgb, np.ones((H, W))])
 
     # ---- normal map: Sobel-style gradient of the height field ----
@@ -341,7 +502,8 @@ def generate_textures(size=TEX_SIZE):
     # ---- specular: low gloss, alpha channel = shininess (PDX convention) ----
     spec_tint = 0.055 + 0.02 * (block_var - 0.5)[..., None]
     spec_rgb = np.repeat(np.clip(spec_tint, 0.02, 0.12), 3, axis=2)
-    shininess = 0.22 + 0.10 * (1.0 - groove) + 0.05 * (block_var - 0.5)
+    # Grimy stone is matte, so shininess drops wherever the patina is heaviest.
+    shininess = 0.22 + 0.10 * (1.0 - groove) + 0.05 * (block_var - 0.5) - 0.12 * grime
     shininess = np.clip(shininess, 0.05, 0.45)
     spec_rgba = np.dstack([spec_rgb, shininess])
 
@@ -438,6 +600,12 @@ scene.render.resolution_x = 960
 scene.render.resolution_y = 720
 scene.render.image_settings.file_format = 'PNG'
 scene.render.film_transparent = False
+# Blender 4.x defaults to the AgX view transform, which darkens and desaturates
+# hard enough that these previews can't be trusted to judge stone colour against
+# the UI art (it read the sandstone diffuse as chocolate brown). Standard shows
+# the texture as authored, which is the point of a self-inspection render.
+scene.view_settings.view_transform = 'Standard'
+scene.view_settings.look = 'None'
 
 world = bpy.data.worlds.new("preview_world")
 world.use_nodes = True
