@@ -3,3 +3,5 @@ mod/two_romes/gfx/flags/*.tga
 dist/
 art/candidates/
 scripts/__pycache__/
+
+.dashboard/board.json
