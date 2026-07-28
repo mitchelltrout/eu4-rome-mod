@@ -5,3 +5,5 @@ art/candidates/
 scripts/__pycache__/
 
 .dashboard/board.json
+
+docs/superpowers/plans/
