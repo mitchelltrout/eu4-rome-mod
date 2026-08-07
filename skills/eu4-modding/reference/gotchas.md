@@ -58,4 +58,90 @@ fetch — this is why the wiki looks "unusable." Two side doors work:
 
 `scripts/wiki-read.py "Page title"` does cache → direct → Wayback automatically
 and returns readable text. Use it instead of WebFetch/`ctx_fetch_and_index`.
-Check: `python3 skills/eu4-modding/scripts/wiki-read.py "Government reform" | head`.
+Check: `python3 skills/eu4-modding/scripts/wiki-read.py "Government reform" | head`
+
+## 10. `history/` files are REPLACED wholesale, not merged
+A mod file in `history/countries/` **replaces** the vanilla file of the same name
+entirely. A minimal override containing only your addition silently deletes that
+country's government, culture, capital, tech group and entire monarch history —
+with no error. Copy the vanilla file verbatim and add your line.
+Matching is by exact filename, including spaces and the hyphen (`PAP - Papal.txt`);
+a near-miss silently does nothing.
+Check: `ls "$GAME/history/countries/" | grep -E '^(PAP|KNI)'`
+
+## 11. `change_country_flag` is non-functional — flags can't change mid-campaign
+It appears exactly once in the whole game, commented out, and in no patchnote.
+A tag's flag is fixed for the campaign. If a formable needs a new look, ship a
+redesigned flag for the base tag from game start.
+Check: `grep -ran "change_country_flag" "$GAME" | head`  (one hit, `#`-commented)
+
+## 12. There is no `add_government_mechanic` effect
+A government mechanic exists **only** while a reform granting it is held, via
+`government_abilities = { <mechanic> }` inside the reform. There is no effect to
+grant one directly. Consequences: if the holder can swap that reform away, the
+mechanic and everything on it vanish. Either lock the reform
+(`lock_level_when_selected = yes`) or keep gameplay off the mechanic.
+Check: `grep -raho "add_government_mechanic\|has_government_mechanic" "$GAME/common" | sort | uniq -c`
+(205 trigger uses under `common/`, zero adders anywhere)
+
+## 13. `government_mechanics` parse BEFORE `scripted_triggers`
+A scripted trigger used in a mechanic's `available` block is "Unknown trigger type"
+in error.log and the mechanic silently fails. **Inline the flag checks** there.
+Check: `grep -a -A6 "available = {" "$GAME/common/government_mechanics/00_cossacks.txt"`
+
+## 14. Reforms: per-key override works, and one key can span government types
+Redefining a vanilla reform key in a **custom-named** file in
+`common/government_reforms/` overrides it — published Workshop mods rely on this
+(`rce_government_reforms_replace.txt`, `et_government_reforms.txt`, `VEF_reforms.txt`).
+No whole-file shadow needed. But **registering a NEW reform** does require shadowing
+`common/governments/00_governments.txt` whole to list its key in a tier.
+One key may be listed in several government types' tiers, so a reform can follow a
+country through `change_government`.
+Check: `grep -raoE "^\t{4}[a-z_]+$" "$GAME/common/governments/00_governments.txt" | sort | uniq -c | sort -rn | head`
+(keys appearing 4× span four government types)
+
+## 15. `fixed_rank` on a reform pins the country's rank
+`monastic_order_reform` carries `fixed_rank = 1`, holding its owner at Duchy
+regardless of formations. Omit `fixed_rank` if the country must be able to rank up.
+Check: `grep -a -A20 "^monastic_order_reform" "$GAME/common/government_reforms/03_government_reforms_theocracies.txt" | grep fixed_rank`
+
+## 16. Editing a vanilla-derived file with text tools corrupts Win-1252 bytes
+Vanilla files contain single-byte cp1252 accents in ruler names. Round-tripping one
+through a UTF-8 text editor turns each into a multi-byte replacement sequence — a
+silent content change that shows up as extra diff lines. Patch such files at the byte
+level, and always `diff` against vanilla afterwards to confirm only intended lines moved.
+Check: `diff <(iconv -f WINDOWS-1252 -t UTF-8 "$GAME/history/countries/KNI - The Knights.txt") <(iconv -f WINDOWS-1252 -t UTF-8 "<mod>/history/countries/KNI - The Knights.txt")`
+
+## 17. Espionage actions are hardcoded — there is no `common/spy_actions/`
+You cannot add a spy action. Use a **decision** gated on
+`has_spy_network_in = { who = X value = N }`, a real trigger vanilla missions use.
+Check: `ls "$GAME/common" | grep -i spy`  (empty) then
+`grep -ral "has_spy_network_in" "$GAME/missions" | head`
+
+## 18. Localisation values may contain unescaped double quotes
+A value runs from the first quote to the **last** quote on the line, with an optional
+trailing `#comment`. Embedded literal `"` are legal and vanilla never escapes them
+(246 such lines). Any validator asserting "exactly two quotes" will reject real content.
+Check: `grep -ahc '\\"' "$GAME/localisation/"*_l_english.yml | paste -sd+ | bc`  (→ 0)
+
+## 19. What actually needs a localisation key
+- **Missions and decisions**: `<key>_title` and `<key>_desc`, never a bare `<key>` —
+  and only at brace **depth exactly 1**. Depth 0 is the series/`country_decisions`
+  wrapper; depth ≥2 is content such as a parameterised scripted-effect invocation.
+- **`scripted_effects/`, `scripted_triggers/`, `on_actions/`**: never localised.
+- **`government_mechanics/`**: mixed — the wrapper uses `ability_<key>`, but nested
+  `powers = { x_power = {...} }` leaves ARE bare-localised.
+Check: `grep -a -B2 "_title\|_desc" "$GAME/missions/00_Generic_missions.txt" | head`
+
+## 20. `check_variable` means "at least N"
+`check_variable = { which = X value = N }` is `>=`. Tier ladders must therefore test
+the **highest** threshold first — ascending `if`/`else_if` makes a high score match
+the lowest tier and never reach the top.
+Check: `python3 skills/eu4-modding/scripts/wiki-read.py "Triggers" | grep -i -A1 check_variable`
+
+## 21. Tag changes break the Catholic papacy
+`papacy_reform` is gated `potential = { tag = PAP }`, and `common/religions/00_religion.txt`
+hardcodes `papal_tag = PAP` / `seat_of_papacy = 118`. If PAP stops existing, the papacy
+points at a dead tag. Papal formables must use `override_country_name` + a reform, the
+way vanilla's Kingdom of God does — never `change_tag`.
+Check: `grep -a -A4 "papacy = {" "$GAME/common/religions/00_religion.txt" | head`.
