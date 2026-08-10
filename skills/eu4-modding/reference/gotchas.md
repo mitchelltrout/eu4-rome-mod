@@ -145,3 +145,65 @@ hardcodes `papal_tag = PAP` / `seat_of_papacy = 118`. If PAP stops existing, the
 points at a dead tag. Papal formables must use `override_country_name` + a reform, the
 way vanilla's Kingdom of God does — never `change_tag`.
 Check: `grep -a -A4 "papacy = {" "$GAME/common/religions/00_religion.txt" | head`.
+## 22. Mission slots cap at 5 — grow columns, don't add slots
+A country's mission tree has **five** slots. No vanilla file uses slot 6+, and a
+country series claims a numbered slot (overriding the generic series that would
+otherwise fill it). To add a branch to a tree that already fills all five, **extend
+an existing column downward** — vanilla positions run to 23, so there is plenty of
+room. Per-key override the vanilla series (gotcha 23), reproduce its missions
+verbatim, and append yours at higher `position` values.
+Check: `grep -raho "slot = [0-9]*" "$GAME/missions" | sort -u`  (→ 1–5 only)
+and `grep -raho "position = [0-9]*" "$GAME/missions" | grep -oE '[0-9]+' | sort -n | tail -1`
+
+## 23. Per-key override works for ideas and mission series too, not just reforms
+Redefining a vanilla key in a **custom-named** file overrides it, for
+`common/ideas/` and `missions/` exactly as for `common/government_reforms/`
+(gotcha 14). This is how you extend a vanilla mission tree without shadowing a
+vanilla file path. Reproduce the whole series/idea-set verbatim and add your keys —
+you are replacing the definition, not merging into it. Preserve `has_dlc` gates and
+every existing `position`, or you silently break the tree for players without the DLC.
+Check (published mods relying on it):
+`find "$WORKSHOP/236850" -path "*common/ideas/*" -name "*country_ideas*" | head`
+(`VEF_country_ideas.txt`, `et_country_ideas.txt` redefine vanilla `XXX_ideas`;
+`VEF_Bavaria_Missions.txt` redefines `bavarian_missions_main`)
+
+## 24. A later definition of the same key WINS — including inside one file
+This is the mechanism behind gotchas 14 and 23, and it cuts both ways. Paradox
+resolves a duplicated key by taking the **last** occurrence. So an accidental second
+`papal_tag = PAP` further down a block silently overrides the first, and a validator
+that only checks a required string is *present* will not notice. **Assert occurrence
+counts, not presence,** when guarding a whole-file override.
+Check: the same evidence as gotcha 14 — per-key override working at all *is* this
+rule operating at file scope.
+
+## 25. Area and region NAMES routinely lie — read their province lists
+Never infer geography from an area/region name. Confirmed traps:
+- `algiers_area` is inland **Tlemcen/Oudja/Mers el Kebir** — the city of Algiers
+  (province 338, Al-Djazair) lives in `barbary_coast_area`.
+- `niger_region` is the inland **Sahel** (Hausa, Adamawa, Lower Niger) — the West
+  African coast is `guinea_region`.
+A wrong area in a mission trigger makes it **uncompletable with no error at all**;
+it simply never turns green.
+Check: `awk '/^algiers_area = \{/,/^\}/' "$GAME/map/area.txt"`
+
+## 26. Province FILENAMES can be stale — trust file contents only
+`history/provinces/1901 - Lake Volta.txt` actually contains Mpangu, `owner = KON`,
+`culture = kongolese`. The filename was never updated. Verify a province by reading
+its file, never by matching its name. Related parser trap: area definitions may
+contain a `color = { r g b }` block, and a naive "collect the integers" parser will
+happily treat those three RGB values as province IDs.
+Check: `head -8 "$GAME/history/provinces/1901 - Lake Volta.txt"`
+
+## 27. Modifier value ceilings are context-dependent — anchor to the right context
+The same modifier key has different vanilla maxima depending on where it sits, so
+"the vanilla maximum" is meaningless without saying maximum *of what*. `siege_ability`:
+| Context | Vanilla max |
+| --- | --- |
+| plain named idea in a country idea set | **0.10** |
+| an idea set's `bonus` (ambition) field | 0.15 |
+| an idea *group* finisher | 0.20 |
+| a mission-granted country modifier | 0.20 (0.15 common) |
+Anchor a value to a vanilla example **in the same context**, or the number will look
+justified and still be out of band.
+Check: `grep -a -B40 "siege_ability" "$GAME/common/ideas/00_country_ideas.txt" | grep -aE "^[A-Z]{3}_ideas|bonus = \{|siege_ability"`
+
