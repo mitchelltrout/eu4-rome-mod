@@ -17,6 +17,20 @@ Steam locations, and searches with `-a` (base files are Windows-1252, so plain
 scripts/eu4-grep.sh [-z] PATTERN      # -z also searches DLC zips (dlc/*/*.zip)
 ```
 
+## Research BEFORE you plan, not before you implement
+The loop below is not just for writing script — **run step 1 before you write a
+plan, a spec section, or a design decision about a mechanic.** Assumptions baked
+into a plan get discovered by an implementer three tasks later, and re-planning
+costs far more than reading one wiki page. Real cases from this project:
+- Designed a mission tree around "slots 6 and 7" — slots cap at 5. Whole section void.
+- Wrote "no AI weighting exists for the Council of Trent, so it's impossible" —
+  wrong question. The wiki says each nation picks its own position, and the *curia
+  controller* picks the concessions, which apply to all Catholics permanently.
+- Concluded Winged Hussars weren't moddable from one grep for the wrong key.
+
+If you are about to write "we can/can't do X" about a game system and you have not
+read its wiki page this session, you are guessing. Read it first.
+
 ## The loop — for every mechanic
 1. **Discover.** Check `reference/mechanics-index.md` for the system and whether
    it's possible. Read the wiki page it names with `scripts/wiki-read.py "Page"`
