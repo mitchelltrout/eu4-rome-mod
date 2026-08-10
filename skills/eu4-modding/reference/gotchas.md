@@ -42,9 +42,19 @@ To change vanilla text, put the key in `<mod>/localisation/replace/`; a plain
 `<mod>/localisation/` file with a duplicate key can lose the load-order race.
 Check: `ls "$GAME/localisation" | grep -c english` (pattern `*_l_english.yml`).
 
-## 8. Verify tokens against base files before trusting them
+## 8. Verify tokens against base files — and never declare absence from one search
 Before using any script key, confirm it exists in the base install:
 `eu4-grep.sh 'the_token' | head`. If vanilla never uses it, it's likely wrong.
+
+**The harder half: proving something does NOT exist.** A single negative grep is not
+evidence of absence, and getting this wrong has cost real time twice:
+- "Winged Hussars aren't moddable" — false. The search was for the wrong mechanism
+  (`allowed_*_fraction`); the real keys are `can_recruit_hussars` / `amount_of_hussars`.
+  A negative result means *your search was wrong* at least as often as it means the
+  thing is missing.
+- Before concluding a feature is absent, search **DLC zips too** (`eu4-grep.sh -z`),
+  search for the *concept* under other plausible key names, and check `defines.lua`.
+Say which of those you did. "I grepped and found nothing" is not a finding.
 
 ## 9. The wiki is Cloudflare-protected — read it via `wiki-read.py`, not WebFetch
 `https://eu4.paradoxwikis.com/<Page>` (the pretty HTML) is behind a Cloudflare
@@ -176,23 +186,37 @@ counts, not presence,** when guarding a whole-file override.
 Check: the same evidence as gotcha 14 — per-key override working at all *is* this
 rule operating at file scope.
 
-## 25. Area and region NAMES routinely lie — read their province lists
-Never infer geography from an area/region name. Confirmed traps:
-- `algiers_area` is inland **Tlemcen/Oudja/Mers el Kebir** — the city of Algiers
-  (province 338, Al-Djazair) lives in `barbary_coast_area`.
-- `niger_region` is the inland **Sahel** (Hausa, Adamawa, Lower Niger) — the West
-  African coast is `guinea_region`.
-A wrong area in a mission trigger makes it **uncompletable with no error at all**;
-it simply never turns green.
-Check: `awk '/^algiers_area = \{/,/^\}/' "$GAME/map/area.txt"`
+## 25. Area and region names can be misleading — read their province lists
+Never infer geography from an area/region name. This is not a stale-key artefact: the
+misleading name is the **displayed** name too. Confirmed traps:
+- `algiers_area` displays in game as **"Algiers"** and contains province 336 (Tlemcen),
+  337 and 4562. The actual city of Algiers is province **338**, which sits in
+  `barbary_coast_area` ("Barbary Coast").
+- `niger_region` displays as **"Niger"** but holds the inland Sahel (Hausa, Adamawa,
+  Lower Niger). The West African coast is `guinea_region`.
+A wrong area in a mission trigger makes it **uncompletable with no error at all** — it
+simply never turns green.
+Ruled out as an explanation: DLC ships **no** `map/` entries at all, and `algiers_area`
+is defined in exactly one place. There is no newer definition hiding in a DLC zip.
+Check: `awk '/^algiers_area = \{/,/^\}/' "$GAME/map/area.txt"` then
+`grep -ah "^ *algiers_area:" "$GAME/localisation/"*_l_english.yml`
 
-## 26. Province FILENAMES can be stale — trust file contents only
-`history/provinces/1901 - Lake Volta.txt` actually contains Mpangu, `owner = KON`,
-`culture = kongolese`. The filename was never updated. Verify a province by reading
-its file, never by matching its name. Related parser trap: area definitions may
-contain a `color = { r g b }` block, and a naive "collect the integers" parser will
-happily treat those three RGB values as province IDs.
-Check: `head -8 "$GAME/history/provinces/1901 - Lake Volta.txt"`
+## 26. A province has THREE independent names — only the localisation is authoritative
+The filename, the `#` comment inside the file, and the `PROV<id>` localisation key can
+all differ, and the **localisation is what the player sees**. Verify a province by its
+id and its file contents, never by its filename.
+
+| id | filename | displays as |
+| --- | --- | --- |
+| 1901 | `1901 - Lake Volta.txt` | **Mpangu** (owner KON, kongolese) |
+| 338 | `338 - Al-Djazair.txt` | **Mitidja** (this is the city of Algiers) |
+
+Ruled out as an explanation: DLC ships no `history/provinces/` entries and no
+localisation override for these, and each province has exactly one history file.
+Related parser trap: area definitions may contain a `color = { r g b }` block, and a
+naive "collect the integers" parser will treat those three RGB values as province ids.
+Check: `ls "$GAME/history/provinces/" | grep -E "^(1901|338)[ -]"` then
+`grep -ah "^ *PROV1901:\|^ *PROV338:" "$GAME/localisation/"*_l_english.yml`
 
 ## 27. Modifier value ceilings are context-dependent — anchor to the right context
 The same modifier key has different vanilla maxima depending on where it sits, so
