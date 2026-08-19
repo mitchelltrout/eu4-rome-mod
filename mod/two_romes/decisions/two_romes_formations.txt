@@ -3,7 +3,7 @@ country_decisions = {
 	form_britannia = {
 		major = yes
 		potential = {
-			tag = MAX
+			tag = MXC
 			NOT = { exists = BTA }
 		}
 		allow = {

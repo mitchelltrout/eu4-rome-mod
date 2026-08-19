@@ -2,7 +2,7 @@
 #
 # build-flags.sh - deterministically build all 12 new-tag flags as EU4 TGAs.
 #
-#   Roman tags (MAX/BTA/RMW red, BAT/GEA/RME purple): coloured field + the gold
+#   Roman tags (MXC/BTA/RMW red, BAT/GEA/RME purple): coloured field + the gold
 #     aquila emblem (art/aquila_emblem.png, from gen-flags-comfyui.py) composited
 #     on, with tier ornament (border / +laurel / +rays+crown). If the emblem is
 #     missing, the field + ornament are still built (re-run after adding it).
@@ -83,7 +83,7 @@ if [ -f "$EMBLEM" ]; then
 else
 	echo "  (art/aquila_emblem.png missing - building fields+ornaments only; re-run after adding it)"
 fi
-roman MAX "176,48,42"  duchy
+roman MXC "176,48,42"  duchy
 roman BTA "150,34,34"  kingdom
 roman RMW "122,26,30"  empire
 roman BAT "138,74,160" duchy
@@ -119,7 +119,7 @@ convert -size ${S}x${S} "xc:$AZURE" -fill "$GOLD" -stroke none \
 	"$TMP/ANG.png"; tga "$TMP/ANG.png" ANG
 
 echo "== montage =="
-montage "$FLAGS"/{MAX,BTA,RMW,BAT,GEA,RME,YRK,LNC,MRC,NBR,WSX,ANG}.tga \
+montage "$FLAGS"/{MXC,BTA,RMW,BAT,GEA,RME,YRK,LNC,MRC,NBR,WSX,ANG}.tga \
 	-tile 6x2 -geometry 96x96+4+4 -background "#222222" \
 	-title "Two Romes flags" "$ROOT/dist/flags-preview.png"
 echo "Built 12 TGAs in $FLAGS ; preview: dist/flags-preview.png"

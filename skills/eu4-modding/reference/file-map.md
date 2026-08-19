@@ -30,4 +30,5 @@ All base `.txt` are Windows-1252 — read/grep with `-a` (use `eu4-grep.sh`).
 | History: diplomacy | `history/diplomacy/` | `<mod>/history/diplomacy/` | |
 | Localisation | `localisation/*_l_english.yml` | `<mod>/localisation/` | override via `localisation/replace/` |
 | Flags | `gfx/flags/*.tga` | `<mod>/gfx/flags/` | |
-| Unit sprite packs | `dlc/<pack>/<pack>.zip` → `gfx/sprite_packs/NNN_sprites.txt` | `<mod>/gfx/sprite_packs/` | `country_triggers { primary_culture = ... }`; search with `eu4-grep.sh -z` |
+| Unit sprite packs | `dlc/<pack>/<pack>.zip` → `gfx/sprite_packs/NNN_sprites.txt` | `<mod>/gfx/sprite_packs/` | `country_trigger { primary_culture = ... }` (singular); search with `eu4-grep.sh -z` |
+| Sprite pack precedence | `gfx/sprite_packs_order/00_sprite_pack_orders.txt` | `<mod>/gfx/sprite_packs_order/` | numeric, higher wins, default 0 — a mod pack MUST register here or it loses to DLC (gotcha 4) |

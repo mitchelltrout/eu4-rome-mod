@@ -1,5 +1,5 @@
 # Britannia (Maxima Caesariensis) - maritime / colonial / trade
-MAX_ideas = {
+MXC_ideas = {
 	start = {
 		naval_morale = 0.15
 		global_colonial_growth = 25

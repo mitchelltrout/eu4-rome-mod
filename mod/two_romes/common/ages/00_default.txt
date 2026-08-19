@@ -243,7 +243,7 @@ age_of_discovery = {
 			}
 		}
 		# === Two Romes: Roman-only age ability, filling the nation-locked slot of
-		# ab_portugal_colonial_growth (tag = POR already excludes the Romes MAX/BAT).
+		# ab_portugal_colonial_growth (tag = POR already excludes the Romes MXC/BAT).
 		# is_a_rome inlined as flag checks - see gov-mechanic parse-order note.
 		# Gate: Rome AND pax_tier >= 1 (Foederati). Tier threshold is TUNABLE. ===
 		ab_roman_via_militaris = {
@@ -515,7 +515,7 @@ age_of_reformation = {
 			}
 		}
 		# === Two Romes: Roman-only age ability, filling the nation-locked slot of
-		# ab_spain_shock_tactics (tag = SPA already excludes the Romes MAX/BAT; chosen
+		# ab_spain_shock_tactics (tag = SPA already excludes the Romes MXC/BAT; chosen
 		# over the Polish/Persian slots, which have mission-flag unlock paths).
 		# Gate: Rome AND pax_tier >= 2 (Concordia). TUNABLE. ===
 		ab_roman_ius_civile = {
@@ -785,7 +785,7 @@ age_of_absolutism = {
 			}
 		}
 		# === Two Romes: Roman-only age ability, filling the nation-locked slot of
-		# ab_french_absolutism (tag = FRA already excludes the Romes MAX/BAT).
+		# ab_french_absolutism (tag = FRA already excludes the Romes MXC/BAT).
 		# Gate: Rome AND pax_tier >= 3 (Two Empires). TUNABLE. Note: the absolutism
 		# modifiers require the Roman government to permit absolutism. ===
 		ab_roman_imperium = {
@@ -1069,7 +1069,7 @@ age_of_revolutions = {
 			}
 		}
 		# === Two Romes: Roman-only age ability, filling the nation-locked slot of
-		# ab_pru_military (tag = PRU/GER already excludes the Romes MAX/BAT).
+		# ab_pru_military (tag = PRU/GER already excludes the Romes MXC/BAT).
 		# Gate: Rome AND pax_tier >= 3 (Two Empires) - the capstone. TUNABLE. ===
 		ab_roman_pax_aeterna = {
 			effect = {

@@ -1,6 +1,6 @@
 ﻿l_english:
- MAX:0 "Maxima Caesariensis"
- MAX_ADJ:0 "Roman"
+ MXC:0 "Maxima Caesariensis"
+ MXC_ADJ:0 "Roman"
  BAT:0 "Batavia"
  BAT_ADJ:0 "Batavian"
  roman:0 "Roman"

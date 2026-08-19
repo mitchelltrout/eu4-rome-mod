@@ -7,7 +7,7 @@ estate_senate = {
 	color = { 150 30 30 }
 
 	# Only once the realm reaches kingdom rank. is_a_rome is true from game start
-	# (MAX/BAT carry the flag), so gate on government_rank = 2 (>= kingdom), which is
+	# (MXC/BAT carry the flag), so gate on government_rank = 2 (>= kingdom), which is
 	# reached only via the form_britannia / form_germania decisions (they
 	# set_government_rank = 2). Persists at empire rank (3). No Senate before then.
 	trigger = {

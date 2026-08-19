@@ -20,11 +20,33 @@ zips are one level deeper), at `gfx/sprite_packs/NNN_sprites.txt`. Search with
 `zipgrep` / `eu4-grep.sh -z`.
 Check: `unzip -Z1 "$GAME/dlc/dlc100_imperator_unit_pack/dlc100.zip" | grep sprites`.
 
-## 4. Unit models come from sprite-pack `country_triggers`, not graphical_culture
-A country gets a unit look when a sprite pack's `country_triggers` match it
-(e.g. `primary_culture = roman` → Imperator pack); the *last* matching pack wins.
-Setting `graphical_culture` alone does nothing to units.
+## 4. Unit models come from sprite-pack `country_trigger`, not graphical_culture
+A country gets a unit look when a sprite pack's `country_trigger` matches it
+(e.g. `primary_culture = roman` → Imperator pack). The key is **singular** —
+`country_triggers` is not a thing (35 occurrences of the singular in vanilla,
+zero of the plural). Setting `graphical_culture` alone does nothing to units.
+Precedence is **not** filename or load order: `gfx/sprite_packs_order/00_sprite_pack_orders.txt`
+gives each pack an explicit numeric apply order (default 0, higher wins;
+0 = graphical culture, 30 = several primary cultures, 40 = one primary culture,
+60 = specific TAG). A mod pack with no order entry sits at 0 and loses to any
+DLC pack that also matches.
+
+**So a mod pack needs its own order entry — a `zz_` filename buys nothing.** Live values
+you must out-rank when reskinning a Latin- or German-cultured tag: `dlc120_TOU_sprite_pack
+= 30`, `dlc137_WES_sprite_pack = 40`, `dlc120_LOR_sprite_pack = 42`; the highest value
+anywhere in the file is 100, and `60` is the convention for a specific-TAG match. Miss
+this and the reskin silently never appears, with no error.
+
+Two further constraints. A pack file supports **exactly one** `country_trigger` block, and
+**no `has_dlc` gate** — no vanilla pack uses one (41 DLC + 7 base packs checked) and
+vanilla freely references entities from un-owned DLC unguarded, so a DLC-conditional
+reskin is not expressible; ship it ungated. And the bare `0/1/2/3` indices inside
+`sprite_infantry` / `sprite_cavalry` **are mil-tech tiers**, not an arbitrary list: they
+map to `sprite_level = 1..4` declared at mil tech 0 / 12 / 21 / 26
+(`common/technologies/mil.txt`), and they are sparse-assignable — vanilla's own
+`dlc040_pap_sprite_pack` skips index 1.
 Check: `zipgrep 'primary_culture = roman' "$GAME/dlc/dlc100_imperator_unit_pack/dlc100.zip"`.
+Check: `grep -aE "dlc120_(TOU|LOR)|dlc137_WES" "$GAME/gfx/sprite_packs_order/00_sprite_pack_orders.txt"`
 
 ## 5. `historical_friend` is singular, in history/countries
 Use `historical_friend = TAG` (one per line) in `history/countries/`, not a
@@ -141,7 +163,13 @@ Check: `grep -ahc '\\"' "$GAME/localisation/"*_l_english.yml | paste -sd+ | bc` 
 - **`scripted_effects/`, `scripted_triggers/`, `on_actions/`**: never localised.
 - **`government_mechanics/`**: mixed — the wrapper uses `ability_<key>`, but nested
   `powers = { x_power = {...} }` leaves ARE bare-localised.
+
+Also **grep vanilla loc for a new display title before shipping it.** A mod title that
+duplicates a vanilla one is indistinguishable in the UI, and design docs happily name
+things vanilla already used: "Restore the Hospitallers" is the existing vanilla mission
+`EMP_crusader_antioch`, which forced a rename here.
 Check: `grep -a -B2 "_title\|_desc" "$GAME/missions/00_Generic_missions.txt" | head`
+Check: `grep -ah "Restore the Hospitallers" "$GAME/localisation/"*_l_english.yml`
 
 ## 20. `check_variable` means "at least N"
 `check_variable = { which = X value = N }` is `>=`. Tier ladders must therefore test
@@ -165,17 +193,34 @@ verbatim, and append yours at higher `position` values.
 Check: `grep -raho "slot = [0-9]*" "$GAME/missions" | sort -u`  (→ 1–5 only)
 and `grep -raho "position = [0-9]*" "$GAME/missions" | grep -oE '[0-9]+' | sort -n | tail -1`
 
-## 23. Per-key override works for ideas and mission series too, not just reforms
-Redefining a vanilla key in a **custom-named** file overrides it, for
-`common/ideas/` and `missions/` exactly as for `common/government_reforms/`
-(gotcha 14). This is how you extend a vanilla mission tree without shadowing a
-vanilla file path. Reproduce the whole series/idea-set verbatim and add your keys —
-you are replacing the definition, not merging into it. Preserve `has_dlc` gates and
-every existing `position`, or you silently break the tree for players without the DLC.
-Check (published mods relying on it):
-`find "$WORKSHOP/236850" -path "*common/ideas/*" -name "*country_ideas*" | head`
-(`VEF_country_ideas.txt`, `et_country_ideas.txt` redefine vanilla `XXX_ideas`;
-`VEF_Bavaria_Missions.txt` redefines `bavarian_missions_main`)
+## 23. Per-key override works for ideas — but NOT for missions
+Redefining a vanilla key in a **custom-named** file overrides it for `common/ideas/`
+exactly as for `common/government_reforms/` (gotcha 14).
+
+**`missions/` is the exception, and it was proven the expensive way.** This entry used to
+claim missions behaved like ideas. They do not. EU4 loads *every* file in `missions/` and
+registers *every* series it finds, so a custom-named file redefining a vanilla series key
+gets loaded **in addition to** vanilla's, not instead of it. The tree renders twice.
+Symptoms, straight out of `error.log` — a duplicated mission tree in-game and:
+```
+[mission.cpp:269]: Found duplicate mission key: emp_pap_slot_2
+[mission.cpp:302]: Duplicate mission key found: emp_pap_swiss_guard
+[mission.cpp:353]: Non-generic mission series emp_pap_slot_2 overlapping with emp_pap_slot_2
+```
+**To change a vanilla mission series you must shadow the vanilla FILENAME exactly**
+(`missions/EMP_Papal_missions.txt`, not `missions/hc_papal_missions.txt`).
+
+That makes it a whole-file replacement, with the trap gotcha 10 describes for `history/`:
+**every series the vanilla file defines that you do not reproduce is deleted.** Vanilla
+groups several series per file — `EMP_Papal_missions.txt` holds `emp_pap_slot_1`–`_5` and
+`EMP_CrusaderMissions.txt` holds `EMP_crusader_1`–`_5` — so reworking one slot means
+reproducing the other four verbatim, at the byte level (gotcha 16), preserving every
+`has_dlc` gate and `position`.
+
+Do not trust a published mod's filename as evidence either way here; check whether it
+renames a vanilla series or only *adds* new ones, which is a different operation.
+Check: after loading, `grep -c "Duplicate mission key" "$USERDIR/logs/error.log"` → 0.
+`$USERDIR` = `~/.local/share/Paradox Interactive/Europa Universalis IV`.
 
 ## 24. A later definition of the same key WINS — including inside one file
 This is the mechanism behind gotchas 14 and 23, and it cuts both ways. Paradox
@@ -230,4 +275,83 @@ The same modifier key has different vanilla maxima depending on where it sits, s
 Anchor a value to a vanilla example **in the same context**, or the number will look
 justified and still be out of band.
 Check: `grep -a -B40 "siege_ability" "$GAME/common/ideas/00_country_ideas.txt" | grep -aE "^[A-Z]{3}_ideas|bonus = \{|siege_ability"`
+
+## 28. Release effects split on whether the target EXISTS — and formables break the test
+The country-creation effects have opposite existence preconditions, and picking the wrong
+one is a **silent no-op**, not an error:
+
+| Effect | Target must | Also requires |
+| --- | --- | --- |
+| `create_vassal = TAG` / `release = TAG` | **not** exist | ROOT owns cores of TAG (`add_core = TAG` first) |
+| `create_march = TAG` / `vassalize = TAG` | exist | TAG not already someone else's subject |
+| `cede_province = TAG` (province scope) | exist | ROOT owns the province |
+
+Vanilla's attested chain is province-scope `add_core = TAG` → `release = TAG` →
+`create_march = TAG` (`decisions/MongolEmpire.txt:202-205`, Restore the Ilkhanate).
+
+**The trap:** most formable nations are implemented with `change_tag`, so the moment a
+player forms anything, `exists = <their old tag>` is false — and a decision written as
+`create_march = OLDTAG` quietly does nothing forever. Any "restore nation X" content must
+branch on `exists = X` and use the matching column above for each branch.
+Direction is ROOT-relative and easy to invert: `vassalize = CYP` in MAM's scope makes
+**CYP the vassal of MAM** (`events/flavorMAM.txt:224`), not the reverse.
+Check: `grep -a -n -A4 "add_core = ILK" "$GAME/decisions/MongolEmpire.txt"`
+
+## 29. `restore_country_color` wipes any scripted country colour
+`change_country_color` is a real effect, but `on_change_tag_effect` calls
+`restore_country_color`, which resets the country to its **static** colour — so a scripted
+override survives only until the player forms, releases or otherwise changes tag. The
+durable lever for a map colour is the `color = { r g b }` line in
+`common/countries/<Country>.txt`, which means a **whole-file shadow** of that file.
+Those files carry cp1252 accents in ruler/leader names, so gotcha 16 applies to the edit.
+Check: `grep -ran "restore_country_color" "$GAME/common/scripted_effects" | head`
+
+## 30. A monument's icon is resolved by NAMING CONVENTION, not by any key
+Nothing in a `common/great_projects/` block points at art. EU4 derives the sprite name
+from the monument key and looks up **`GFX_great_project_<key>`** — every `spriteType` in
+`interface/great_project.gfx` is exactly that prefix plus a key from `01_monuments.txt`.
+So a new monument needs a matching `spriteType` in your own `.gfx` or it lands in
+error.log with nothing in the definition hinting why.
+Useful corollary: a `spriteType` may point `texturefile` at a **vanilla** `.dds` path, so
+you can alias existing art under a mod-scoped sprite name and ship a working monument
+before its custom art exists — far better than inventing a placeholder binary.
+Check: `grep -ah "GFX_great_project_" "$GAME/interface/great_project.gfx" | head`
+
+## 31. EU4's binary art formats vary per directory — match the target, not "DDS"
+"Save it as DDS" is not a spec. Each directory wants a specific layout and the wrong one
+mis-renders **silently**, exactly like the TGA trap. Verify by byte count, which is
+unambiguous: `W*H*bytes_per_pixel + 128` for DDS, `+ 54` for BMP.
+
+| Target | Size | Layout | Byte count |
+| --- | --- | --- | --- |
+| `gfx/flags/*.tga` | 128×128 | 24-bit uncompressed, **top-left origin** | — |
+| `gfx/loadingscreens/load_*.dds` | 2048×1536 | uncompressed, **no alpha** | 9437312 |
+| `gfx/interface/great_projects/*.dds` | 300×150 | uncompressed, **with alpha** | 180128 |
+| `gfx/loadingscreens/init.bmp` | 2048×1536 | 24-bit BMP | 9437238 |
+
+Note the two DDS rows differ on alpha in the same game. ImageMagick incantations:
+`-alpha off -define dds:compression=none` versus `-alpha set -define dds:compression=none`.
+Monument icons also carry an **ornate gold frame baked into the pixels** — lift the real
+one off a vanilla icon with a ring mask rather than approximating it, or the icon reads as
+obviously foreign next to vanilla ones.
+Adding art vs. overriding: a new `load_37.dds` relies on EU4 enumerating the directory,
+which is unverified; overriding an existing `load_N.dds` is the proven route (both
+eu4-rome-mod and eu4-holycrusade-mod ship `load_1.dds`) at the cost of one vanilla screen.
+Check: `identify -verbose "$GAME/gfx/loadingscreens/load_0.dds" | grep -iE "Compression|Type:"`
+then `ls -l` it and compare against the table.
+
+## 32. Province renames: a `PROV` key is global, `common/province_names/` is not
+Overriding `PROV<id>` renames the province for **every owner, for the whole campaign** —
+so a flavour rename lands on whoever happens to hold it at the 1444 start, which usually
+looks like a bug. `common/province_names/<CULTURE_or_TAG>.txt` instead maps
+`<id> = "Name"` and applies **only while that culture or tag owns the province**. Tag-keyed
+files are vanilla practice (`BPI.txt`, and `BPI = "countries/Biapas.txt"` confirms it is a
+tag, not a culture). Use the tag form for anything owner-specific, and ship one file per
+tag a formable can become.
+**Related trap that caused this:** `grep -l "owner = KNI" history/provinces/` matches files
+where that owner appears in a **dated block** (e.g. `1530.1.1 = { owner = KNI }`), not at
+the start. To ask who owns a province in 1444, read the top of the file **above the first
+date**, never a whole-file grep.
+Check: `ls "$GAME/common/province_names/" | head` then
+`grep -a -m3 "owner" "$GAME/history/provinces/354 - Tripolitania.txt"` (→ TUN, not KNI)
 

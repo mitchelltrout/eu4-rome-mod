@@ -1,7 +1,7 @@
 ﻿l_english:
- MAX_ideas:0 "Britannic Legacy"
- MAX_ideas_start:0 "Heirs of Britannia"
- MAX_ideas_bonus:0 "Mare Nostrum"
+ MXC_ideas:0 "Britannic Legacy"
+ MXC_ideas_start:0 "Heirs of Britannia"
+ MXC_ideas_bonus:0 "Mare Nostrum"
  classis_britannica:0 "Classis Britannica"
  classis_britannica_desc:0 "When the last legions took ship for Gaul, the fleet itself never wholly died - its oars passed to fishermen, its charts to monks, its name into legend. From that memory Britannia rebuilds the Classis Britannica, and the narrow seas learn again to answer a Roman helm."
  coloniae:0 "Coloniae"

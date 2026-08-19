@@ -20,7 +20,7 @@ playthrough (see `docs/superpowers/TESTING-CHECKLIST.md`). Track progress with
 ## Features
 
 ### Two nations, one road to Empire
-- **Maxima Caesariensis** (MAX, Londinium) → **Britannia** (BTA) → **Roman Empire West** (RMW) — Mitchell, the maritime Rome.
+- **Maxima Caesariensis** (MXC, Londinium) → **Britannia** (BTA) → **Roman Empire West** (RMW) — Mitchell, the maritime Rome.
 - **Batavia** (BAT, Holland) → **Germania** (GEA) → **Roman Empire East** (RME) — Steve, the continental Rome.
 - Formation decisions scale Duchy → Kingdom → Empire; both start with Roman culture, Catholic faith, a historical alliance + royal marriage, and warm mutual AI attitude.
 - The surrounding map is deliberately fragmented into British duchy minors and freed Low-Countries minors (no border/geometry edits).
@@ -76,7 +76,7 @@ be present on disk to package (the packager checks for all 12).
    ```
 2. Enable the "Two Romes" playset in the launcher and Play.
 3. After each change, check `logs/error.log` for lines referencing our content
-   (MAX/BAT/roman/two_romes/mission/prov). Pending in-game checks live in
+   (MXC/BAT/roman/two_romes/mission/prov). Pending in-game checks live in
    `docs/superpowers/TESTING-CHECKLIST.md`.
 
 ## Package for multiplayer

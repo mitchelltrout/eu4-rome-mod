@@ -3,7 +3,7 @@
 Things built while you were away that need an in-game check. Launch EU4 with the
 "Two Romes" mod enabled, start a **new 1444 game** (not a save), and verify each
 item. Log to check: `~/.local/share/Paradox Interactive/Europa Universalis IV/logs/error.log`
-(should be clean of MAX/BAT/roman/duchy/idea/reform/mission references; benign
+(should be clean of MXC/BAT/roman/duchy/idea/reform/mission references; benign
 "duchy has no monarch names" warnings are expected and harmless).
 
 Phases 1 and 2 were already verified in-game (England dissolved, French statelets,
@@ -28,7 +28,7 @@ Start a **new 1444 game** as each nation and open the Missions tab (the shield i
 - [x] As **Maxima Caesariensis**: the Missions tab shows **three Britannia columns** - "The British Isles" (Secure Londinium -> Home Counties -> Reclaim the North -> Subjugate Wales -> Britannia Reborn), "Mare Nostrum" (Classis Britannica -> Command the Channel -> North Sea Supremacy -> Atlantic Reach -> Roman Thalassocracy), and "Nova Roma" (Seek New Lands -> Found Nova Roma -> Colonial Empire -> Wealth of the Provinces -> Restore the Roman Empire). All titles/descriptions render (not raw keys). "Secure Londinium" should already be completable (you own London).
 - [x] As **Batavia**: shows the **three Germania columns** - "The Low Countries", "The Legions March" (Muster the Legions -> Into Gaul -> Cross the Alps -> the Eternal City -> Master of the Continent), and "Imperium" ending in "Restore the Roman Empire". "Secure the Rhine Delta" already completable.
 - [x] Both nations also show the **Pax Romana** column (slot 4): Brothers of Rome -> Joint Campaign -> Shared Prosperity -> Concordia -> Two Empires, One Legacy. "Brothers of Rome" completes once the two Romes are allied (they start allied), verifying the symmetric other-Rome trigger works for BOTH sides.
-- [x] The tree **survives forming**: console `tag MAX`, grant the isles + dev, take *Proclaim the Kingdom of Britannia* -> the same three columns remain and "Britannia Reborn" (tag = BTA) completes; then *Restore the Roman Empire* -> columns remain and "Restore the Roman Empire" (tag = RMW) completes. Same for Batavia -> Germania -> Roman Empire (RME).
+- [x] The tree **survives forming**: console `tag MXC`, grant the isles + dev, take *Proclaim the Kingdom of Britannia* -> the same three columns remain and "Britannia Reborn" (tag = BTA) completes; then *Restore the Roman Empire* -> columns remain and "Restore the Roman Empire" (tag = RMW) completes. Same for Batavia -> Germania -> Roman Empire (RME).
 - [x] Base **generic missions still fill slot 5** (mod mission files are additive, not a full replace).
 - [ ] error.log clean of mission references (no "unknown mission", missing icon, unresolved required_missions, or missing localisation for brit_/germ_/pax_ keys).
 
@@ -47,8 +47,8 @@ Start a **new 1444 game** as each nation and open the Missions tab (the shield i
 ## Flags + player colours
 
 Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then in-game:
-- [x] Each of the 12 new tags shows its unique flag (no black/checkerboard "missing texture") on the map, country selection, and diplomacy view. Roman tags (MAX/BTA/RMW, BAT/GEA/RME) carry the gold aquila; duchies (YRK/LNC/MRC/NBR/WSX/ANG) show their heraldry.
-- [x] Player colours read correctly: **Mitchell's line red** (deepening MAX->BTA->RMW), **Steve's line purple** (deepening BAT->GEA->RME).
+- [x] Each of the 12 new tags shows its unique flag (no black/checkerboard "missing texture") on the map, country selection, and diplomacy view. Roman tags (MXC/BTA/RMW, BAT/GEA/RME) carry the gold aquila; duchies (YRK/LNC/MRC/NBR/WSX/ANG) show their heraldry.
+- [x] Player colours read correctly: **Mitchell's line red** (deepening MXC->BTA->RMW), **Steve's line purple** (deepening BAT->GEA->RME).
 - [ ] error.log clean of flag/texture references.
 - (If a Roman flag is missing-texture in-game, the 24-bit TGA path was rejected -> change the `tga()` export in build-flags.sh to 32-bit or match base 16-bit RLE, and rerun.)
 
@@ -77,9 +77,9 @@ Regenerate with `./scripts/build-flags.sh` (needs `art/aquila_emblem.png`). Then
 
 ### Roman government reforms + ruler titles (needs a LIVE game)
 - [ ] **Load clean**: `logs/error.log` has no `government`/`reform`/`government_names` errors. The `00_governments.txt` override is base-verbatim + 6 added reform keys (diff-verified: additions only, nothing dropped) — but confirm in-game that a **non-Rome** monarchy (e.g. France) still has all its normal reform choices.
-- [ ] **Starting reform**: **Mitch (MAX)** starts on **Restored Western Empire**; **Steve (BAT)** on **Restored Eastern Empire**. Each unique reform is offered **only** to its own side (tier 0, `feudalism_vs_autocracy`).
+- [ ] **Starting reform**: **Mitch (MXC)** starts on **Restored Western Empire**; **Steve (BAT)** on **Restored Eastern Empire**. Each unique reform is offered **only** to its own side (tier 0, `feudalism_vs_autocracy`).
 - [ ] **Shared reforms**: both Romes can pick **Senatus Populusque Romanus** (tier 1, hereditary_vs_nobility) and **The Imperial Cult** (tier 3, state_and_religion).
-- [ ] **Ruler titles (the "Chief" fix)**: the ruler is titled **Rex** at Duchy rank (not "Chief"), **Augustus** at Kingdom, **Imperator** at Empire; female **Regina/Augusta/Imperatrix**, heir **Nobilissimus**. Applies to both Romes through all tag changes (MAX→BTA→RMW, BAT→GEA→RME).
+- [ ] **Ruler titles (the "Chief" fix)**: the ruler is titled **Rex** at Duchy rank (not "Chief"), **Augustus** at Kingdom, **Imperator** at Empire; female **Regina/Augusta/Imperatrix**, heir **Nobilissimus**. Applies to both Romes through all tag changes (MXC→BTA→RMW, BAT→GEA→RME).
 
 ### Roman culture expansion (Phase: culture — needs a LIVE + MP game)
 - [ ] **Own group (collision fix)**: `roman` shows under a **Roman** culture group, **not** Lost Cultures. `logs/error.log` clean of culture errors. Sanity: a non-Rome that had roman culture (base Italian minors) isn't broken. If roman is still under Lost Cultures, the per-group override didn't take → fall back to a full `00_cultures.txt` override (see plan Task 3).

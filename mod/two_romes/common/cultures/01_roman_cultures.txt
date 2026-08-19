@@ -2,7 +2,7 @@ roman_group = {
 	graphical_culture = westerngfx
 
 	roman = {
-		primary = MAX
+		primary = MXC
 		male_names = {
 			Marcus Gaius Lucius Titus Publius Quintus Gnaeus Aulus Servius Tiberius
 			Sextus Decimus Numerius Appius Manius Flavius Valerius Aurelius Claudius

@@ -1,13 +1,13 @@
 # The two Romes - allied from the start, never subordinate
 alliance = {
-	first = MAX
+	first = MXC
 	second = BAT
 	start_date = 1444.1.1
 	end_date = 1821.1.1
 }
 
 royal_marriage = {
-	first = MAX
+	first = MXC
 	second = BAT
 	start_date = 1444.1.1
 	end_date = 1821.1.1

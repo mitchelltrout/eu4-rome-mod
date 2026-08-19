@@ -1,5 +1,5 @@
 # Two Romes - Britannia (maritime Rome) mission tree
-# Gated by the britannic_rome flag so it follows MAX -> BTA -> RMW.
+# Gated by the britannic_rome flag so it follows MXC -> BTA -> RMW.
 
 britannia_isles_missions = {
 	slot = 1

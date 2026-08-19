@@ -5,7 +5,7 @@
 # pack for the country's graphical_culture. This is independent of
 # graphical_culture, so we can reskin units without touching city/building art.
 #
-# Mitchell's line (MAX/BTA/RMW, primary_culture = roman) is intentionally NOT
+# Mitchell's line (MXC/BTA/RMW, primary_culture = roman) is intentionally NOT
 # listed here: it already matches the DLC Imperator Unit Pack
 # (dlc100_rom_sprite_pack, triggered by primary_culture = roman) and shows the
 # Roman legionaries with crested helmets. We leave that alone.
